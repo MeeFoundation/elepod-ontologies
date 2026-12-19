@@ -133,3 +133,23 @@ Form Suggestions watch what the user types. Whether the app should also suggest 
 Every fact a user states is a field of a registered form (TTL-10), so the forms close what can be entered, while OWL and the open shapes leave the data itself open. A term that CCO or another upper ontology defines, but that no shape names, cannot be entered. CCO's Skin Type (`cco:ont00000102`, a quality of a portion of skin, graded on the Fitzpatrick scale) is one: "my skin is fair" lands in the pod's note or in Contact Info's Remarks field as prose that no query can read. Adding a field is a release-time change: profile the term in `persona.ttl` and add a field to the form it belongs to. To decide: whether that is the only route, or whether the app also lets a user or the Assistant state a fact with a term no form names — a generic "other attribute" field taking a profiled term and a value, a user-defined field kept in the member's own copy, or forms published in a `pod-category-ext/` bundle — and how TTL-10 treats a term entered that way.
 
 This item is about a *property* no form offers. A *value* no graph names yet, such as a place the user has never mentioned, is settled: a pick-or-create field creates it (see [2026-12-11-forms-that-create-individuals.md](2026-12-11-forms-that-create-individuals.md)).
+
+## Private advertising
+
+Raised 2026-12-19 with private advertising ([2026-12-19-private-advertising.md](2026-12-19-private-advertising.md)), now in README.md's [Private Advertising](../README.md#private-advertising) and app-behavior.md's [Offer Matcher](../app-behavior.md#offer-matcher).
+
+### 1. Running the catalog feed
+
+Merchants publish signed offer catalogs to a public feed that every instance fetches alike. To decide: who operates the feed, and how merchants are vetted, since a signature shows who published an offer, not that the offer is honest.
+
+### 2. Catalog size
+
+Every instance fetches every catalog, which is what keeps fetching from revealing anything about a member. As catalogs grow, fetching only part of them, by region for example, would reveal which part a member is interested in. To decide: how the feed stays fetchable whole, or how a partial fetch avoids that leak.
+
+### 3. Offer lifecycle
+
+`offers:validThrough` records an offer's last day, but nothing says what happens after it. To decide: who removes an expired `pod:offer` from the member's copy of a pod, and whether a pod's offers stay when the member removes its `pod:OfferMatcher`.
+
+### 4. Measurement
+
+Merchants will want conversion figures. The matcher could report anonymous aggregate counts per offer (shown, taken up) and nothing per member, but the mechanism is undesigned: what is counted, how the counts reach the merchant without identifying anyone, and whether a member can turn reporting off.
