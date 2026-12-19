@@ -319,7 +319,7 @@ The Emergency ontology (`other/emergency.ttl`) is a small `other/` peer ontology
 
 A household's plan is one pod shared with the people in it, and each member contributes their own graph about the one plan to its form tool. Usually that graph is the member's own `emergency:CoveredPerson` entry, so each person claims the facts about their own health, while whoever writes the household's part — contacts, meeting places, evacuation, shutoffs — claims that. The app shows the pod's graphs merged as one plan.
 
-An emergency plan mostly gathers what other pods already hold — a contact's phone number from their own pod, a doctor from Primary Care Physicians, allergies from a person's medical records. It holds its own copies so that everything is in one place when it is needed, and the app offers to update every copy when the user changes one (see app-behavior.md's [Copying Content Between Pods](app-behavior.md#copying-content-between-pods)). A copy into a pod whose other members never received the value is made only after the app's warning.
+An emergency plan mostly gathers what other pods already hold — a contact's phone number from their own pod, a doctor from Primary Care Physicians, allergies from a person's medical records. It holds its own copies so that everything is in one place when it is needed, and the app offers to update every copy when the user changes one (see elepod-app's [Copying Content Between Pods](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#copying-content-between-pods)). A copy into a pod whose other members never received the value is made only after the app's warning.
 
 Throughout this section, `emergency:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/emergency#`).
 
@@ -413,7 +413,7 @@ Throughout this section, `mention:` is both the file's real Turtle prefix and it
 - `mention:person` — on a `mention:PersonMention`, the `p:Person` the name refers to. At most one.
 - `mention:organization` — on a `mention:OrganizationMention`, the `o:Organization` the name refers to. At most one.
 
-Either link is stated only once the claimant has confirmed the match; leaving it out makes no claim either way. How the Assistant proposes these links for the user to confirm is described in assistant.md's [How to Organize Information](assistant.md#how-to-organize-information).
+Either link is stated only once the claimant has confirmed the match; leaving it out makes no claim either way. How the Assistant proposes these links for the user to confirm is described in elepod-app's [How to Organize Information](https://github.com/MeeFoundation/elepod-app/blob/main/assistant.md#how-to-organize-information).
 
 A name on a record is made a mention only where the party is one the user could plausibly keep track of. A medication's manufacturer (`med:medicationManufacturer`) stays a string, as a fact printed on a product label; so do places such as `marriages:issuingCounty`, `marriages:ceremonyLocation` and `education:schoolCity`, and free-text answers that may name several organizations at once, such as `dp:directorships`.
 

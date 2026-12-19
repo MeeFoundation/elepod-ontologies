@@ -40,4 +40,4 @@ All thirty-four pods agree with the space they sit in.
 
 - README.md, [The Placement Rules](../README.md#the-placement-rules): the factors, the definitions of matter and principal, the derivations and the procedure.
 - example.md, [Placing Pods in Spaces](../example.md#placing-pods-in-spaces): the rules run on the multi-party pods.
-- app-behavior.md [Pod Spaces](../app-behavior.md#pod-spaces) and assistant.md: pointers into the rules.
+- app-behavior.md [Pod Spaces](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#pod-spaces) and assistant.md: pointers into the rules.

@@ -59,7 +59,7 @@ Paula is also Acme's employee, a fact that by the rule belongs in Acme's space. 
 
 ## Open
 
-Things that belong to two lives at once, such as a joint account or a family trip taken with a child, pass the test in two spaces. The proposed tiebreak is the default space whenever the user is themselves a party (Kyoto Trip, taken with Dave, stays in Alice's default space). It is tracked in [open-items.md](open-items.md#space-placement).
+Things that belong to two lives at once, such as a joint account or a family trip taken with a child, pass the test in two spaces. The proposed tiebreak is the default space whenever the user is themselves a party (Kyoto Trip, taken with Dave, stays in Alice's default space). It is tracked in [open-items.md](https://github.com/MeeFoundation/elepod-app/blob/main/notes/open-items.md#space-placement).
 
 ## Where it is documented
 

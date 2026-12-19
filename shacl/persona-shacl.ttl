@@ -738,7 +738,7 @@
 #  (a home), each possibly located in a larger place. Not a form a
 #  pod declares: it is the creation sub-form a "Kept in" or "Located
 #  in" field opens when the user names a place that does not exist
-#  yet (app-behavior.md's Form Fields from SHACL Shapes). A new
+#  yet. A new
 #  place's own facts are asserted in the graph whose field created
 #  it; any other graph naming it re-asserts only its bare type, so
 #  the name is not required here, though the app asks for one when

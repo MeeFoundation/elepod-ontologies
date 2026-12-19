@@ -14,14 +14,6 @@ Raised 2026-11-20 with the connector split ([2026-11-20-connectors.md](2026-11-2
 - its target type, and whether 0..1 means one node for all of the pod's tools or should be one per tool;
 - whether it then becomes a real property in `pod.ttl`.
 
-## Space placement
-
-Raised 2026-11-25 when the space-placement rule was written into README.md's [Placing Pods in Spaces](../README.md#placing-pods-in-spaces): a pod sits in the space of the party whose life its category tag describes.
-
-### 1. A proactive mode for the Assistant
-
-Placement coaching (assistant.md's [Coaching and Auto-Filing](../assistant.md#coaching-and-auto-filing)) now reads the user's spaces, which the Assistant instructions list on every turn, and any of the user's pods. Undecided: whether a proactive mode, in which the Assistant reacts to the user's pod actions and not only to their messages, needs an ACR of its own.
-
 ## The pod graph
 
 Raised 2026-11-26 when README.md's [The Pod Graph](../README.md#the-pod-graph) was written: every tool projects its content into the pod graph, deciding its own triple representation against the ontology suggested for it. Only `pod:Form`'s suggested vocabulary exists.
@@ -40,23 +32,11 @@ To decide, for each of these, which classes and properties are suggested and whe
 
 The example DataBooks carry no note or chat triples. To decide whether, once item 1 is settled, `pod-databook.md` should give them a place, either as a `pod.tool` entry with a body section or by generating them from each pod's `X.md`, so that integrity checks and Assistant use cases can exercise them.
 
-## Assistant
-
-Raised 2026-11-28 in a design review of [assistant.md](../assistant.md).
-
-### 1. A person's likes and dislikes
+## A person's likes and dislikes
 
 **Deferred to a later release** (2026-12-13). Not to be worked on, or suggested, before then.
 
 Raised 2026-12-10 in the started-working-with-bugs-2 session, where "Paula likes Bugs" fit no field and went to Paula's Contact Info › Remarks. No published property fits a one-way "person A likes person B": the Relationship vocabulary (`rel:`) has only `rel:enemyOf`, `rel:antagonistOf`, `rel:ambivalentOf` and `rel:wouldLikeToKnow`; schema.org has `knows` and `follows` but no likes, its `LikeAction` being an act rather than a relation; Activity Streams' `as:Like` and `as:Dislike` are activities; FOAF's `foaf:topic_interest` is interest in a topic; CCO has nothing, and the emotion classes in other OBO ontologies (NCIT and SIO "affection", NBO "liking") carry no relation to what the feeling is directed at. MFOEM was not checked. The likely answer is a property minted in a `persona-ext/` file (rule 3 of Where a New Term Goes), and, unlike Knows, the Assistant would never record its reverse. To decide: whether its range is a person or anything (the Bob Johnson pod's favorite drink suggests anything), whether `dislikes` comes with it, and whether Contact Info's free-text Remarks field should count as a field the fact fits, which leaves a person pod's shared note almost unreachable under the recording rule.
-
-### 2. A fact that bears on another pod's content
-
-Raised 2026-12-10 in the ginger-sneezing-a-lot session. Alice said her vet had found Ginger allergic to chicken, and the Assistant recorded it in his medical history. But the Care & Feeding pod in Ginger's space, which Paula shares and feeds him from, names Purina Pro Plan and wet food, which may well contain chicken. The Assistant read that pod earlier in the session and said nothing. Every fact still has one home; the question is whether the Assistant should point out other content the fact may make wrong. To decide: whether it should flag such a conflict, and if so whether only in pods it has already read or after searching for them; whether to flag it in the reply that proposes the plan or only after it has run, given that the getting-to-know rule keeps anything else out of a reply that proposes a plan; and whether the flag is only a remark, or a plan step that edits the other pod, which reading one pod to change another would require.
-
-### 3. Card and account numbers
-
-Raised 2026-12-15 when government identity numbers were masked ([2026-12-15-masked-identity-numbers.md](2026-12-15-masked-identity-numbers.md)). The fixed list names only a Social Security number, a driver's license number and a passport number. A debit card's number and CVV and a checking account's account and routing numbers still reach the model in full. To decide: whether the CVV counts as a credential and is withheld outright; whether the card and account numbers join the masked list; and whether other numbers that identify a person to an institution (a vehicle's VIN, a marriage license or certificate number, a loyalty program ID) stay unmasked.
 
 ## Mentions
 
@@ -136,7 +116,7 @@ This item is about a *property* no form offers. A *value* no graph names yet, su
 
 ## Private advertising
 
-Raised 2026-12-19 with private advertising, now in README.md's [Private Advertising](../README.md#private-advertising) and app-behavior.md's [Offer Matcher](../app-behavior.md#offer-matcher). The whole design, its reasoning and the ad network's own open questions are in the [elepod-ad-network](https://github.com/MeeFoundation/elepod-ad-network) repo. These two concern what lands in a pod.
+Raised 2026-12-19 with private advertising, now in README.md's [Private Advertising](../README.md#private-advertising) and elepod-app's [Offer Matcher](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#offer-matcher). The whole design, its reasoning and the ad network's own open questions are in the [elepod-ad-network](https://github.com/MeeFoundation/elepod-ad-network) repo. These two concern what lands in a pod.
 
 ### 1. Offer lifecycle
 

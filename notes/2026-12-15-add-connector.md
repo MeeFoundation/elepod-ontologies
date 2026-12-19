@@ -8,4 +8,4 @@ A member adds a connector (`pod:Contacts`, `pod:Browser`) deliberately with a po
 - **Gated by the device.** A connector kind is offered only once its capability is turned on on this device: the address-book module, enabled and permitted, for Contacts; the Elepod browser extension, installed and paired, for Browser. With neither turned on, the action says where to turn them on.
 - **Attached per pod.** Turning a capability on attaches it to no pod. A device-level switch alone was rejected because a Browser connection belongs to the pod of one particular site, so the member still has to pick the pod.
 
-Nothing changes in `pod.ttl` or the shapes: `pod:connector` stays 0..N on `pod:SecretPod`. Written into app-behavior.md's [Adding a Connector](../app-behavior.md#adding-a-connector).
+Nothing changes in `pod.ttl` or the shapes: `pod:connector` stays 0..N on `pod:SecretPod`. Written into app-behavior.md's [Adding a Connector](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#adding-a-connector).

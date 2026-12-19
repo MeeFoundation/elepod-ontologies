@@ -178,7 +178,7 @@ This graph captures Sophia's own bare identity claim (just her given name) — h
 
 This graph is Alice's part of the household's emergency plan: her own `emergency:CoveredPerson` entry, with her allergy, and a contact, her mother Paula, whose match she has confirmed as `:Paula_Arnold`. Alice is the claimant.
 
-Paula's phone number is a copied value. Paula gave it in her own member entry in the *Medical* pod about Ginger (graph 57), which Alice and Paula share, and Alice copied it into the plan. A contact's phone is a literal the contact holds directly, with no node of its own to carry an origin, so an `rdf:Statement` reifying the triple carries `prov:wasDerivedFrom` naming graph 57 (README's Graphs section). Unlike the example's other copies, this one is made with a warning: Dave and Sophia are members of this pod but not of the *Medical* pod, so the app told Alice that the copy would show them the number, and she went ahead (app-behavior.md's Copying Content Between Pods).
+Paula's phone number is a copied value. Paula gave it in her own member entry in the *Medical* pod about Ginger (graph 57), which Alice and Paula share, and Alice copied it into the plan. A contact's phone is a literal the contact holds directly, with no node of its own to carry an origin, so an `rdf:Statement` reifying the triple carries `prov:wasDerivedFrom` naming graph 57 (README's Graphs section). Unlike the example's other copies, this one is made with a warning: Dave and Sophia are members of this pod but not of the *Medical* pod, so the app told Alice that the copy would show them the number, and she went ahead (elepod-app's app-behavior.md, Copying Content Between Pods).
 
 #### Graph
 

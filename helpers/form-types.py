@@ -3,7 +3,7 @@
 
 A form type *is* a SHACL node shape: the Add Tool dialog offers one entry per
 shape a tool's graph can be validated against, and the picked shape's IRI is
-stamped onto the new graph as its pod:shape value (app-behavior.md's "Adding a
+stamped onto the new graph as its pod:shape value (elepod-app's app-behavior.md, "Adding a
 Tool"); README.md's "Form Shapes" section is where the list itself lives. Which shapes those are, and which categories declare one up front via
 pod:formShape, are both facts of the .ttl files — so the table's row set, its
 shape column and its "Declared by" column are generated here rather than

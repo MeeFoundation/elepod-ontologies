@@ -125,8 +125,7 @@ sources:SourceItem rdf:type owl:Class ;
 
                     Immutable, like the pod file or attachment it describes: a source item's content is
                     never updated in place, so its sources:contentHash never changes, and a
-                    corrected file is a new source item (app-behavior.md's File Permissions and Attachment Permissions;
-                    mia-docs' cells immutable-document record kind). Which graph it is a file of is
+                    corrected file is a new source item (mia-docs' cells immutable-document record kind). Which graph it is a file of is
                     settled by the graph it is asserted in, and whether it is attached to a pod is a
                     fact about the pod; neither is recorded on the item.
 

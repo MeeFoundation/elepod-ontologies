@@ -126,7 +126,7 @@ This graph is one of the pod's two required `member` entries, claimed by and abo
 
 This graph is Alice's own self-asserted claim about her Citibank online service account — its username and password, as she herself knows them — distinct from Citibank's own claimed record of the same account (graph 76). Alice is the claimant.
 
-Its service URI is a copied value. Citibank gave it in its own record of the account (graph 76), and Alice copied it into hers. The copy is Alice's claim here. The URI is a literal the account holds directly, with no node of its own to carry an origin, so an `rdf:Statement` reifying the triple carries `prov:wasDerivedFrom` naming graph 76, where Citibank claimed it (README's Graphs section). The copy stays within the pod, whose members all received the URI in graph 76, so the app made it without a warning (app-behavior.md's Copying Content Between Pods).
+Its service URI is a copied value. Citibank gave it in its own record of the account (graph 76), and Alice copied it into hers. The copy is Alice's claim here. The URI is a literal the account holds directly, with no node of its own to carry an origin, so an `rdf:Statement` reifying the triple carries `prov:wasDerivedFrom` naming graph 76, where Citibank claimed it (README's Graphs section). The copy stays within the pod, whose members all received the URI in graph 76, so the app made it without a warning (elepod-app's app-behavior.md, Copying Content Between Pods).
 
 #### Graph
 

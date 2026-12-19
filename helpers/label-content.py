@@ -5,7 +5,7 @@ content.
 
 Nothing a user writes is held by rdfs:label or rdfs:comment. A form never
 offers either as a field, and read_pod and search_pods leave both out of what
-they send to the Assistant's language model (assistant.md's Each Turn's
+they send to the Assistant's language model (elepod-app's assistant.md, Each Turn's
 Context), so anything held only there could be neither seen nor found. Every
 name lives in a designator the thing is designated by (cco:ont00001879): an
 OrganizationName for an organization, a CCO Designative Name for a medication,

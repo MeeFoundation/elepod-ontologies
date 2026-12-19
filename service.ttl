@@ -72,7 +72,7 @@ service:Service rdf:type owl:Class ;
                     relationship, that organization claims on the service's behalf instead —
                     see pod:claimant's own comment for which of the two a graph names. Whatever it does outside the
                     pod, every service:Service reaches the pod itself through one surface — the Pod Interface, the
-                    same read/write surface a human member's own UI uses (app-behavior.md), which is why an invited
+                    same read/write surface a human member's own UI uses, which is why an invited
                     service needs no special-case permission logic. It branches in three on the
                     question of whom the service acts for: service:AgentService acts on
                     behalf of exactly one p:Person member of the pod (service:actsFor),
@@ -201,7 +201,7 @@ service:Assistant rdf:type owl:Class ;
     rdfs:label "Assistant"@en ;
     rdfs:comment """A user's own AI agent, acting for that one user alone (service:actsFor,
                     required exactly once) under rules the user sets, the Assistant
-                    Control Rules (assistant.md). It runs in the user's own app and talks
+                    Control Rules. It runs in the user's own app and talks
                     with the user in a secret chat that belongs to no pod. It is never a pod
                     member: whatever it writes into a pod — a note edit, a tool graph, a chat
                     message — it writes as the user, and the user is that content's
@@ -258,8 +258,7 @@ service:ChatGPT rdf:type owl:Class ;
     rdfs:label "ChatGPT"@en ;
     rdfs:comment """OpenAI's ChatGPT, as the language model behind a service:Assistant.
                     Carries no service:providedBy, since the class already names the vendor;
-                    who runs a particular instance is recorded by service:hostedBy. See
-                    assistant.md for how the Assistant uses it."""@en .
+                    who runs a particular instance is recorded by service:hostedBy."""@en .
 
 
 #################################################################

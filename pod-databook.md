@@ -6,7 +6,7 @@
 filesystem layout that will not exist either.** Elepod persists no data in the user's filesystem at all:
 a pod's entire content — everything this document describes, plus the note, the files and the
 chat — lives in a protected, app-managed store, encrypted at
-rest. See [storage.md](storage.md) for that decision and the reasoning behind it. A running Elepod
+rest. See elepod-app's [storage.md](https://github.com/MeeFoundation/elepod-app/blob/main/storage.md) for that decision and the reasoning behind it. A running Elepod
 produces no folders, no `.databook.md` file, and no files of any kind.
 
 The app does not exist yet, and `example/pod-spaces/` is how this project carries, validates and diagrams
@@ -51,21 +51,57 @@ a pod, and no pod folder sits inside another.
 - **The [Filename Convention](#filename-convention) below is scaffolding-only.** At runtime there is
   no file, so there is no filename, and nothing depends on one.
 - **A user's pods are a flat set within each pod space, here and at runtime,** gathered by their tags (see
-  [Finding Pods by Tag](app-behavior.md#finding-pods-by-tag) in app-behavior.md). The space folders
+  [Finding Pods by Tag](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#finding-pods-by-tag) in elepod-app's app-behavior.md). The space folders
   stand for the spaces, which are themselves a flat set; they are not pods.
 
 Everything below therefore describes the repo's filesystem, not a user's. Where this repo's layout
-and the model appear to disagree, this document is the one to read; [storage.md](storage.md) draws
-the boundary, and every other file in the project describes the model and points back here for the
+and the model appear to disagree, this document is the one to read; [What Ships and What Is Scaffolding](#what-ships-and-what-is-scaffolding)
+below draws the boundary, and every other file in the project describes the model and points back here for the
 layout.
+
+### What Ships and What Is Scaffolding
+
+The app does not exist yet. This repository develops the ontologies for it and documents the use
+cases they have to serve, and it needs real content to do that against, so it carries a worked
+example on disk, in the only form available to a repository. **That on-disk form is development
+scaffolding in its entirety**: not merely the `.databook.md` files, but the folder layout around
+them too.
+
+| Ships as Elepod | Development scaffolding |
+|---|---|
+| Every `*.ttl` ontology — `persona.ttl`, `pod.ttl`, `pod-categories.ttl`, `pod-category-templates.ttl`, `service.ttl`, `organization.ttl`, and every `other/`, `persona-ext/` and `pod-category-ext/` peer file (possibly expressed differently in the app) | Every `*.databook.md` file, and the whole format this document specifies |
+| Every `**/shacl/*.ttl` shapes file | The `example/pod-spaces/` directory, and every folder in it |
+| The concepts the ontologies model — pods, members, owners, tools, graphs, categories, tags, notes, attachments, files, chat | Pods as folders, one per pod, grouped in one folder per pod space, no pod folder inside another; the `_pod-files` marker, each file named by a source item asserted in the graph that claims it; the optional `_attachment-files` folder, named by no graph; folder notes named after their folder, with no file for an empty note; the filename convention |
+| The app-level rules in elepod-app's [app-behavior.md](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md) — lifecycle, sharing, permissions, naming, tagging | The `helpers/` scripts, and the [integrity.md](integrity.md) checks that read the files and folders on disk |
+
+The scaffolding is genuinely useful and is not going away before the app arrives: it is how the
+ontologies get exercised, validated and diagrammed against real content, and it is a diagnostic
+independent of any implementation. But nothing in it is a commitment about how Elepod stores anything.
+Where a document in this repo describes a folder, a filename, or a file on disk, it is describing
+this repository.
+
+### The Layout Pictured
+
+<p align="center"><img src="images/folder-mapping.png" alt="This repo's scaffolding: a pod-spaces folder holding one folder per pod space and, in each, one folder per pod, one of them expanded to show its pod DataBook, its note file, its _pod-files folder holding two files, and its _attachment-files folder holding two attachments"></p>
+
+The diagram above shows that layout. `pod-spaces` (`example/pod-spaces/`) is not itself a pod, so its folder is drawn white, and neither is a space folder inside it, such as `Alice Walker (default)`, also drawn white. Inside a space folder sit its pods, side by side and neither nested in the other. The expanded one, Fred Flintstone, holds:
+
+- its pod DataBook, `Fred Flintstone.databook.md`;
+- its note file, `Fred Flintstone.md`;
+- its `_pod-files` folder, the marker that makes the folder a pod, holding two example files, A and B, each named (by `sources:fileName`) by the source item asserted in the graph that claims it;
+- its `_attachment-files` folder, present because the pod has attachments, holding two example attachments, C and D, which every member of the pod receives and no graph names.
+
+A folder that is a pod is drawn with its pod's fill, set by its category type (see [Pod Contents](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#pod-contents) in elepod-app's app-behavior.md): tan for Person, light blue for Organization, purple for a pod with no category tag. Both pods here are tagged under Person, so both are tan. Every other folder, `_pod-files` and `_attachment-files` included, stays white. A pod folder's name is the pod's name, carried in the DataBook's `title:` field, which mirrors the folder and the `<Name>.databook.md` filename verbatim (integrity.md's YAML-5; see the [Filename Convention](#filename-convention) below).
+
+A pod's own folder holds nothing besides its DataBook, its note and meta note files, its reserved `_pod-files` folder, and, when the pod has attachments, its `_attachment-files` folder.
 
 ## What a Pod DataBook Is
 
 A **pod DataBook** is the file that carries a pod's structured content. It is a
 [DataBook](https://github.com/w3c-cg/holon/tree/main/architectures/databook) — a Markdown file with
 YAML frontmatter, extension `.databook.md` — sitting directly inside the folder this repo uses to
-stand for the pod whose content it carries. See [Pod Contents](app-behavior.md#pod-contents) in
-app-behavior.md for what a pod actually holds, and [Development Scaffolding](#development-scaffolding)
+stand for the pod whose content it carries. See [Pod Contents](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#pod-contents) in
+elepod-app's app-behavior.md for what a pod actually holds, and [Development Scaffolding](#development-scaffolding)
 above for why it is a folder here and nothing at all at runtime.
 
 One pod DataBook carries three things:
@@ -125,14 +161,14 @@ its triples: in this scaffolding the `_attachment-files` folder stands for it. `
 recording the note's or the chat's content (README.md's [Tools](README.md#tools)).
 
 This document specifies the DataBook file and the folder this repo wraps it in; for what a pod
-holds in the app, see [Pod Contents](app-behavior.md#pod-contents) in app-behavior.md, and for the
-boundary between the two, [storage.md](storage.md). For real files, see `example/pod-spaces/` and
+holds in the app, see [Pod Contents](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#pod-contents) in elepod-app's app-behavior.md, and for the
+boundary between the two, elepod-app's [storage.md](https://github.com/MeeFoundation/elepod-app/blob/main/storage.md). For real files, see `example/pod-spaces/` and
 [example.md](example.md).
 
 ## Why This Format
 
 This is not how the app persists a pod — nothing is persisted as a file at all (see
-[storage.md](storage.md)). It is how *this repo* carries one, and two properties are what make the
+elepod-app's [storage.md](https://github.com/MeeFoundation/elepod-app/blob/main/storage.md)). It is how *this repo* carries one, and two properties are what make the
 format the right shape for that job.
 
 **It is human-readable.** A pod DataBook is Markdown with YAML frontmatter, so a pod's content can
@@ -187,7 +223,7 @@ category tags, not a role, and no numeric disambiguator. A folder holds **at mos
 it to agree with the folder's `_pod-files` marker, so a pod folder carries exactly one.
 
 Pod names need not be unique in the app, which resolves every reference to a pod by its id (see
-[Naming, Renaming, and Sharing](app-behavior.md#naming-renaming-and-sharing) in app-behavior.md).
+[Naming, Renaming, and Sharing](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#naming-renaming-and-sharing) in elepod-app's app-behavior.md).
 Folders here must differ only within one space folder. Two pods in different spaces may share a
 name, each in its own space folder; two in the same space are given distinguishing names. A pod's `id:` is deliberately *not* derived from its name — see [`id`](#id)
 below.
@@ -213,7 +249,7 @@ would risk a collision, and nothing depends on the id's string structure.
 
 A pod's id is globally unique across every user's pods, not merely within one person's own. It is flat and opaque, never derived from the pod's own name or category, and no registry or
 central coordination assigns it — consistent with no pod, and nothing about it, ever being held by
-a cloud provider or third party (see [Pod Storage](app-behavior.md#pod-storage)), and with
+a cloud provider or third party (see [Pod Storage](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#pod-storage)), and with
 `:Self`'s purely-local identifier (see
 [`:Self` IRI convention](CLAUDE.md#key-architectural-patterns)). Instead, it is derived from its
 creator's identity and freshly generated random bytes (`‖` is byte concatenation):
@@ -230,7 +266,7 @@ their devices, not to one device. The id is written as 32 lowercase hex characte
 event in the pod's membership store; the id itself is not stored.
 
 A founding event is valid only when the id recomputed from its fields matches and its signature
-verifies (see [Deriving and Checking a Pod Id](app-behavior.md#deriving-and-checking-a-pod-id)).
+verifies (see [Deriving and Checking a Pod Id](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#deriving-and-checking-a-pod-id)).
 This is what prevents a member from feeding a device that already knows the id (from its identity's
 records or a note link) a forged history with a different founder — a random id such as an Elepod UUID
 names no one and cannot. The context strings keep this hash and signature apart from any other made
@@ -251,7 +287,7 @@ independent display-name override (integrity.md's YAML-5, which also treats it a
 for what a pod "is called" when matching diagram box labels). At runtime the app's own record of
 the name is authoritative outright, there being no folder to mirror. It is shared, synced pod content, kept identical across every
 member's copy, and any member may rename the pod — see
-[Naming, Renaming, and Sharing](app-behavior.md#naming-renaming-and-sharing) in app-behavior.md for
+[Naming, Renaming, and Sharing](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#naming-renaming-and-sharing) in elepod-app's app-behavior.md for
 the one exception, a bare two-member pod, whose name is instead independent per member.
 `title:` is always present, because a pod always has a name: one its creator left unnamed carries
 the `Untitled-N` the app assigned it, so its folder here is `example/pod-spaces/Ginger/Untitled-1/`, and
@@ -261,8 +297,8 @@ YAML-5 applies to it unchanged.
 
 Always the literal `pod-databook` — the only DataBook type in this repo's example pods, so no
 `-pod` token is needed to tell one DataBook kind from another. It does not identify a pod: that is
-the `_pod-files` folder's job (see [Pod Contents](app-behavior.md#pod-contents)
-in app-behavior.md). It is also the tooling's file filter: both
+the `_pod-files` folder's job (see [Pod Contents](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#pod-contents)
+in elepod-app's app-behavior.md). It is also the tooling's file filter: both
 `helpers/yaml-to-rdf.py` and `helpers/validate.py` skip any DataBook whose `type` is anything else,
 so a wrong value silently drops the pod from RDF synthesis and validation alike rather than
 raising. No integrity check asserts the value.
@@ -298,7 +334,7 @@ member's own tags on it. Its non-graph keys map one-for-one onto properties defi
 |------------|-------------------|-------------|---------|
 | `pod.creator` | `pod:creator` | 1 | Who created this pod's content — a `p:Person` |
 | `pod.owner` | `pod:owner` | 1+ (required, no upper bound) | Which of the pod's members hold the owner role — always includes `pod.creator`'s own value; a `p:Person`, never an `s:Service` |
-| `pod.categoryTag` | `pod:categoryTag` | 0..N | A category concept the member has tagged this pod with — a `skos:Concept` individual in `podcat:PodCategoryScheme` (e.g. `"podcat:FriendsOthers"`) or in a [category extension](README.md#category-extensions)'s own scheme (e.g. `"bhscat:BostonHubSociety"`). Any number of values, every one falling under the root of the pod's space (`pod.space.root`, or `podcat:Person` in the default space), and a pod with none is of the UserDefined (Custom) category. Only the concepts the member chose are written — implied broader concepts never are. The member's own, never shared; each offered as a suggestion when the pod is shared (see [Joining a Pod](app-behavior.md#joining-a-pod)) |
+| `pod.categoryTag` | `pod:categoryTag` | 0..N | A category concept the member has tagged this pod with — a `skos:Concept` individual in `podcat:PodCategoryScheme` (e.g. `"podcat:FriendsOthers"`) or in a [category extension](README.md#category-extensions)'s own scheme (e.g. `"bhscat:BostonHubSociety"`). Any number of values, every one falling under the root of the pod's space (`pod.space.root`, or `podcat:Person` in the default space), and a pod with none is of the UserDefined (Custom) category. Only the concepts the member chose are written — implied broader concepts never are. The member's own, never shared; each offered as a suggestion when the pod is shared (see [Joining a Pod](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#joining-a-pod)) |
 | `pod.space` | `pod:space` | 0..1 (absent = default space) | The pod space this pod sits in — whose life it belongs to (see [Pod Spaces](README.md#pod-spaces)). Absent for a pod in the default space, whose IRI `http://www.example.org/elepod/spaces/space-0` is synthesized and never written. Otherwise a mapping of three required keys and one optional one: `id`, the space's own IRI (`http://www.example.org/elepod/spaces/space-<N>`); `name`, the space's name (`pod:spaceName`); `root`, `"podcat:Person"` or `"podcat:Organization"` (`pod:spaceRoot`); and optionally `subject`, the person or organization whose life the space holds, e.g. `":Paula_Arnold"` (`pod:spaceSubject`). The default space's name (the user's own) and subject (`:Self`) are synthesized too, never written. Every pod in one space restates the same mapping, so each pod's synthesis is self-contained (integrity.md's YAML-11). The member's own, never shared; its name offered as a suggestion when the pod is shared |
 | `pod.userTag` | `pod:userTag` | 0..N | A free-text tag the member minted (e.g. a pet's name, to gather every pod about that pet). The member's own secret tag: never shared, never propagated, and never sent as a suggestion |
 | `pod.connector` | `pod:connector` | 0..N | A connector linking the member's own copy of the pod to a capability on their own device — an address book, a web browser, the device's location service, an on-device offer matcher (see [Connectors](README.md#connectors)). Always written as a list; see [`pod.connector` Entries](#podconnector-entries) below. The member's own, never shared |
@@ -472,7 +508,7 @@ identifier making that block independently addressable as `{id}#{block-id}`.
 
 A live tool is named by its own IRI, carried as its `pod.tool` entry's `id`, and that IRI is the
 tool's id. It exists so that a block link in the pod's note — a link to one of the pod's own tools
-(see [Pod Contents](app-behavior.md#pod-contents) in app-behavior.md) — has something stable to
+(see [Pod Contents](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#pod-contents) in elepod-app's app-behavior.md) — has something stable to
 resolve by. A tool's position among its pod's tools would not do: reordering the tools, or removing
 one, would silently retarget every link to the tools after it.
 
@@ -745,7 +781,7 @@ scaffolding only, not in the model.
 Two facts shape how the chat is held and projected. A chat is unlike the other content: a note
 is one document that members edit in place, concurrently, while a chat is append-only, authored per
 message, potentially far larger, and read at its tail far more often than in full. And every
-message reaches every member (see [Chat Area](app-behavior.md#chat-area) in app-behavior.md), so the
+message reaches every member (see [Chat Area](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#chat-area) in elepod-app's app-behavior.md), so the
 chat is shared, synced pod content like the note.
 
 What is still open is the vocabulary suggested for the projected messages, and whether this format
@@ -755,7 +791,7 @@ transcript is not a file anywhere.
 ### Where the note's format and block links go
 
 A pod's note is a rich-text document whose working format is the app's own, not Markdown (see
-[Pod Contents](app-behavior.md#pod-contents) in app-behavior.md), and which projects its content into
+[Pod Contents](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#pod-contents) in elepod-app's app-behavior.md), and which projects its content into
 the pod graph like every tool. The vocabulary suggested for that projection is not yet defined, and
 this format carries none of its triples, a gap in the scaffolding only; what reaches this document is
 the scaffolding's stand-in. The `X.md` file beside a DataBook is plain Markdown approximating the
@@ -823,7 +859,7 @@ What stays open is the reference rather than the storage. A graph is claim conte
 between members on a share, so whatever it holds has to still resolve in a recipient's own copy of
 the pod — after the pod has been renamed, retagged, or received under a name the recipient's other
 pods already use (see
-[Naming, Renaming, and Sharing](app-behavior.md#naming-renaming-and-sharing) in app-behavior.md).
+[Naming, Renaming, and Sharing](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#naming-renaming-and-sharing) in elepod-app's app-behavior.md).
 An identifier scoped to the pod itself survives all three; anything anchored outside it does not. In
 this repo a path relative to the pod's own folder is the scaffolding form of exactly that.
 

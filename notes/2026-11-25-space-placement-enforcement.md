@@ -38,11 +38,11 @@ These need judgment, so they go to the user's Assistant. As the user creates, ta
 
 This waits on two things the initial implementation does not have:
 
-- **read-only access to the user's list of spaces and their subjects**, since the ACRs currently confine the agent to the current pod. Spaces are not pod content and belong to the user alone, so this may be safe to grant early. It is tracked in [open-items.md](open-items.md#space-placement).
+- **read-only access to the user's list of spaces and their subjects**, since the ACRs currently confine the agent to the current pod. Spaces are not pod content and belong to the user alone, so this may be safe to grant early. It is tracked in [open-items.md](https://github.com/MeeFoundation/elepod-app/blob/main/notes/open-items.md#space-placement).
 - **a proactive mode**, in which the agent reacts to the user's pod actions rather than only to the user's messages.
 
 ## Where it is documented
 
-- app-behavior.md, [Pod Spaces](../app-behavior.md#pod-spaces): "Placement is half enforced", and the placement hint.
-- app-behavior.md, [Use Cases](../assistant.md#coaching-and-auto-filing): the fourth use case, Coaching pod placement.
+- app-behavior.md, [Pod Spaces](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#pod-spaces): "Placement is half enforced", and the placement hint.
+- app-behavior.md, [Use Cases](https://github.com/MeeFoundation/elepod-app/blob/main/assistant.md#coaching-and-auto-filing): the fourth use case, Coaching pod placement.
 - notes/open-items.md, Space placement item 2: the Assistant's access to the user's spaces.

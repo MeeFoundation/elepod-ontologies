@@ -5,7 +5,7 @@ field of some form.
 
 The app's forms are the only place a user sees or enters structured content:
 each field is derived from one sh:property constraint of the graph's own
-pod:shape (app-behavior.md's "Form Fields from SHACL Shapes"). Shapes are open,
+pod:shape (elepod-app's app-behavior.md, "Form Fields from SHACL Shapes"). Shapes are open,
 so a triple no constraint names still validates, but no form shows it, and
 neither the user nor the Assistant can enter it. This check closes that gap
 from both sides:

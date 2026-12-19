@@ -20,7 +20,7 @@ README.md describes a number of concepts that the Alice Walker example (example.
 8. **Links in the note.** The only link in the example is in Bob's meta note. Give one shared note:
    - a link to another pod;
    - a block link to one of its own tools, graphs or files, resolved by the tool's IRI;
-   - a link to a pod that doesn't exist yet, which creates it with no category tag ([Wikilink-Triggered Pod Creation](../app-behavior.md#wikilink-triggered-pod-creation)).
+   - a link to a pod that doesn't exist yet, which creates it with no category tag ([Wikilink-Triggered Pod Creation](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#wikilink-triggered-pod-creation)).
 9. **An untagged (Custom) pod.** example.md says that no pod is untagged. Add one with no category tag, whose member baseline comes from `ctpl:UserDefinedTemplatePod`. Placing it would also exercise the placement rule for an untagged pod.
 10. **Removing a tag leaves its tools.** Only adding a tag is shown. Have Alice remove a category tag that declared a form, and show that the form stays.
 
@@ -58,5 +58,5 @@ README.md describes a number of concepts that the Alice Walker example (example.
 
 - **The Pet branch:** only Medications and Care & Feeding are used. A Vet Visits or Vaccinations pod in Ginger's space would add more.
 - **Most Personal categories are unused**, including Insurance, Mortgages, Taxes, Legal, Education, Occasions and Food.
-- **Editing a claim made in several pods** is only mentioned in passing (Jane Starostina's name copied into *Appointment*). A short walk-through of [Editing a Claim Made in Several Pods](../app-behavior.md#editing-a-claim-made-in-several-pods) would cover it.
+- **Editing a claim made in several pods** is only mentioned in passing (Jane Starostina's name copied into *Appointment*). A short walk-through of [Editing a Claim Made in Several Pods](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#editing-a-claim-made-in-several-pods) would cover it.
 - **`pod:Calendar`, `pod:Canvas`, `pod:Map` and `pod:toolData`** are extension points or placeholders, so they're rightly left out until they have formats.

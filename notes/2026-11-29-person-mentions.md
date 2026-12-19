@@ -11,7 +11,7 @@ A record ontology uses it by declaring an object property per role, with range `
 ## Why it is built this way
 
 - **The document's wording is kept.** The name as written is what the paper says, titles and spelling included, whether or not anyone is linked.
-- **A link is a claim, so the user makes it.** Two people can share a name, so a link is never inferred from matching strings. The Assistant proposes matches in a plan, or asks when the user types the fact, and an unconfirmed name stays a name alone. See assistant.md's [How to Organize Information](../assistant.md#how-to-organize-information).
+- **A link is a claim, so the user makes it.** Two people can share a name, so a link is never inferred from matching strings. The Assistant proposes matches in a plan, or asks when the user types the fact, and an unconfirmed name stays a name alone. See assistant.md's [How to Organize Information](https://github.com/MeeFoundation/elepod-app/blob/main/assistant.md#how-to-organize-information).
 - **One node per mention.** A string property beside a person property cannot say which of two witness names goes with which person. A node keeps each name with its own link.
 - **Shared, not per-domain.** The same need arises in any record ontology, so the class lives in its own `other/` file rather than inside the Marriages ontology. It sits in `other/` because its properties describe a part of a record, never the person.
 - **Spouses stay as they are.** A marriage record says nothing without saying who married, so each `marriages:MarriageParty` keeps its required `marriages:spouse` link.

@@ -30,6 +30,6 @@ In Alice's People, Sophia, Ginger and Acme views, the *Sophia Walker*, *Paula Wa
 
 ## Where it is documented
 
-- app-behavior.md, [Space Links](../app-behavior.md#space-links), and the "From a pod to its party's space, and back" bullet in [Pod Spaces](../app-behavior.md#pod-spaces).
+- app-behavior.md, [Space Links](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#space-links), and the "From a pod to its party's space, and back" bullet in [Pod Spaces](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#pod-spaces).
 - README.md, [Pod Spaces](../README.md#pod-spaces): the match is computed, never stored.
 - example.md, [Tags and Views](../example.md#tags-and-views).
