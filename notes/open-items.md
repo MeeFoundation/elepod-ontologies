@@ -136,7 +136,7 @@ This item is about a *property* no form offers. A *value* no graph names yet, su
 
 ## Private advertising
 
-Raised 2026-12-19 with private advertising ([2026-12-19-private-advertising.md](2026-12-19-private-advertising.md)), now in README.md's [Private Advertising](../README.md#private-advertising) and app-behavior.md's [Offer Matcher](../app-behavior.md#offer-matcher), and extended the same day by the Elepod ad network ([2026-12-19-elepod-ad-network.md](2026-12-19-elepod-ad-network.md)), which is not yet in the docs.
+Raised 2026-12-19 with private advertising ([2026-12-19-private-advertising.md](2026-12-19-private-advertising.md)), now in README.md's [Private Advertising](../README.md#private-advertising) and app-behavior.md's [Offer Matcher](../app-behavior.md#offer-matcher), and extended the same day by the Elepod ad network ([2026-12-19-elepod-ad-network.md](2026-12-19-elepod-ad-network.md)), drafted in [ad-network.md](../ad-network.md).
 
 ### 1. Hosting and vetting
 
