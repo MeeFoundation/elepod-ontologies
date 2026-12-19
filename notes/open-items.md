@@ -136,32 +136,12 @@ This item is about a *property* no form offers. A *value* no graph names yet, su
 
 ## Private advertising
 
-Raised 2026-12-19 with private advertising ([2026-12-19-private-advertising.md](2026-12-19-private-advertising.md)), now in README.md's [Private Advertising](../README.md#private-advertising) and app-behavior.md's [Offer Matcher](../app-behavior.md#offer-matcher), and extended the same day by the Elepod ad network ([2026-12-19-elepod-ad-network.md](2026-12-19-elepod-ad-network.md)), drafted in [ad-network.md](../ad-network.md).
+Raised 2026-12-19 with private advertising, now in README.md's [Private Advertising](../README.md#private-advertising) and app-behavior.md's [Offer Matcher](../app-behavior.md#offer-matcher). The whole design, its reasoning and the ad network's own open questions are in the [elepod-ad-network](https://github.com/MeeFoundation/elepod-ad-network) repo. These two concern what lands in a pod.
 
-### 1. Hosting and vetting
-
-Merchants publish signed campaigns through the Elepod ad network, whose platform The Mee Foundation specifies and commercial providers host. To decide: who may host it, how hosts stay in step so that every instance sees every campaign, and how a fraudulent or misleading campaign is removed, since a signature shows who published an offer, not that the offer is honest.
-
-### 2. Campaign size
-
-Every instance fetches every campaign, creatives included, which is what keeps fetching from revealing anything about a member. Fetching only part, by region for example, would reveal which part a member is interested in. To decide: how every instance can keep fetching everything as campaigns multiply, or how a partial fetch avoids that leak.
-
-### 3. Offer lifecycle
+### 1. Offer lifecycle
 
 `offers:validThrough` records an offer's last day, but nothing says what happens after it. To decide: who removes an expired `pod:offer` from the member's copy of a pod, and whether a pod's offers stay when the member removes its `pod:OfferMatcher`.
 
-### 4. Billing and measurement
-
-Each creative carries a bid, which implies payment per impression or per take-up. The matcher could report anonymous aggregate counts per creative and nothing per member, but the mechanism is undesigned: what is counted, how the counts reach merchants and hosts without identifying anyone, and whether a member can turn reporting off.
-
-### 5. Targeting that would leak
-
-Customer-match lists, retargeting and lookalike audiences depend on knowing who someone is or what they did elsewhere, and shipping a merchant's customer list to every instance would publish its customers. To decide: whether these are simply unsupported, and how the platform tells a merchant so when it imports a campaign.
-
-### 6. Unmappable targeting
-
-The matcher normalizes each creative's audience definition into the IAB Tech Lab Audience Taxonomy before comparing it with the pod's data. To decide: what happens to targeting that has no Audience Taxonomy segment, and whether the campaign-side mapping is done once by the platform and shipped with the campaign.
-
-### 7. Showing why an offer matched
+### 2. Showing why an offer matched
 
 To decide: whether an `offers:Offer` records the Audience Taxonomy segments that matched, so the member can see why they got it, given that those segments are inferences about the member and stay secret with the offer.

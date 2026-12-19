@@ -14,7 +14,7 @@ Review `README.md`, `example.md`, `app-behavior.md` and `assistant.md` and move 
 | `app-behavior.md` | **App behavior** built on top of the data: what a user can do and sees, lifecycle, sharing, permissions, naming, search, views — in the general case. | Describes what the *app* does, not what the *data model* is, stated in general terms rather than through the Alice example — and is not about the Assistant. |
 | `assistant.md` | **The Assistant**: what it is to the user, the Assistant experience, its Assistant instructions, how it appears in a pod's chat, its access, characteristics and ACRs — in the general case. | Describes what the user's Assistant does, may do, or how the user interacts with it. |
 
-`pod-databook.md` (the `.databook.md` format, all scaffolding), `storage.md` (where pod content lives) and `ad-network.md` (private advertising as a whole, and the Elepod ad network) are the canonical homes for their own subjects; this skill does not edit them, but uses them as move targets' existing homes (see step 2 of the Method below).
+`pod-databook.md` (the `.databook.md` format, all scaffolding) and `storage.md` (where pod content lives) are the canonical homes for their own subjects; this skill does not edit them, but uses them as move targets' existing homes; private advertising as a whole lives in the separate `elepod-ad-network` repo, and text about it moves there by hand (see step 2 of the Method below).
 
 ## The four sweeps
 
