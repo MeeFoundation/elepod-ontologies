@@ -26,9 +26,9 @@ An offer says something about the member it targets: what the matcher inferred a
 ## On-device matching
 
 - **The connector.** A new `pod:Connector` subclass, `pod:OfferMatcher`, running on the member's own device.
-- **No remote language model or service.** The matcher sends no pod content to a remote language model or any other remote service: any model it uses runs on the device. Its only network traffic is fetching the public catalog feed.
+- **No remote language model or service.** The matcher sends no pod content to a remote language model or any other remote service: any model it uses runs on the device. Its only network traffic is fetching merchants' catalogs.
 - **Widening `pod:Connector`.** `pod.ttl` defines a connector as a link from one member's copy of a pod to a capability on their own device (an address book, a web browser, a location service), which holds no pod content of its own, what it brings in becoming ordinary pod content. The offer matcher differs on both counts: it is a module that runs on the device rather than a capability the device already has, and what it brings in, offers, becomes secret data on the member's own copy rather than pod content. The definition widens to cover both: *a link from one member's own copy of a pod to a capability on that member's own device, whether one the device already offers (an address book, a web browser, a location service) or a module that runs there (an offer matcher), contributing that capability to the app's UI for that member alone; what it brings in becomes either ordinary pod content or data on the member's own copy, such as offers.* The rest holds unchanged: the connector is never sent when the pod is shared, holds no pod content of its own, keeps its own state in `pod:moduleTag`s, and is not a member.
-- **Merchant catalogs are broadcast.** Merchants publish signed offer catalogs to a public feed that every instance fetches alike, so fetching reveals nothing about anyone.
+- **Merchants host their own catalogs.** There is no central feed. Each merchant publishes a signed offer catalog of its own, which every instance fetches alike, so fetching reveals nothing about anyone.
 - **Matching is local.** The member adds the offer matcher to their own copy of each pod they want matched (vehicles, homes, travel, interests). It reads the pod with the member's access and matches catalog offers against its content on the device.
 - **Whole pods only.** The offer matcher reads the whole pod it is added to. The member chooses which pods it reads, never which graphs within a pod.
 - **Off by default.** The offer matcher is on no pod until the member turns it on. Turning it on for one or more pods at once is an app feature; the model records only the resulting `pod:OfferMatcher` connector on each pod's copy.
@@ -54,7 +54,7 @@ Alice's copy (pod:SecretPod: what only she sees)
 ```
 
 1. Alice adds the offer matcher to her copy of the RAV4 pod. It is neither her Assistant nor a member of the pod. The pod sits in her default space and is about her car, so no warning appears.
-2. The connector fetches the public catalog feed. On her device, it matches the catalog against what Alice can read in the pod, for example finding a tire offer because the odometer reading is high.
+2. The connector fetches merchants' catalogs. On her device, it matches them against what Alice can read in the pod, for example finding a tire offer because the odometer reading is high.
 3. It writes the match to Alice's own copy of the pod, and it appears in her secret Offers panel. If anyone else were a member of the pod, they would see neither the offer, nor the connector, nor that a match was made.
 4. It records in its module tags that the offer was shown.
 5. If Alice takes up the offer, she creates a new pod with the tire merchant's `s:ServiceProvider`. That is the only new pod, and the first point at which the merchant learns who she is.
@@ -77,7 +77,7 @@ Placed by CLAUDE.md's Where a New Term Goes:
 
 ## Open questions
 
-- **Running the catalog feed.** Who operates it, and how merchants are vetted: a signature shows who published an offer, not that the offer is honest.
+- **Finding and trusting catalogs.** How an instance learns which catalogs exist without that list becoming a central feed under another name, and how a dishonest catalog is kept off members' devices: a signature shows who published an offer, not that the offer is honest.
 - **Catalog size.** Every instance fetches every catalog. Fetching only part, by region for example, would reveal which part a member is interested in.
 - **Offer lifecycle.** Who removes an expired offer from the member's copy, and whether offers stay when the member removes the matcher from a pod.
 - **Measurement.** Merchants will want conversion figures. The connector could report anonymous aggregate counts per offer (shown, redeemed) and nothing per member; the mechanism is undesigned.

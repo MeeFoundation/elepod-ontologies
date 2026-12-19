@@ -138,13 +138,13 @@ This item is about a *property* no form offers. A *value* no graph names yet, su
 
 Raised 2026-12-19 with private advertising ([2026-12-19-private-advertising.md](2026-12-19-private-advertising.md)), now in README.md's [Private Advertising](../README.md#private-advertising) and app-behavior.md's [Offer Matcher](../app-behavior.md#offer-matcher).
 
-### 1. Running the catalog feed
+### 1. Finding and trusting catalogs
 
-Merchants publish signed offer catalogs to a public feed that every instance fetches alike. To decide: who operates the feed, and how merchants are vetted, since a signature shows who published an offer, not that the offer is honest.
+There is no central feed: each merchant hosts a signed offer catalog of its own, which every instance fetches alike. To decide: how an instance learns which catalogs exist — a published directory, a list bundled with the app, catalogs that link to other catalogs — without that list becoming a central feed under another name; and how a fraudulent or misleading catalog is kept off members' devices, since a signature shows who published an offer, not that the offer is honest.
 
 ### 2. Catalog size
 
-Every instance fetches every catalog, which is what keeps fetching from revealing anything about a member. As catalogs grow, fetching only part of them, by region for example, would reveal which part a member is interested in. To decide: how the feed stays fetchable whole, or how a partial fetch avoids that leak.
+Every instance fetches every merchant's catalog, which is what keeps fetching from revealing anything about a member. As merchants multiply and catalogs grow, fetching only part of them, by region for example, would reveal which part a member is interested in. To decide: how every instance can keep fetching every catalog, or how a partial fetch avoids that leak.
 
 ### 3. Offer lifecycle
 
