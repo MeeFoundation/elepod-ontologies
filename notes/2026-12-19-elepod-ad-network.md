@@ -2,7 +2,7 @@
 
 This note extends [private advertising](2026-12-19-private-advertising.md) into an ad network that merchants can use. Everything that note settles still holds: the offer matcher (`pod:OfferMatcher`) is a connector on the member's own copy of a pod, and is never a tool or a member. Offers are secret to the member. The app warns before matching a pod about someone else, never matches an emergency pod, and lets a member share an offer only by explicitly copying it into their own member graph. Taking an offer up goes through the "leaving the protected world" warning and opens in the member's paired browser. This note covers where offers come from, how they are matched and chosen, and how they are shown. None of it is in the docs or ontologies yet.
 
-**Goal.** The Elepod ad network lets a merchant reach Elepod members with little more work than adding one more ad network beside the ones it already uses. Nothing about any member reaches the merchant, the network, or any host of the network until the member takes an offer up.
+**Goal.** Private advertising aims to enable internet advertising tailored to the member's interests while eliminating the need for surveillance by cookies and other tracking technologies. The Elepod ad network lets a merchant reach Elepod members with little more work than adding one more ad network beside the ones it already uses. Nothing about any member reaches the merchant, the network, or any host of the network until the member takes an offer up.
 
 ## The platform
 
