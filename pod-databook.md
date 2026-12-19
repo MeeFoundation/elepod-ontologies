@@ -301,7 +301,8 @@ member's own tags on it. Its non-graph keys map one-for-one onto properties defi
 | `pod.categoryTag` | `pod:categoryTag` | 0..N | A category concept the member has tagged this pod with — a `skos:Concept` individual in `podcat:PodCategoryScheme` (e.g. `"podcat:FriendsOthers"`) or in a [category extension](README.md#category-extensions)'s own scheme (e.g. `"bhscat:BostonHubSociety"`). Any number of values, every one falling under the root of the pod's space (`pod.space.root`, or `podcat:Person` in the default space), and a pod with none is of the UserDefined (Custom) category. Only the concepts the member chose are written — implied broader concepts never are. The member's own, never shared; each offered as a suggestion when the pod is shared (see [Joining a Pod](app-behavior.md#joining-a-pod)) |
 | `pod.space` | `pod:space` | 0..1 (absent = default space) | The pod space this pod sits in — whose life it belongs to (see [Pod Spaces](README.md#pod-spaces)). Absent for a pod in the default space, whose IRI `http://www.example.org/elepod/spaces/space-0` is synthesized and never written. Otherwise a mapping of three required keys and one optional one: `id`, the space's own IRI (`http://www.example.org/elepod/spaces/space-<N>`); `name`, the space's name (`pod:spaceName`); `root`, `"podcat:Person"` or `"podcat:Organization"` (`pod:spaceRoot`); and optionally `subject`, the person or organization whose life the space holds, e.g. `":Paula_Arnold"` (`pod:spaceSubject`). The default space's name (the user's own) and subject (`:Self`) are synthesized too, never written. Every pod in one space restates the same mapping, so each pod's synthesis is self-contained (integrity.md's YAML-11). The member's own, never shared; its name offered as a suggestion when the pod is shared |
 | `pod.userTag` | `pod:userTag` | 0..N | A free-text tag the member minted (e.g. a pet's name, to gather every pod about that pet). The member's own secret tag: never shared, never propagated, and never sent as a suggestion |
-| `pod.connector` | `pod:connector` | 0..N | A connector linking the member's own copy of the pod to a capability on their own device — an address book, a web browser, the device's location service (see [Connectors](README.md#connectors)). Always written as a list; see [`pod.connector` Entries](#podconnector-entries) below. The member's own, never shared |
+| `pod.connector` | `pod:connector` | 0..N | A connector linking the member's own copy of the pod to a capability on their own device — an address book, a web browser, the device's location service, an on-device offer matcher (see [Connectors](README.md#connectors)). Always written as a list; see [`pod.connector` Entries](#podconnector-entries) below. The member's own, never shared |
+| `pod.offer` | `pod:offer` | 0..N | An offer matched against this pod for the member by their offer matcher (see [Private Advertising](README.md#private-advertising)). Always written as a list; see [`pod.offer` Entries](#podoffer-entries) below. The member's own and secret: never shared, never sent when the pod is shared |
 | `pod.moduleTag` | `pod:moduleTag` | 0..N | A tag written by this member's own service module for its own bookkeeping. Each entry is a mapping of three sub-keys — `namespace`, `key`, `value` (`pod:tagNamespace`/`pod:tagKey`/`pod:tagValue`), e.g. `namespace: "foundation.mee.applecontacts"`, `key: "group"`, `value: "Christmas List"` — not a single string. Never displayed and never findable by the user — reachable only by the writing module, within its own namespace — and **local to this member's copy** — the one piece of pod content that does not propagate on a share |
 
 Values are written as quoted CURIEs (`"podcat:Pets"`) or bare local names (`":Self"`); both are
@@ -369,7 +370,24 @@ Always written as a list. Sub-keys, and no others — a connector holds no pod c
 | Sub-key | Required | Value |
 |---------|----------|-------|
 | `id` | yes | The connector's full IRI, minted and fixed exactly as a tool's is — see [Tool Ids](#tool-ids) |
-| `type` | yes | Which connector class this is: `contacts`, `browser` or `location`, mapping to `pod:Contacts`/`pod:Browser`/`pod:Location`. All three appear in the example pods — `browser` in the PRIVO and Facenook pods, `contacts` in the Bob Johnson and Fred Flintstone pods, `location` in the Soccer Carpool pod |
+| `type` | yes | Which connector class this is: `contacts`, `browser`, `location` or `offerMatcher`, mapping to `pod:Contacts`/`pod:Browser`/`pod:Location`/`pod:OfferMatcher`. All four appear in the example pods — `browser` in the PRIVO and Facenook pods, `contacts` in the Bob Johnson and Fred Flintstone pods, `location` in the Soccer Carpool pod, `offerMatcher` in the RAV4 pod |
+
+### `pod.offer` Entries
+
+One entry per offer the member's offer matcher has matched against this pod; zero is the ordinary
+case. Always written as a list. Each entry becomes an `offers:Offer` node (`other/offers.ttl`),
+validated by `other/shacl/offers-shacl.ttl`'s `:OfferShape` in the pod pass. Sub-keys, and no others:
+
+| Sub-key | Required | Value |
+|---------|----------|-------|
+| `id` | yes | The offer's full IRI, `http://www.example.org/elepod/offers/offer-<NN>`, minted and fixed as a tool's is, in a sequence of its own (integrity.md's YAML-10) |
+| `merchant` | yes | The merchant's name as the catalog gives it, synthesized as an `offers:merchant` `mention:OrganizationMention` carrying it as `mention:nameAsWritten` |
+| `catalog` | yes | The URI of the catalog that published the offer (`offers:catalog`) |
+| `link` | yes | The web address the member follows to take the offer up (`offers:link`) |
+| `price` | no | The offered price, a decimal (`offers:price`) |
+| `priceCurrency` | no | Its three-letter ISO 4217 code, e.g. `"USD"` (`offers:priceCurrency`) |
+| `validThrough` | no | The last day the offer can be taken up, a date (`offers:validThrough`) |
+| `note` | no | What the offer says, synthesized as a CCO note (described by, has text value) |
 
 <a id="graph-ids"></a>
 
@@ -696,7 +714,7 @@ No single tool checks the whole format. It is enforced in three places:
   entry carries), YAML-3 (`pod-<NN>` id pattern), FS-5 (folder ↔ pod-databook structure),
   YAML-5 (`title:` matches the folder's OS name), TTL-3/TTL-4 (a `shape:` value against the
   graph's own content, and against the templates of the pod's category tags), YAML-9
-  (`pod.categoryTag`/`pod.userTag`/`pod.moduleTag` well-formedness), YAML-10 (`tool-<NN>` id pattern and
+  (`pod.categoryTag`/`pod.userTag`/`pod.moduleTag` well-formedness), YAML-10 (`tool-<NN>`, `connector-<NN>` and `offer-<NN>` id patterns and
   uniqueness), YAML-11 (`pod.space` well-formedness), and TTL-9 (pod spaces across every pod,
   and each pod's tags against its space's root).
 - **`helpers/validate.py`** — synthesizes `pod:` triples from the frontmatter and runs SHACL
@@ -706,7 +724,8 @@ No single tool checks the whole format. It is enforced in three places:
   keys are actually consumed. It reads exactly: top-level `id` and `type`;
   `pod.categoryTag`, `pod.space.{id,name,root,subject}`, `pod.creator`, `pod.owner`, `pod.userTag`, `pod.moduleTag[].{namespace,key,value}`;
   `pod.member[].{id,claimant,subject,shape}`; and
-  `pod.tool[].{id,type,formTopic,graph[].{id,claimant,shape}}`; and `pod.connector[].{id,type}`. No other key is consumed anywhere; an
+  `pod.tool[].{id,type,formTopic,graph[].{id,claimant,shape}}`; `pod.connector[].{id,type}`; and
+  `pod.offer[].{id,merchant,catalog,link,price,priceCurrency,validThrough,note}`. No other key is consumed anywhere; an
   unrecognized key is silently ignored.
 
 ## Open Questions
@@ -764,8 +783,9 @@ description names.
 `pod:Calendar` and `pod:Canvas` are declared with no suggested vocabulary yet, so this document has
 nothing to say about what a calendar's entries or a canvas's drawing surface look like on disk, and a
 place a member puts on a map has none either.
-A connector (`pod:Contacts`, `pod:Browser`, `pod:Location`) has none by design: what it brings in
-becomes ordinary pod content, a graph or a file in one — for `pod:Location`, the member's map graph.
+A connector (`pod:Contacts`, `pod:Browser`, `pod:Location`, `pod:OfferMatcher`) has none by design: what it
+brings in becomes ordinary pod content, a graph or a file in one — for `pod:Location`, the member's map
+graph — or, for `pod:OfferMatcher`, `pod.offer` entries on the member's own copy.
 
 Settling the rest lands in two places: a `pod.tool` entry needs whatever keys that kind's data
 calls for alongside `type`, and the body needs somewhere to put the content.

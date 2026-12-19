@@ -17,8 +17,10 @@ Each pod gets two passes:
 1. **Pod pass** — the pod's whole content at once: every one of its
    embedded graphs' Turtle, plus the `pod:` triples synthesized from its own
    `pod.*` frontmatter (databook_graphs.process_pod_databook). Validated
-   against the four general shapes files — pod-shacl (the pod model
-   itself), persona-shacl, organization-shacl, service-shacl. The graph Turtle
+   against the general shapes files — pod-shacl (the pod model
+   itself), persona-shacl, organization-shacl, service-shacl,
+   sources-shacl, and offers-shacl with mentions-shacl (see
+   POD_SHAPES_FILES). The graph Turtle
    has to be in here, not just the frontmatter triples: pod-shacl's
    :SharedPodShape constrains creator/owner with `sh:class p:Person` and
    :CGraphShape constrains claimant with
@@ -236,7 +238,7 @@ BASE_ONTOLOGY_FILES = [
     "other/medical.ttl", "other/service-accounts.ttl",
     "other/banking.ttl", "other/residences.ttl", "other/itineraries.ttl",
     "other/education.ttl", "other/marriages.ttl", "other/emergency.ttl", "other/mentions.ttl",
-    "other/sources.ttl",
+    "other/sources.ttl", "other/offers.ttl",
     "persona-ext/directory-profile.ttl", "persona-ext/acquaintance.ttl",
     "organization.ttl", "service.ttl",
 ] + sorted(glob.glob("pod-category-ext/*.ttl"))
@@ -260,12 +262,18 @@ TEMPLATE_PASS_ONTOLOGY_FILES = BASE_ONTOLOGY_FILES + ["pod-category-templates.tt
 # other/shacl/sources-shacl.ttl is here rather than there: its shapes are
 # companion shapes for the files (sources:SourceItem individuals) and
 # extractions any graph may carry, whatever its own form shape.
+# other/shacl/offers-shacl.ttl is here too: an offer is not graph content but
+# a pod:offer value on the member's own pod:SecretPod, synthesized from
+# pod.offer, so only this pass sees it; mentions-shacl.ttl comes with it,
+# since :OfferShape reaches mentionshapes:OrganizationMentionShape.
 POD_SHAPES_FILES = [
     "shacl/pod-shacl.ttl",
     "shacl/persona-shacl.ttl",
     "shacl/organization-shacl.ttl",
     "shacl/service-shacl.ttl",
     "other/shacl/sources-shacl.ttl",
+    "other/shacl/offers-shacl.ttl",
+    "other/shacl/mentions-shacl.ttl",
 ]
 
 TARGET_PROPS = [SH.targetClass, SH.targetNode, SH.targetObjectsOf, SH.targetSubjectsOf]

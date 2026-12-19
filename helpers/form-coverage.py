@@ -107,6 +107,9 @@ EXEMPT_NAMESPACES = {
     # Member identity of a service: written by the joining service, or by the
     # app when the user sets up their Assistant.
     "http://mee.foundation/ontologies/service#",
+    # An offer: written by the member's offer matcher from a merchant's
+    # catalog, and shown in the Offers panel, never in a form.
+    "http://mee.foundation/ontologies/offers#",
 }
 EXEMPT = {
     RDF.type, RDFS.label,

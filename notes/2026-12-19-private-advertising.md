@@ -4,7 +4,7 @@
 
 The name uses "private" in its everyday sense, which clashes with this project's own terms. Elepod defines *private* as shared within a pod, and *secret* as never shared with anyone else. By that definition, the matching and the offers it produces are secret, so the precise name would be "secret advertising". That sounds strange, so we use the catchier name.
 
-A proposal, not yet reflected in any ontology or doc: an on-device offer-matching connector, which a member adds to their own copy of a pod, is the only kind of advertising Elepod allows.
+An on-device offer-matching connector, which a member adds to their own copy of a pod, is the only kind of advertising Elepod allows. The design is now in the ontologies and docs: `pod:OfferMatcher` and `pod:offer` in `pod.ttl`, `offers:Offer` in `other/offers.ttl`, README.md's [Private Advertising](../README.md#private-advertising), app-behavior.md's [Offer Matcher](../app-behavior.md#offer-matcher), and the RAV4 offer in example.md's [Private Advertising](../example.md#private-advertising). This note keeps the reasoning and the open questions.
 
 **Governing rule: offers are secret.** Unless the member explicitly overrides it, an offer is seen only by the member it was made for. No other member of the pod sees it, owners included.
 
@@ -72,7 +72,7 @@ Acting on an offer is the first moment the merchant learns anything about the me
 
 Placed by CLAUDE.md's Where a New Term Goes:
 
-- **`other/offers.ttl`** (new), with its shapes in `other/shacl/offers-shacl.ttl`: the offer class, aligned to schema.org `Offer`, since an offer is a record.
+- **`other/offers.ttl`**, with its shapes in `other/shacl/offers-shacl.ttl`: the offer class, aligned to schema.org `Offer`, since an offer is a record.
 - **`pod.ttl`**: `pod:offer`, its range the offer class in `other/offers.ttl`, referenced by name; `pod:OfferMatcher`, a `pod:Connector` subclass; and the widened `pod:Connector` comment.
 
 ## Open questions

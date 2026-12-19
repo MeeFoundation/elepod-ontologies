@@ -1,0 +1,100 @@
+@prefix : <http://mee.foundation/ontologies/offers/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix offers: <http://mee.foundation/ontologies/offers#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<http://mee.foundation/ontologies/offers/shapes> rdf:type owl:Ontology ;
+    owl:imports <http://mee.foundation/ontologies/offers> ;
+    owl:versionIRI <http://mee.foundation/ontologies/offers/shapes/1.0.0> ;
+    dc:date "2026-12-19"^^xsd:date ;
+    rdfs:label "Offers SHACL Shapes"@en ;
+    rdfs:comment """SHACL shapes for offers:Offer nodes, the values of pod:offer on a member's own
+                    copy of a pod. Targets offers:Offer individuals directly. Requires what makes an
+                    offer traceable and actionable — its merchant (an organization mention validated
+                    through mentionshapes:OrganizationMentionShape in other/shacl/mentions-shacl.ttl,
+                    which a validator loads beside this file), its catalog and its link — and caps
+                    the rest at one value each. Paired with other/offers.ttl, the ontology it
+                    validates."""@en .
+
+
+#################################################################
+#  Offer Shape
+#  Targets offers:Offer individuals.
+#  Required: merchant, catalog, link.
+#  Optional: price, price currency, valid through, a CCO note.
+#################################################################
+
+:OfferShape
+    a sh:NodeShape ;
+    sh:targetClass offers:Offer ;
+
+    sh:property [
+        sh:path offers:merchant ;
+        dash:editor dash:DetailsEditor ;
+        sh:class mention:OrganizationMention ;
+        sh:node mentionshapes:OrganizationMentionShape ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Merchant"@en ;
+        sh:message "An Offer must have exactly one offers:merchant, an OrganizationMention."@en
+    ] ;
+    sh:property [
+        sh:path offers:catalog ;
+        sh:datatype xsd:anyURI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Catalog"@en ;
+        sh:message "An Offer must have exactly one offers:catalog URI."@en
+    ] ;
+    sh:property [
+        sh:path offers:link ;
+        sh:datatype xsd:anyURI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Link"@en ;
+        sh:message "An Offer must have exactly one offers:link URI."@en
+    ] ;
+    sh:property [
+        sh:path offers:price ;
+        sh:datatype xsd:decimal ;
+        sh:maxCount 1 ;
+        sh:name "Price"@en ;
+        sh:message "An Offer may have at most one offers:price, an xsd:decimal."@en
+    ] ;
+    sh:property [
+        sh:path offers:priceCurrency ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[A-Z]{3}$" ;
+        sh:maxCount 1 ;
+        sh:name "Currency"@en ;
+        sh:message "An Offer may have at most one offers:priceCurrency, a three-letter ISO 4217 code."@en
+    ] ;
+    sh:property [
+        sh:path offers:validThrough ;
+        sh:datatype xsd:date ;
+        sh:maxCount 1 ;
+        sh:name "Valid through"@en ;
+        sh:message "An Offer may have at most one offers:validThrough, an xsd:date."@en
+    ] ;
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001917> ;  # described by
+        dash:editor dash:DetailsEditor ;
+        sh:class <https://w3id.org/cco-domains/cco/ent00000048> ;  # note
+        sh:name "Offer"@en ;
+        sh:node [
+            sh:property [
+                sh:path <https://w3id.org/cco-domains/cco/ont00001765> ;  # has text value
+                sh:datatype xsd:string ;
+                sh:minCount 1 ;
+                sh:maxCount 1
+            ]
+        ] ;
+        sh:message "Each note describing the offer must carry exactly one text value."@en
+    ] .

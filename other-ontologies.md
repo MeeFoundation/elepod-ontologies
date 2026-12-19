@@ -18,6 +18,7 @@ Throughout this document we use these short-hands, in addition to those [README.
 - `marriages:` for the `other/marriages.ttl` namespace (`http://mee.foundation/ontologies/marriages#`) — see [Marriages Ontology](#marriages-ontology)
 - `emergency:` for the `other/emergency.ttl` namespace (`http://mee.foundation/ontologies/emergency#`) — see [Emergency Ontology](#emergency-ontology)
 - `mention:` for the `other/mentions.ttl` namespace (`http://mee.foundation/ontologies/mention#`) — see [Mentions Ontology](#mentions-ontology)
+- `offers:` for the `other/offers.ttl` namespace (`http://mee.foundation/ontologies/offers#`) — see [Offers Ontology](#offers-ontology)
 - `sources:` for the `other/sources.ttl` namespace (`http://mee.foundation/ontologies/sources#`) — see [Sources Ontology](#sources-ontology)
 
 For worked examples of these ontologies in use, see [example.md](example.md).
@@ -357,6 +358,38 @@ Throughout this section, `emergency:` is both the file's real Turtle prefix and 
 ### Emergency Ontology Validation
 
 `other/shacl/emergency-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked household plan, see [example.md](example.md#emergency-plan).
+
+## Offers Ontology
+
+The Offers ontology (`other/offers.ttl`) is a small `other/` peer ontology for a record a person merely *has*: an offer a merchant makes, matched for them by [private advertising](README.md#private-advertising). Merchants publish signed offer catalogs to a public feed, the member's own offer matcher (`pod:OfferMatcher`) matches them against a pod's content on the member's device, and each match is an `offers:Offer` on the member's own copy of that pod, linked by `pod:offer`. An offer is secret to that member, so it is never graph content: it sits on the member's copy beside their connectors and tags, and `persona.ttl` carries no link into it.
+
+An offer records where it came from and how to act on it. Its merchant and catalog make it traceable, and its link is what the member follows to take it up; without the link it cannot be acted on. The class and its properties follow schema.org's `Offer` (its seller, url, price, priceCurrency and validThrough), without importing schema.org.
+
+Throughout this section, `offers:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/offers#`).
+
+### Offer-Related Classes and Properties
+
+**Classes:**
+
+- `offers:Offer` — one offer a merchant makes: a product or service at a price, for a time. Named by its own IRI, so that a member's explicit copy of it into shared content can name it with `prov:wasDerivedFrom`. What the offer says is a CCO note (described by, has text value), as for `itineraries:Itinerary`.
+
+**Properties of `offers:Offer`:**
+
+- `offers:merchant` — the merchant making the offer, a `mention:OrganizationMention`: its name as the catalog gives it, and optionally the `o:Organization` it is, once the member has confirmed the match. Required, exactly one.
+- `offers:catalog` — the URI of the signed catalog that published the offer. Required, exactly one.
+- `offers:link` — the web address the member follows to take the offer up, such as the merchant's product page. Required, exactly one.
+- `offers:price` — the offered price, an `xsd:decimal`. At most one.
+- `offers:priceCurrency` — the currency of the price, a three-letter ISO 4217 code such as `"USD"`. At most one.
+- `offers:validThrough` — the last day the offer can be taken up, an `xsd:date`. At most one.
+
+### Offers Ontology Files
+
+- **`other/offers.ttl`** — Defines the class and properties above. Carries no `owl:imports`.
+- **`other/shacl/offers-shacl.ttl`** — `:OfferShape` requires exactly one merchant, validated through `mentionshapes:OrganizationMentionShape` (exactly one name as written, at most one confirmed organization), exactly one catalog and exactly one link, each an `xsd:anyURI`; caps the price, the currency (held to three capital letters) and the last day at one value each; and requires each note to carry exactly one text value.
+
+### Offers Ontology Validation
+
+An offer is not graph content, so `other/shacl/offers-shacl.ttl` runs in the pod pass, against the offers synthesized from each pod's own frontmatter, rather than in the template pass. See [Validation](example.md#validation). For a worked offer, see [example.md](example.md#private-advertising).
 
 ## Mentions Ontology
 

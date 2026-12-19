@@ -13,10 +13,11 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix offers: <http://mee.foundation/ontologies/offers#> .
 
 <http://mee.foundation/ontologies/pod/shapes> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod/shapes/10.14.0> ;
-    dc:date "2026-12-16"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod/shapes/10.15.0> ;
+    dc:date "2026-12-19"^^xsd:date ;
     rdfs:label "Pod Ontology SHACL Validation Shapes"@en ;
     rdfs:comment "SHACL validation shapes for pod:Pod DataBook instances (the content facet of a pod) the pod:Tool nodes a pod carries, and the graph DataBook instances a pod links to — pod:MemberGraph via pod:member, pod:FormGraph via a form's own pod:formGraph, pod:MapGraph via a map's own pod:mapGraph, and the pod:Position a map graph holds — and the pod:PodSpace each pod sits in, in the Pod Ontology."@en .
 
@@ -276,6 +277,36 @@
         sh:message "A pod:SecretPod's pod:connector values must each be a pod:Connector."@en
     ] ;
 
+    # pod:offer — zero or more, the member's own secret offers, matched on
+    # their device by a pod:OfferMatcher. Each node's own form is
+    # other/shacl/offers-shacl.ttl's :OfferShape.
+    sh:property [
+        sh:path pod:offer ;
+        sh:class offers:Offer ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A pod:SecretPod's pod:offer values must each be an offers:Offer named by its own IRI."@en
+    ] ;
+
+    # No pod:OfferMatcher on an emergency pod: one tagged podcat:Emergency,
+    # or one holding an emergency-plan form. The form is shared content, so
+    # removing the tag, which is the member's own, does not lift the rule.
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A pod:OfferMatcher may not sit on an emergency pod (tagged podcat:Emergency or holding an emergency-plan form)."@en ;
+        sh:select """
+            SELECT DISTINCT $this ?matcher
+            WHERE {
+                $this <http://mee.foundation/ontologies/pod#connector> ?matcher .
+                ?matcher a <http://mee.foundation/ontologies/pod#OfferMatcher> .
+                {
+                    $this <http://mee.foundation/ontologies/pod#categoryTag> <http://mee.foundation/ontologies/pod-categories#Emergency> .
+                } UNION {
+                    $this <http://mee.foundation/ontologies/pod#tool>/<http://mee.foundation/ontologies/pod#formGraph>/<http://mee.foundation/ontologies/pod#shape> <http://mee.foundation/ontologies/emergency/shapes#EmergencyPlanShape> .
+                }
+            }
+        """
+    ] ;
+
     # Every pod:categoryTag value must reach the pod's own space root,
     # following skos:broader transitively and an extension concept's
     # skos:broadMatch into the core taxonomy. This is what keeps a
@@ -402,7 +433,8 @@
 #  points at it rather than by its class, since both roles use the same
 #  tool classes (pod:Note, pod:Chat, pod:Form, pod:Calendar,
 #  pod:Canvas, pod:Map). A
-#  pod:Connector (pod:Contacts, pod:Browser, pod:Location) appears in the same two
+#  pod:Connector (pod:Contacts, pod:Browser, pod:Location,
+#  pod:OfferMatcher) appears in the same two
 #  roles, live via pod:connector on a member's own pod:SecretPod and
 #  declared via the same pod:declaresTool.
 #  So these shapes target sh:targetObjectsOf, never sh:targetClass:
@@ -425,8 +457,8 @@
 #                         links resolve by.
 #    :LiveConnectorShape — a live connector, reached by
 #                         pod:connector from a pod:SecretPod. A
-#                         pod:Contacts, pod:Browser or pod:Location,
-#                         named by its own IRI, carrying none of the
+#                         pod:Contacts, pod:Browser, pod:Location or
+#                         pod:OfferMatcher, named by its own IRI, carrying none of the
 #                         form or map properties.
 #    :DeclaredToolShape — a declaration of a tool or a connector,
 #                         reached by pod:declaresTool from a
@@ -460,7 +492,7 @@
     sh:or (
         [ sh:class pod:Note ] [ sh:class pod:Chat ] [ sh:class pod:Form ] [ sh:class pod:Calendar ] [ sh:class pod:Canvas ] [ sh:class pod:Map ]
     ) ;
-    sh:message "A live pod:tool value must be a pod:Note, pod:Chat, pod:Form, pod:Calendar, pod:Canvas or pod:Map; a pod:Contacts or pod:Browser is a connector, carried by pod:connector."@en ;
+    sh:message "A live pod:tool value must be a pod:Note, pod:Chat, pod:Form, pod:Calendar, pod:Canvas or pod:Map; a pod:Contacts, pod:Browser, pod:Location or pod:OfferMatcher is a connector, carried by pod:connector."@en ;
 
     # All three tool-content properties are scoped to pod:Form
     # (pod.ttl), the one tool class with a content model, so the
@@ -548,8 +580,8 @@
     # link to it; the link resolves only in the owner's own copy.
     sh:nodeKind sh:IRI ;
 
-    sh:or ( [ sh:class pod:Contacts ] [ sh:class pod:Browser ] [ sh:class pod:Location ] ) ;
-    sh:message "A pod:connector value must be a pod:Contacts, pod:Browser or pod:Location, named by its own IRI and carrying no form or map property."@en ;
+    sh:or ( [ sh:class pod:Contacts ] [ sh:class pod:Browser ] [ sh:class pod:Location ] [ sh:class pod:OfferMatcher ] ) ;
+    sh:message "A pod:connector value must be a pod:Contacts, pod:Browser, pod:Location or pod:OfferMatcher, named by its own IRI and carrying no form or map property."@en ;
 
     # A connector holds no pod content, so none of the form properties.
     sh:property [ sh:path pod:formTopic ; sh:maxCount 0 ] ;
@@ -567,9 +599,9 @@
     # Never a pod:Note: every pod already carries its one note.
     sh:or (
         [ sh:class pod:Chat ] [ sh:class pod:Form ] [ sh:class pod:Calendar ] [ sh:class pod:Canvas ] [ sh:class pod:Map ]
-        [ sh:class pod:Contacts ] [ sh:class pod:Browser ] [ sh:class pod:Location ]
+        [ sh:class pod:Contacts ] [ sh:class pod:Browser ] [ sh:class pod:Location ] [ sh:class pod:OfferMatcher ]
     ) ;
-    sh:message "A pod:declaresTool value must be one of the five optional tool kinds (never a pod:Note) or the two connector kinds, and only a declared pod:Form may carry pod:formShape."@en ;
+    sh:message "A pod:declaresTool value must be one of the five optional tool kinds (never a pod:Note) or the four connector kinds, and only a declared pod:Form may carry pod:formShape."@en ;
 
     # pod:formShape belongs to a declared pod:Form only.
     sh:or (

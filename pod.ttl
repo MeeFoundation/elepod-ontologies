@@ -10,14 +10,15 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix offers: <http://mee.foundation/ontologies/offers#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 @base <http://mee.foundation/ontologies/pod> .
 
 <http://mee.foundation/ontologies/pod> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod/10.17.0> ;
-    dc:date "2026-12-16"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod/10.18.0> ;
+    dc:date "2026-12-19"^^xsd:date ;
     rdfs:label "Pod Ontology"@en ;
-    rdfs:comment """Pod Ontology for the Elepod App. A pod is the atomic unit the app manages and holds entirely in its own store — Elepod persists nothing in the user's filesystem (see storage.md). A user's pods form a flat set: pods do not nest, and no pod has a parent. They are gathered instead by tags and by persistent views (stored tag queries), the SKOS hierarchy of pod-categories.ttl supplying the one hierarchy there is. Each pod also sits in exactly one pod:PodSpace (pod:space), the life it belongs to — the user's own, or that of a person, organization or pet the user keeps pods about — rooted at podcat:Person, podcat:Organization or podcat:Pet (pod:spaceRoot), carrying a name (pod:spaceName) and optionally the party it is for (pod:spaceSubject); spaces form a flat set and never nest. Defines pod:Pod — the self-contained content facet of a pod. pod:Pod splits into two disjoint kinds: pod:TemplatePod (a reusable, class-level template) and pod:SharedPod (an actual pod, carrying what every one of its members holds alike) — a pod is always exactly one of the two, never both. pod:SharedPod has one subclass, pod:SecretPod, adding what one member holds of the pod that no other member ever sees; every pod a user holds is typed pod:SecretPod. There are no further kinds of pod: shared content an actual pod carries beyond its pod:member baseline is a pod:Tool — its note, a chat, a form, a calendar, a drawing canvas or a map, each with its own data format and its own contribution to the app's UI (pod:Note, pod:Chat, pod:Form, pod:Calendar, pod:Canvas, pod:Map), one or more per pod on pod:SharedPod, rather than in a subclass of its own. The note is the one tool every pod carries, exactly once; every other tool, the chat included, is optional. A link from one member's copy of a pod to a capability on that member's own device — an address-book sync or a connection to a standalone web browser — is not a tool but a pod:Connector (pod:Contacts, pod:Browser), zero or more on pod:SecretPod. pod:SecretPod carries pod:space, pod:connector and the three tag properties — pod:categoryTag, whose values are category concepts (skos:Concept), pod:userTag, a plain xsd:string, and pod:moduleTag, whose values are pod:ModuleTag nodes (also defined here) carrying a namespace, a key and a label — each zero or more values, and each per-member state that is never shared as pod content. Also defines the graph-DataBook classes pod:member/pod:formGraph link to — pod:Graph, its abstract pod:CGraph subclass, and that class's three disjoint leaves pod:MemberGraph (pod:member's range), pod:FormGraph (pod:formGraph's range) and pod:MapGraph (pod:mapGraph's range) — along with their pod:shape/pod:claimant/pod:subject annotation properties, since a graph DataBook only ever exists to be linked from a pod. pod:MemberGraph and pod:FormGraph are split apart because a pod:subject value always maps to a PDN node subject identity while a pod:formTopic value — the tool-level statement of what the tool's content is about — need not."""@en .
+    rdfs:comment """Pod Ontology for the Elepod App. A pod is the atomic unit the app manages and holds entirely in its own store — Elepod persists nothing in the user's filesystem (see storage.md). A user's pods form a flat set: pods do not nest, and no pod has a parent. They are gathered instead by tags and by persistent views (stored tag queries), the SKOS hierarchy of pod-categories.ttl supplying the one hierarchy there is. Each pod also sits in exactly one pod:PodSpace (pod:space), the life it belongs to — the user's own, or that of a person, organization or pet the user keeps pods about — rooted at podcat:Person, podcat:Organization or podcat:Pet (pod:spaceRoot), carrying a name (pod:spaceName) and optionally the party it is for (pod:spaceSubject); spaces form a flat set and never nest. Defines pod:Pod — the self-contained content facet of a pod. pod:Pod splits into two disjoint kinds: pod:TemplatePod (a reusable, class-level template) and pod:SharedPod (an actual pod, carrying what every one of its members holds alike) — a pod is always exactly one of the two, never both. pod:SharedPod has one subclass, pod:SecretPod, adding what one member holds of the pod that no other member ever sees; every pod a user holds is typed pod:SecretPod. There are no further kinds of pod: shared content an actual pod carries beyond its pod:member baseline is a pod:Tool — its note, a chat, a form, a calendar, a drawing canvas or a map, each with its own data format and its own contribution to the app's UI (pod:Note, pod:Chat, pod:Form, pod:Calendar, pod:Canvas, pod:Map), one or more per pod on pod:SharedPod, rather than in a subclass of its own. The note is the one tool every pod carries, exactly once; every other tool, the chat included, is optional. A link from one member's copy of a pod to a capability on that member's own device — an address-book sync, a connection to a standalone web browser, the device's location service, or an on-device offer matcher — is not a tool but a pod:Connector (pod:Contacts, pod:Browser, pod:Location, pod:OfferMatcher), zero or more on pod:SecretPod. pod:SecretPod carries pod:space, pod:connector, pod:offer (the member's own secret offers, matched on their device by a pod:OfferMatcher) and the three tag properties — pod:categoryTag, whose values are category concepts (skos:Concept), pod:userTag, a plain xsd:string, and pod:moduleTag, whose values are pod:ModuleTag nodes (also defined here) carrying a namespace, a key and a label — each zero or more values, and each per-member state that is never shared as pod content. Also defines the graph-DataBook classes pod:member/pod:formGraph link to — pod:Graph, its abstract pod:CGraph subclass, and that class's three disjoint leaves pod:MemberGraph (pod:member's range), pod:FormGraph (pod:formGraph's range) and pod:MapGraph (pod:mapGraph's range) — along with their pod:shape/pod:claimant/pod:subject annotation properties, since a graph DataBook only ever exists to be linked from a pod. pod:MemberGraph and pod:FormGraph are split apart because a pod:subject value always maps to a PDN node subject identity while a pod:formTopic value — the tool-level statement of what the tool's content is about — need not."""@en .
 
 
 #################################################################
@@ -119,8 +120,8 @@ pod:Pod rdf:type owl:Class ;
 #
 #    pod:SecretPod — a pod:SharedPod as one member holds it, adding
 #    what that member alone holds and no other member ever sees:
-#    pod:space, pod:connector, pod:categoryTag, pod:userTag and
-#    pod:moduleTag, and
+#    pod:space, pod:connector, pod:offer, pod:categoryTag,
+#    pod:userTag and pod:moduleTag, and
 #    (documentation only) pod:metaNote, their own secret note about
 #    the pod, and pod:toolData, a placeholder for whatever data of
 #    their own a member keeps for the pod's tools, still to be
@@ -193,7 +194,7 @@ pod:SharedPod rdf:type owl:Class ;
 pod:SecretPod rdf:type owl:Class ;
     rdfs:subClassOf pod:SharedPod ;
     rdfs:label "Secret Pod"@en ;
-    rdfs:comment """A pod:SharedPod as one member holds it — the shared pod plus what that member alone holds of it, which no other member ever sees, owner included. Carries pod:space (required, exactly one value — the pod space the member keeps it in), pod:connector (zero or more pod:Connector nodes linking the member's own copy to capabilities on their own device — see the Pod Connectors section below) and the three tag properties pod:categoryTag (whose values are category concepts), pod:userTag (a plain xsd:string) and pod:moduleTag (whose values are pod:ModuleTag nodes), each zero or more values, no fixed upper bound — see the Pod Spaces and Pod Tags sections below. The diagram (images/pod-ontology/pod.png) also sketches two documentation-only arrows off it: pod:metaNote, the member's own secret note about the pod (see the Pod Content section below), and pod:toolData, a placeholder (0..1, target still to be defined) for data of the member's own about the pod's tools. Every pod a user holds is typed pod:SecretPod: each member's copy is one individual of this class, carrying everything shared through its superclass and the member's own secret part here. Nothing on this class is ever sent as pod content; the one crossing point is that a sender's category tags accompany an invitation as suggestions only, which the joining member adopts or not. Adding a category tag can nonetheless change shared content, since Lazy Instantiation gives the pod each tool the tag's template declares, and tools sit on pod:SharedPod; a connector the template declares stays on this class, with the member who added the tag."""@en .
+    rdfs:comment """A pod:SharedPod as one member holds it — the shared pod plus what that member alone holds of it, which no other member ever sees, owner included. Carries pod:space (required, exactly one value — the pod space the member keeps it in), pod:connector (zero or more pod:Connector nodes linking the member's own copy to capabilities on their own device — see the Pod Connectors section below), pod:offer (zero or more offers:Offer nodes, the member's own secret offers — see pod:offer below) and the three tag properties pod:categoryTag (whose values are category concepts), pod:userTag (a plain xsd:string) and pod:moduleTag (whose values are pod:ModuleTag nodes), each zero or more values, no fixed upper bound — see the Pod Spaces and Pod Tags sections below. The diagram (images/pod-ontology/pod.png) also sketches two documentation-only arrows off it: pod:metaNote, the member's own secret note about the pod (see the Pod Content section below), and pod:toolData, a placeholder (0..1, target still to be defined) for data of the member's own about the pod's tools. Every pod a user holds is typed pod:SecretPod: each member's copy is one individual of this class, carrying everything shared through its superclass and the member's own secret part here. Nothing on this class is ever sent as pod content; the one crossing point is that a sender's category tags accompany an invitation as suggestions only, which the joining member adopts or not. Adding a category tag can nonetheless change shared content, since Lazy Instantiation gives the pod each tool the tag's template declares, and tools sit on pod:SharedPod; a connector the template declares stays on this class, with the member who added the tag."""@en .
 
 pod:creator rdf:type owl:ObjectProperty ;
     rdfs:domain pod:SharedPod ;
@@ -649,8 +650,11 @@ pod:topicProperty rdf:type owl:AnnotationProperty ;
 #    Pod Connectors
 #
 #    A pod:Connector links one member's own copy of a pod to a
-#    capability on that member's own device — their address book,
-#    a web browser with the Elepod extension installed. It is not
+#    capability on that member's own device — one the device already
+#    offers, such as their address book, a web browser with the
+#    Elepod extension installed or the location service, or a module
+#    that runs there and acts for that member alone, such as an
+#    offer matcher. It is not
 #    a tool: a tool is shared content every member holds alike,
 #    while a connector is meaningless anywhere but the device it
 #    connects to. An Android member gains nothing from another
@@ -662,7 +666,9 @@ pod:topicProperty rdf:type owl:AnnotationProperty ;
 #    whichever module serves it.
 #
 #    A connector holds no pod content. What it brings in becomes
-#    ordinary pod content (a graph, a file in one, an attachment), and what it has
+#    either ordinary pod content (a graph, a file in one, an
+#    attachment) or data on the member's own copy (pod:offer values,
+#    from a pod:OfferMatcher), and what it has
 #    to remember for itself it writes as pod:moduleTag values under
 #    its own module's namespace, which are per-member too.
 #
@@ -675,15 +681,17 @@ pod:topicProperty rdf:type owl:AnnotationProperty ;
 #    resolves only in its owner's copy and fails closed on every
 #    other member's side. A declared connector is a blank node.
 #
-#    Three concrete connectors are defined, pod:Contacts,
-#    pod:Browser and pod:Location, none with any property of its own.
+#    Four concrete connectors are defined, pod:Contacts,
+#    pod:Browser, pod:Location and pod:OfferMatcher, none with any
+#    property of its own. pod:offer, defined below beside
+#    pod:connector, holds what a pod:OfferMatcher finds.
 #################################################################
 
 pod:Connector rdf:type owl:Class ;
     pod:abstract true ;
     owl:disjointWith pod:Tool ;
     rdfs:label "Connector"@en ;
-    rdfs:comment """A link from one member's own copy of a pod to a capability on that member's own device — an address book, a web browser with the Elepod extension — contributing that capability to the app's UI for that member alone. Carried via pod:connector on pod:SecretPod, zero or more per member, and never sent when the pod is shared: each member connects what their own device offers, through whichever module serves their platform, so two members of one pod may hold different connectors, or none. Holds no pod content of its own — what it brings in becomes ordinary pod content, and what it must remember for itself it writes as pod:moduleTag values under its own module's namespace. Disjoint with pod:Tool, which is shared content. A connector is not a member either: no claim in a pod is the connected application's, which is what separates it from a service:Service such as service:ArcaBackup. Abstract: no connector is typed pod:Connector directly, only pod:Contacts, pod:Browser or pod:Location. Carries no property of its own. A live connector is named by its own IRI, minted when it is created and fixed for its lifetime, so that the owner's note can link to it; a declared one (reached by pod:declaresTool) is anonymous."""@en .
+    rdfs:comment """A link from one member's own copy of a pod to a capability on that member's own device, whether one the device already offers (an address book, a web browser with the Elepod extension, a location service) or a module that runs there and acts for that member alone (an offer matcher), contributing that capability to the app's UI for that member alone. Carried via pod:connector on pod:SecretPod, zero or more per member, and never sent when the pod is shared: each member connects what their own device offers, through whichever module serves their platform, so two members of one pod may hold different connectors, or none. Holds no pod content of its own — what it brings in becomes either ordinary pod content or data on the member's own copy, such as pod:offer values, and what it must remember for itself it writes as pod:moduleTag values under its own module's namespace. Disjoint with pod:Tool, which is shared content. A connector is not a member either: no claim in a pod is the connected application's, which is what separates it from a service:Service such as service:ArcaBackup. Abstract: no connector is typed pod:Connector directly, only pod:Contacts, pod:Browser, pod:Location or pod:OfferMatcher. Carries no property of its own. A live connector is named by its own IRI, minted when it is created and fixed for its lifetime, so that the owner's note can link to it; a declared one (reached by pod:declaresTool) is anonymous."""@en .
 
 pod:Contacts rdf:type owl:Class ;
     rdfs:subClassOf pod:Connector ;
@@ -700,11 +708,22 @@ pod:Location rdf:type owl:Class ;
     rdfs:label "Location"@en ;
     rdfs:comment """A connector to the location service of the member's own device — its GPS, through Core Location on an iPhone or the fused location provider on Android — letting that member share their live position on a pod's pod:Map. Adding it to their own copy of a pod is how a member turns sharing on there, and removing it turns sharing off at once: it is the member's own switch, per pod, which no other member sees and no one but the member can set, an owner or a parent included. Inside each sharing window of a map in the pod (pod:windowCalendar, pod:windowLead, pod:windowLag on the pod:Map), it writes the member's latest pod:Position, as pod:livePosition, into the pod:MapGraph the member claims on that map, creating the graph the first time; outside every window it sends nothing. When a window closes it deletes the position. A pod with no map gives it nothing to do. Like every connector it holds no pod content: the positions it writes are the member's own claims, in a graph of the pod. Defined with no properties at all. See app-behavior.md's Map Area and Location."""@en .
 
+pod:OfferMatcher rdf:type owl:Class ;
+    rdfs:subClassOf pod:Connector ;
+    rdfs:label "Offer Matcher"@en ;
+    rdfs:comment """A connector to an offer-matching module that runs on the member's own device and acts for that member alone — private advertising, in which the data about the member never reaches an advertiser or ad server. Merchants publish signed offer catalogs to a public feed that every instance fetches alike, so fetching reveals nothing about anyone; the matcher reads the whole pod it is added to, with the member's own access, matches the catalogs against its content on the device, and writes each match to the member's own copy as a pod:offer value. Any model it uses runs on the device: it sends no pod content to a remote language model or any other remote service, and fetching the feed is its only network traffic. What it must remember for itself — frequency caps, dismissals, what has already been shown — it keeps in pod:moduleTag values. Adding it to their own copy of a pod is how a member turns matching on there: it is on no pod until the member adds it, no other member sees it, and the app never offers it for a pod tagged podcat:Emergency or holding an emergency-plan form (shacl/pod-shacl.ttl's :SecretPodShape). Not a member: no claim in the pod is its own. Defined with no properties at all. See app-behavior.md's Offer Matcher."""@en .
+
+pod:offer rdf:type owl:ObjectProperty ;
+    rdfs:domain pod:SecretPod ;
+    rdfs:range offers:Offer ;
+    rdfs:label "offer"@en ;
+    rdfs:comment """Links one member's own copy of a pod to an offer matched against that pod for that member, by the pod:OfferMatcher on their own copy. Zero or more values, no fixed upper bound (shacl/pod-shacl.ttl's :SecretPodShape; each value's own form is other/shacl/offers-shacl.ttl's :OfferShape). Secret: an offer says what was inferred about the member it targets, so it is shown only in that member's own view of the pod, never sent when the pod is shared, and seen by no other member, owners included. The member may share one explicitly, which copies it into their own member graph as their own claim, its prov:wasDerivedFrom naming the offer node, after the app's audience warning. Each offer is a node of its own, named by its own IRI, so that such a copy can name it. Range offers:Offer (other/offers.ttl) is referenced by name without owl:imports. Not a module tag: module tags are never shown to the member, and an offer must be."""@en .
+
 pod:connector rdf:type owl:ObjectProperty ;
     rdfs:domain pod:SecretPod ;
     rdfs:range pod:Connector ;
     rdfs:label "connector"@en ;
-    rdfs:comment """Links one member's own copy of a pod to the pod:Connector node(s) linking it to capabilities on that member's own device — an address-book sync, a web-browser connection, the device's location service. Zero or more values, no fixed upper bound (shacl/pod-shacl.ttl's :SecretPodShape; each value's own form is :LiveConnectorShape's). Per-member state, never shared pod content: another member's device may offer a different capability, or none, so each member adds their own, and none is sent when the pod is shared. A member gains one by Lazy Instantiation when a category tag they add names a concept whose template declares a connector (pod:declaresTool), and may add more themselves at any time; removing the tag never removes it. A live connector carries none of pod:formTopic, pod:formGraph, pod:formShape and pod:mapGraph."""@en .
+    rdfs:comment """Links one member's own copy of a pod to the pod:Connector node(s) linking it to capabilities on that member's own device — an address-book sync, a web-browser connection, the device's location service, an on-device offer matcher. Zero or more values, no fixed upper bound (shacl/pod-shacl.ttl's :SecretPodShape; each value's own form is :LiveConnectorShape's). Per-member state, never shared pod content: another member's device may offer a different capability, or none, so each member adds their own, and none is sent when the pod is shared. A member gains one by Lazy Instantiation when a category tag they add names a concept whose template declares a connector (pod:declaresTool), and may add more themselves at any time; removing the tag never removes it. A live connector carries none of pod:formTopic, pod:formGraph, pod:formShape and pod:mapGraph."""@en .
 
 
 #################################################################

@@ -98,6 +98,22 @@ CONNECTOR_TYPES = {
     "contacts": "Contacts",
     "browser": "Browser",
     "location": "Location",
+    "offerMatcher": "OfferMatcher",
+}
+
+OFFERS = "http://mee.foundation/ontologies/offers#"
+MENTION = "http://mee.foundation/ontologies/mention#"
+CCO = "https://w3id.org/cco-domains/cco/"
+
+# The literal sub-keys of one pod.offer entry, mapped to the offers:
+# property and datatype each becomes (other/offers.ttl). `merchant` and
+# `note` are not here: each becomes a node of its own (see offer_triples()).
+OFFER_LITERALS = {
+    "catalog": ("catalog", "anyURI"),
+    "link": ("link", "anyURI"),
+    "price": ("price", "decimal"),
+    "priceCurrency": ("priceCurrency", "string"),
+    "validThrough": ("validThrough", "date"),
 }
 
 
@@ -248,6 +264,34 @@ def connector_node(pod_id, entry, index):
     if isinstance(entry, dict) and entry.get("id"):
         return entry["id"]
     return f"_:connector_{pod_id.rsplit('/', 1)[-1]}_{index}"
+
+
+def offer_triples(pod_id, entry, index, triples):
+    """Emit one pod.offer entry: the pod:offer link, the offers:Offer node
+    named by the entry's own `id` (a blank node only for a malformed entry
+    with none, so it fails :SecretPodShape's sh:nodeKind sh:IRI rather than
+    vanishing), its literal properties, its merchant as a
+    mention:OrganizationMention carrying the name as written, and its text
+    as a CCO note, the pattern itineraries:Itinerary uses."""
+    local = pod_id.rsplit('/', 1)[-1]
+    node = entry.get("id") if isinstance(entry, dict) and entry.get("id") else f"_:offer_{local}_{index}"
+    emit_obj(triples, pod_id, POD + "offer", node)
+    emit_type(triples, node, OFFERS + "Offer")
+    if not isinstance(entry, dict):
+        return
+    for key, (prop, dtype) in OFFER_LITERALS.items():
+        if entry.get(key) is not None:
+            emit_typed(triples, node, OFFERS + prop, entry[key], XSD + dtype)
+    if entry.get("merchant"):
+        m = f"_:offer_merchant_{local}_{index}"
+        emit_obj(triples, node, OFFERS + "merchant", m)
+        emit_type(triples, m, MENTION + "OrganizationMention")
+        emit_lit(triples, m, MENTION + "nameAsWritten", entry["merchant"])
+    if entry.get("note"):
+        n = f"_:offer_note_{local}_{index}"
+        emit_obj(triples, node, CCO + "ont00001917", n)  # described by
+        emit_type(triples, n, CCO + "ent00000048")  # note
+        emit_lit(triples, n, CCO + "ont00001765", entry["note"])  # has text value
 
 
 def emit_type(triples, subj, type_iri):
@@ -416,6 +460,14 @@ def process_pod_databook(fm, triples):
         node = connector_node(subj, entry, i)
         emit_obj(triples, subj, POD + "connector", node)
         emit_type(triples, node, POD + CONNECTOR_TYPES[entry.get("type")])
+
+    # pod:offer — zero or more per pod, the member's own secret offers,
+    # matched on their device by a pod:OfferMatcher (pod.ttl), so emitted
+    # on the pod:SecretPod beside its connectors. Each is an offers:Offer
+    # named by the entry's own id, so that an explicit copy into shared
+    # content can name it.
+    for i, entry in enumerate(as_list(pod_block.get("offer"))):
+        offer_triples(subj, entry, i, triples)
 
     # No pod-level subject synthesis: who/what a pod is about is
     # derivable directly from tools/members — the distinct

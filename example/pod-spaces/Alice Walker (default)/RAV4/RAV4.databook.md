@@ -2,19 +2,33 @@
 id: http://www.example.org/elepod/pods/pod-44
 title: "RAV4"
 type: pod-databook
-version: 1.2.0
+version: 1.3.0
 created: 2026-08-29
 description: >
   Pod DataBook for the "RAV4" pod (category tag: podcat:Vehicles). A pod for Alice's car, named
   by Alice but tagged with the generic Vehicles category rather than being Custom. It is a one-member pod with one member
   entry about :Self and one graph about :Alice_RAV4 (the pod's subject), typed vehicles:Vehicle and
   carrying its vehicle type, make, model, model year, VIN, color, body type, fuel type, drive wheel
-  configuration, odometer reading, and engine specification.
+  configuration, odometer reading, and engine specification. Alice's own copy also carries an
+  offer matcher connector, which matched one tire offer against the car's odometer reading on
+  her device; the offer is secret to her.
 pod:
   categoryTag:
     - "podcat:Vehicles"
   creator: ":Self"
   owner: ":Self"
+  connector:
+    - id: "http://www.example.org/elepod/connectors/connector-06"
+      type: "offerMatcher"
+  offer:
+    - id: "http://www.example.org/elepod/offers/offer-01"
+      merchant: "Northgate Tire Co."
+      catalog: "https://offers.example.com/catalogs/northgate-tire"
+      link: "https://northgate-tire.example.com/deals/all-season-set"
+      price: 489.00
+      priceCurrency: "USD"
+      validThrough: 2027-01-31
+      note: "Set of four all-season tires, mounted and balanced, for a 2022 Toyota RAV4"
   member:
     id: "http://www.example.org/elepod/graphs/graph-62"
     claimant: ":Self"

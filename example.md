@@ -345,6 +345,9 @@ Here is a snippet from [graph 63](<example/pod-spaces/Alice Walker (default)/RAV
     vehicles:hasEngineSpecification :Alice_RAV4_Engine .
 ```
 
+<a id="private-advertising"></a>
+Alice has turned on [private advertising](README.md#private-advertising) for this one pod: her own copy of it carries an offer matcher (`pod:OfferMatcher`), which no other member would see if the pod had any. On her device, the matcher compared the public offer catalogs with the car's record and found a tire offer, matched because the odometer reads 32,150 miles. The offer sits on her copy as a `pod:offer`, an `offers:Offer` whose merchant is Northgate Tire Co. (a `mention:OrganizationMention` naming it as the catalog does), with the catalog it came from, the link that takes it up, a price of 489.00 USD, and a last day of January 31, 2027. The RAV4 pod sits in her default space and is about her car, not another person, so the app showed no warning when she turned the matcher on. Northgate knows nothing about her: if she follows the link, the app first warns that she is leaving the protected world of this pod, and opens the link in her paired browser (see app-behavior.md's [Offer Matcher](app-behavior.md#offer-matcher)).
+
 Paula has a car too, and Alice keeps track of it in a [*Honda*](<example/pod-spaces/Paula Arnold/Honda/Honda.databook.md>) pod in her space for Paula, tagged `podcat:Vehicles` like her own RAV4. Its form tool ([graph 108](<example/pod-spaces/Paula Arnold/Honda/Honda.databook.md#graph-108>)), the one the `podcat:Vehicles` template declares, records Paula's car, a 2015 Honda Fit; its required `member` entry ([graph 107](<example/pod-spaces/Paula Arnold/Honda/Honda.databook.md#graph-107>)) is the usual given-name stub. The two pods carry the same tag and the same form, and what tells the two cars apart is the pod space each sits in: one in Alice's default space, the other in her space for Paula, so a Vehicles search in either space finds only the one, and her all-spaces Vehicles view shows both (see [Pod Spaces](#pod-spaces) above).
 
 <p align="center"><img src="example/images/vehicles.png" alt="Vehicles pods — RAV4 in Alice's default space, Honda in her space for Paula"></p>
@@ -816,12 +819,13 @@ Each pod gets two passes.
 
 **1 — the pod pass.** The pod's whole content at once: every one of its embedded graphs' Turtle,
 plus the `pod:` triples synthesized from its own `pod.*` frontmatter
-(`databook_graphs.process_pod_databook()`). This is validated against the four general shapes
+(`databook_graphs.process_pod_databook()`). This is validated against the general shapes
 files — `shacl/pod-shacl.ttl` (the pod model itself: `pod:category` on a template and `pod:categoryTag` on an
 instance, each a concept in some scheme, the `pod:TemplatePod`/`pod:SharedPod` split and its `pod:SecretPod` subclass, `pod:creator`/`pod:owner`/`pod:member`/`pod:tool`, and
 `pod:CGraph`'s `pod:claimant` and `pod:MemberGraph`'s `pod:subject`), plus `shacl/persona-shacl.ttl`,
-`shacl/organization-shacl.ttl` and `shacl/service-shacl.ttl` — merged into one shapes graph with
-`owl:imports` stripped. The graph Turtle has to be in this data, not just the frontmatter triples:
+`shacl/organization-shacl.ttl`, `shacl/service-shacl.ttl` and `other/shacl/sources-shacl.ttl`, and
+`other/shacl/offers-shacl.ttl` with `other/shacl/mentions-shacl.ttl`, since an offer is synthesized from
+`pod.offer` and never sits in a graph — merged into one shapes graph with `owl:imports` stripped. The graph Turtle has to be in this data, not just the frontmatter triples:
 `:SharedPodShape` and `:CGraphShape` constrain `pod:creator`/`pod:owner`/`pod:claimant` with
 `sh:or ( [sh:class p:Person] [sh:class o:Organization] … )`, and those individuals are typed only
 in the graph Turtle.

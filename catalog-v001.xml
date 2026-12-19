@@ -49,6 +49,10 @@
          uri="other/itineraries.ttl"/>
     <uri id="itineraries-shacl"          name="http://mee.foundation/ontologies/itineraries/shapes"
          uri="other/shacl/itineraries-shacl.ttl"/>
+    <uri id="offers"                     name="http://mee.foundation/ontologies/offers"
+         uri="other/offers.ttl"/>
+    <uri id="offers-shacl"               name="http://mee.foundation/ontologies/offers/shapes"
+         uri="other/shacl/offers-shacl.ttl"/>
     <uri id="education"                   name="http://mee.foundation/ontologies/education"
          uri="other/education.ttl"/>
     <uri id="education-shacl"             name="http://mee.foundation/ontologies/education/shapes"

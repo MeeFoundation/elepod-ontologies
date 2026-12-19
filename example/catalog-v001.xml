@@ -49,6 +49,10 @@
          uri="file:/Users/paul/GitHub/pod-ontologies/other/itineraries.ttl"/>
     <uri id="itineraries-shacl"          name="http://mee.foundation/ontologies/itineraries/shapes"
          uri="file:/Users/paul/GitHub/pod-ontologies/other/shacl/itineraries-shacl.ttl"/>
+    <uri id="offers"                     name="http://mee.foundation/ontologies/offers"
+         uri="file:/Users/paul/GitHub/pod-ontologies/other/offers.ttl"/>
+    <uri id="offers-shacl"               name="http://mee.foundation/ontologies/offers/shapes"
+         uri="file:/Users/paul/GitHub/pod-ontologies/other/shacl/offers-shacl.ttl"/>
     <uri id="education"                   name="http://mee.foundation/ontologies/education"
          uri="file:/Users/paul/GitHub/pod-ontologies/other/education.ttl"/>
     <uri id="education-shacl"             name="http://mee.foundation/ontologies/education/shapes"

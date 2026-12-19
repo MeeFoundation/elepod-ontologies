@@ -1,0 +1,88 @@
+@prefix offers: <http://mee.foundation/ontologies/offers#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@base <http://mee.foundation/ontologies/offers> .
+
+<http://mee.foundation/ontologies/offers> rdf:type owl:Ontology ;
+    owl:versionIRI <http://mee.foundation/ontologies/offers/1.0.0> ;
+    dc:date "2026-12-19"^^xsd:date ;
+    owl:versionInfo "Version 1.0.0 - an offer a merchant makes, matched for a member by their pod:OfferMatcher"@en ;
+    rdfs:label "Offers Ontology"@en ;
+    rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
+                    general pattern) for a record a person merely *has* — an offer a merchant makes,
+                    matched for them on their own device — rather than something they *are*.
+                    persona.ttl carries no hasX link to it: an offer is reached only from the member's
+                    own copy of the pod it was matched against, by pod.ttl's pod:offer, and is secret
+                    to that member (pod.ttl's pod:OfferMatcher).
+
+                    offers:Offer is modelled after schema.org's Offer (https://schema.org/Offer),
+                    whose seller, url, price, priceCurrency and validThrough the properties below
+                    follow, without importing schema.org itself. Validated by
+                    other/shacl/offers-shacl.ttl's :OfferShape."""@en .
+
+
+#################################################################
+#    Offer
+#################################################################
+
+offers:Offer rdf:type owl:Class ;
+    rdfs:label "Offer"@en ;
+    rdfs:comment """One offer a merchant makes — a product or service at a price, for a time —
+                    published in a signed catalog on the public offer feed and matched for one member
+                    by the pod:OfferMatcher on their own device. Each is a node of its own on the
+                    member's own copy of a pod, linked by pod:offer and named by its own IRI, so that
+                    the member's explicit copy of it into shared content can name it with
+                    prov:wasDerivedFrom. It records where it came from — the merchant and the catalog
+                    that published it — and the link the member follows to take it up, without which
+                    it is not actionable. What the offer says is a CCO note (described by
+                    cco:ont00001917, the note carrying its text by has text value cco:ont00001765), as
+                    for itineraries:Itinerary, never rdfs:label or rdfs:comment."""@en .
+
+offers:merchant rdf:type owl:ObjectProperty ;
+    rdfs:label "merchant"@en ;
+    rdfs:comment """The merchant making the offer, as a mention:OrganizationMention
+                    (other/mentions.ttl, referenced by name with no owl:imports): its name as the
+                    catalog gives it, and optionally the o:Organization it is, once the member has
+                    confirmed the match. Follows schema.org's seller. Required, exactly one."""@en ;
+    rdfs:domain offers:Offer ;
+    rdfs:range mention:OrganizationMention .
+
+offers:catalog rdf:type owl:DatatypeProperty ;
+    rdfs:label "catalog"@en ;
+    rdfs:comment """The signed catalog on the public offer feed that published the offer, by its
+                    URI. Required, exactly one."""@en ;
+    rdfs:domain offers:Offer ;
+    rdfs:range xsd:anyURI .
+
+offers:link rdf:type owl:DatatypeProperty ;
+    rdfs:label "link"@en ;
+    rdfs:comment """The web address the member follows to take the offer up, such as the merchant's
+                    product page. Follows schema.org's url. Required, exactly one: without it the
+                    offer cannot be acted on."""@en ;
+    rdfs:domain offers:Offer ;
+    rdfs:range xsd:anyURI .
+
+offers:price rdf:type owl:DatatypeProperty ;
+    rdfs:label "price"@en ;
+    rdfs:comment """The offered price, in offers:priceCurrency. Follows schema.org's price.
+                    Optional, at most one value."""@en ;
+    rdfs:domain offers:Offer ;
+    rdfs:range xsd:decimal .
+
+offers:priceCurrency rdf:type owl:DatatypeProperty ;
+    rdfs:label "price currency"@en ;
+    rdfs:comment """The currency of offers:price, as a three-letter ISO 4217 code (e.g. "USD").
+                    Follows schema.org's priceCurrency. Optional, at most one value."""@en ;
+    rdfs:domain offers:Offer ;
+    rdfs:range xsd:string .
+
+offers:validThrough rdf:type owl:DatatypeProperty ;
+    rdfs:label "valid through"@en ;
+    rdfs:comment """The last day the offer can be taken up. Follows schema.org's validThrough.
+                    Optional, at most one value."""@en ;
+    rdfs:domain offers:Offer ;
+    rdfs:range xsd:date .
