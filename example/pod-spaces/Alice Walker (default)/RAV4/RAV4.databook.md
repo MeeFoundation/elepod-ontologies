@@ -10,8 +10,8 @@ description: >
   entry about :Self and one graph about :Alice_RAV4 (the pod's subject), typed vehicles:Vehicle and
   carrying its vehicle type, make, model, model year, VIN, color, body type, fuel type, drive wheel
   configuration, odometer reading, and engine specification. Alice's own copy also carries an
-  offer matcher connector, which matched one tire offer against the car's odometer reading on
-  her device; the offer is secret to her.
+  offer matcher connector, which matched one dealer's trade-in offer against the car's model,
+  model year and odometer reading on her device; the offer is secret to her.
 pod:
   categoryTag:
     - "podcat:Vehicles"
@@ -22,13 +22,13 @@ pod:
       type: "offerMatcher"
   offer:
     - id: "http://www.example.org/elepod/offers/offer-01"
-      merchant: "Northgate Tire Co."
-      catalog: "https://offers.example.com/catalogs/northgate-tire"
-      link: "https://northgate-tire.example.com/deals/all-season-set"
-      price: 489.00
+      merchant: "Northgate Toyota"
+      catalog: "https://offers.example.com/catalogs/northgate-toyota"
+      link: "https://northgate-toyota.example.com/trade-in/rav4"
+      price: 24500.00
       priceCurrency: "USD"
       validThrough: 2027-01-31
-      note: "Set of four all-season tires, mounted and balanced, for a 2022 Toyota RAV4"
+      note: "Guaranteed trade-in value toward a new RAV4 Hybrid, for a 2022 Toyota RAV4 under 40,000 miles"
   member:
     id: "http://www.example.org/elepod/graphs/graph-62"
     claimant: ":Self"

@@ -4,45 +4,46 @@ flowchart TD
     classDef service fill:#e6e6e6,stroke:#aaa,color:#333
     classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
     classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
 
     subgraph ctx["Graph"]
         direction LR
         ctx_meta["claimant: :Self\nformTopic: :Alice_RAV4\nshape: vehicleshapes:VehicleShape"]:::meta
     end
 
-    nd8c79720191b[":Alice_RAV4\n(Vehicle)"]
-    n0250a721c4d0("Car"):::lit
-    na4ab05daf9e9("Q53268"):::lit
-    nfe0fc520ed3a("Q819982"):::lit
-    n892b169ae17f("2022"):::lit
-    n07fb50e3ac73("JT3RWRFV1NU012345"):::lit
-    n5d877ef36421("Silver"):::lit
-    na7535ee39fce("SUV"):::lit
-    n74a26d126c56("Gasoline"):::lit
-    n562ea9a716cd("AWD"):::lit
-    nffa0cf9e657b[":Alice_RAV4_Odometer\n(OdometerReading)"]
-    n82479b6a8d9f[":Alice_RAV4_Engine\n(EngineSpecification)"]
-    n38b4f51285f9("Internal Combustion"):::lit
-    n916fbcff9ce8("2.5"):::lit
-    na41494bd91f4[":Alice_RAV4_Odometer_Bearer\n(InformationBearingEntity)"]
-    n43f8c4361d67("32150.0"):::lit
-    n7829ea115009("ont00001433"):::lit
-    n61a8e87382f0[":Self\n(Person)"]:::person
+    n10a7a68f6389[":Alice_RAV4\n(Vehicle)"]
+    nc3178f3d1076("Car"):::lit
+    n7f7bc8ff2c72("Q53268"):::lit
+    n55be0249f03e("Q819982"):::lit
+    n1df315d4e2ae("2022"):::lit
+    n14df0530631a("JT3RWRFV1NU012345"):::lit
+    n8710ee367faa("Silver"):::lit
+    nde9b2efaeab8("SUV"):::lit
+    n51296cac8eaf("Gasoline"):::lit
+    n2a9b16577784("AWD"):::lit
+    ndf74ea9b49ef[":Alice_RAV4_Odometer\n(OdometerReading)"]
+    n20fda23abcba[":Alice_RAV4_Engine\n(EngineSpecification)"]
+    n8a63e8db3203("Internal Combustion"):::lit
+    nadda0904fb46("2.5"):::lit
+    n58dec7f184f8[":Alice_RAV4_Odometer_Bearer\n(InformationBearingEntity)"]
+    n75d73631c692("32150.0"):::lit
+    n404b53fef9d5("ont00001433"):::lit
+    n8ca8daf09588[":Self\n(Person)"]:::person
 
-    nd8c79720191b -->|"hasVehicleType"| n0250a721c4d0
-    nd8c79720191b -->|"hasMake"| na4ab05daf9e9
-    nd8c79720191b -->|"hasModel"| nfe0fc520ed3a
-    nd8c79720191b -->|"modelYear"| n892b169ae17f
-    nd8c79720191b -->|"vehicleIdentificationNumber"| n07fb50e3ac73
-    nd8c79720191b -->|"color"| n5d877ef36421
-    nd8c79720191b -->|"bodyType"| na7535ee39fce
-    nd8c79720191b -->|"fuelType"| n74a26d126c56
-    nd8c79720191b -->|"driveWheelConfiguration"| n562ea9a716cd
-    nd8c79720191b -->|"hasOdometerReading"| nffa0cf9e657b
-    nd8c79720191b -->|"hasEngineSpecification"| n82479b6a8d9f
-    n82479b6a8d9f -->|"engineType"| n38b4f51285f9
-    n82479b6a8d9f -->|"engineDisplacementLiters"| n916fbcff9ce8
-    na41494bd91f4 -->|"isCarrierOf"| nffa0cf9e657b
-    na41494bd91f4 -->|"hasDecimalValue"| n43f8c4361d67
-    na41494bd91f4 -->|"usesMeasurementUnit"| n7829ea115009
-    n61a8e87382f0 -->|"hasVehicle"| nd8c79720191b
+    n10a7a68f6389 -->|"hasVehicleType"| nc3178f3d1076
+    n10a7a68f6389 -->|"hasMake"| n7f7bc8ff2c72
+    n10a7a68f6389 -->|"hasModel"| n55be0249f03e
+    n10a7a68f6389 -->|"modelYear"| n1df315d4e2ae
+    n10a7a68f6389 -->|"vehicleIdentificationNumber"| n14df0530631a
+    n10a7a68f6389 -->|"color"| n8710ee367faa
+    n10a7a68f6389 -->|"bodyType"| nde9b2efaeab8
+    n10a7a68f6389 -->|"fuelType"| n51296cac8eaf
+    n10a7a68f6389 -->|"driveWheelConfiguration"| n2a9b16577784
+    n10a7a68f6389 -->|"hasOdometerReading"| ndf74ea9b49ef
+    n10a7a68f6389 -->|"hasEngineSpecification"| n20fda23abcba
+    n20fda23abcba -->|"engineType"| n8a63e8db3203
+    n20fda23abcba -->|"engineDisplacementLiters"| nadda0904fb46
+    n58dec7f184f8 -->|"isCarrierOf"| ndf74ea9b49ef
+    n58dec7f184f8 -->|"hasDecimalValue"| n75d73631c692
+    n58dec7f184f8 -->|"usesMeasurementUnit"| n404b53fef9d5
+    n8ca8daf09588 -->|"hasVehicle"| n10a7a68f6389

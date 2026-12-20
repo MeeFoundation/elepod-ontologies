@@ -4,17 +4,18 @@ flowchart TD
     classDef service fill:#e6e6e6,stroke:#aaa,color:#333
     classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
     classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
 
     subgraph ctx["Graph"]
         direction LR
         ctx_meta["claimant: :Self\nsubject: :Self\nshape: pshapes:ContactInfoShape"]:::meta
     end
 
-    n655e442e50be[":Self\n(Person)"]:::person
-    n52db78b622e6("Alice"):::lit
-    n93aa39fa7eba("Acme"):::lit
-    n3bf27f98e89c("alice@acme.com"):::lit
+    n8ca8daf09588[":Self\n(Person)"]:::person
+    n6784715ff6b0("Alice"):::lit
+    n082234b08b9c("Acme"):::lit
+    ncc12692a7b85("alice@acme.com"):::lit
 
-    n655e442e50be -->|"GivenName"| n52db78b622e6
-    n655e442e50be -->|"OrganizationName"| n93aa39fa7eba
-    n655e442e50be -->|"EmailAddress"| n3bf27f98e89c
+    n8ca8daf09588 -->|"GivenName"| n6784715ff6b0
+    n8ca8daf09588 -->|"OrganizationName"| n082234b08b9c
+    n8ca8daf09588 -->|"EmailAddress"| ncc12692a7b85

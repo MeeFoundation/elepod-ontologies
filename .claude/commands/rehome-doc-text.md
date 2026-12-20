@@ -13,7 +13,7 @@ Review `README.md` and `example.md` and move every statement that sits in the wr
 | `example.md` | **The worked example**: Alice Walker's pods, spaces, graphs, and the specific people, organizations, documents and services in them. | Names or depends on a specific example individual, pod, space, organization or graph number. |
 | elepod-app (another repo) | **App behavior** — what a user can do and sees, lifecycle, sharing, permissions, naming, search, views — and **the Assistant**, in the general case. | Describes what the *app* or the user's Assistant does, not what the *data model* is. |
 
-`pod-databook.md` (the `.databook.md` format, and what in this repo is scaffolding) is the canonical home for its own subject; this skill does not edit it, but uses it as a move target's existing home (see step 2 of the Method below). Text about app behavior or the Assistant is never moved across repos by this skill: it is flagged (sweep 3), and the user moves it into elepod-app by hand. Private advertising as a whole lives in the separate `elepod-ad-network` repo, handled the same way.
+`pod-databook.md` (the `.databook.md` format, and what in this repo is scaffolding) is the canonical home for its own subject; this skill does not edit it, but uses it as a move target's existing home (see step 2 of the Method below). Text about app behavior or the Assistant is never moved across repos by this skill: it is flagged (sweep 3), and the user moves it into elepod-app by hand. Matched offers as a whole live in the separate `elepod-offer-network` repo, handled the same way.
 
 ## The three sweeps
 
