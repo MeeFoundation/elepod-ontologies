@@ -1,27 +1,40 @@
 ---
-description: Reconcile pod-categories.ttl leaf-category rdfs:comment text against README.md's Personal/Organizational Categories descriptions (README is authoritative)
+description: Reconcile pod-categories.ttl's skos:definition/skos:scopeNote for every category against README.md's category trees and categories.md (the docs are authoritative)
 ---
 
-Reconcile `pod-categories.ttl`'s `rdfs:comment` text for every leaf category under `podcat:Person` and `podcat:Organization` against the corresponding bullet description in `README.md`'s **Personal Categories** and **Organizational Categories** sections (under the "Pod Categories" heading).
+Reconcile `pod-categories.ttl` with the category documentation. Every category concept is described in three places, which must agree:
 
-**README.md is authoritative.** Where the two differ in substance, rewrite the `pod-categories.ttl` comment to match the README's wording — not the other way around. This is a one-directional sync: README → pod-categories.ttl.
+- **README.md**'s Personal, Organizational, Pet and Qualifier Categories trees give each concept's one-sentence summary, its name linked to its entry in `categories.md`. The three top concepts appear only as section introductions.
+- **categories.md** gives, for every concept including the top concepts, the same summary, followed by up to four detail lines: **Holds**, **Not here**, **Rules**, **Notes**.
+- **pod-categories.ttl** carries the summary as `skos:definition` and the detail lines as `skos:scopeNote`, one `Label: text` line per field in the same order, with Markdown links reduced to their text and backticks removed. A concept carries no `rdfs:comment`.
+
+**The docs are authoritative.** This is a one-directional sync, from the docs to `pod-categories.ttl`. When README's summary and categories.md's summary disagree, stop and report it rather than choosing one.
 
 ## Scope
 
-- Covers every `podcat:X` concept reachable from `podcat:Person` by following `skos:broader` (asserted child → parent) one or more steps, and likewise for `podcat:Organization` — i.e. every concept listed as a bullet/sub-bullet in the two README sections. `pod-categories.ttl` has no `podcat:Category` class to check against — every concept is a plain `skos:Concept` individual, scoped to `podcat:PodCategoryScheme` via `skos:inScheme`.
-- Does **not** touch `podcat:Person` or `podcat:Organization` themselves (the two top concepts, `skos:hasTopConcept` of `podcat:PodCategoryScheme`) — only the narrower concepts reachable from them.
-- Does **not** add or remove categories, or rename anything — this command only reconciles description *text*. Renames and additions/removals are separate, explicit requests.
+- Every `skos:Concept` in `podcat:PodCategoryScheme`: the three top concepts, every concept beneath them, and the qualifiers.
+- `podcat:PodCategoryScheme`'s own `skos:scopeNote` states the shared rules from categories.md's Shared Rules section, one `Name: text` line each, with the "See … in README.md." pointers dropped. Keep it in step when a shared rule changes.
+- This skill does **not** add, remove or rename categories. If a concept has no entry in a doc, or a doc has an entry for no concept, report it. That is a coverage gap, not a wording sync.
 
 ## Method
 
-1. Read `pod-categories.ttl` and extract every `podcat:X rdfs:comment "..."@en` under the Personal and Organizational subclass sections.
-2. Read `README.md`'s Personal Categories and Organizational Categories bullet lists and extract each category's description text.
-3. For each class, compare the two ignoring pure formatting differences (README wraps class names in backticks with `podcat:`/`pod:` prefixes, uses bold for labels, and starts each description lowercase since it follows an em dash — none of that is a substantive difference). Flag as a real mismatch: added/removed clauses, different examples, different cross-references, different scope statements.
-4. Where a mismatch is real, replace the `pod-categories.ttl` comment with text matching the README's content — reformatted as a standalone sentence (capitalized first letter, trailing period), in the same person/voice the surrounding `pod-categories.ttl` comments already use.
-5. If a category is missing from README entirely, or a `pod-categories.ttl` class has no bullet in either README section at all, don't guess a fix — report it instead (that's a coverage gap, not a wording sync, and is handled by the existing "README Coverage" rule in CLAUDE.md).
+1. Run integrity.md's **TTL-14** (`python3` on its script, from the repo root). Each `14b`/`14c` failure names a concept whose ttl text differs from the docs.
+2. For each one, rewrite the concept's `skos:definition` and `skos:scopeNote` in `pod-categories.ttl` from its categories.md entry:
+   - the summary line becomes `skos:definition "…"@en`;
+   - the bullets become `skos:scopeNote """Holds: …\nNot here: …\nRules: …\nNotes: …"""@en`, with only the fields the entry has;
+   - `[text](#anchor)` becomes `text`, and backticks are removed.
+3. Rerun TTL-14 until it passes.
+
+## Writing an entry
+
+- **Summary**: one sentence of about 20 words or fewer. It says what kind of pod the category is for, with no cross-references and no rules. README shows it after an em dash, with its first letter lowercased.
+- **Holds**: the unit one pod holds ("One pod per policy"), and what goes in it.
+- **Not here**: what belongs to another category instead, written as `thing → podcat:X` and separated by semicolons. When two categories could take the same pod, each names the other (CLAUDE.md's category rule 3).
+- **Rules**: cite a shared rule by its linked name, such as `[Firm pod](#firm-pod)`, and add only what is particular to this category. Don't restate the rule.
+- **Notes**: anything else.
 
 ## After editing
 
-- Bump `pod-categories.ttl`'s minor version per CLAUDE.md's versioning rule (`owl:versionIRI`, `dc:date`, `owl:versionInfo`) and list which classes' comments were changed in the changelog entry.
-- Validate the file parses: `riot --validate pod-categories.ttl` (fall back to `python3 -c "import rdflib; rdflib.Graph().parse('pod-categories.ttl', format='turtle')"` if `riot` isn't available).
-- Report a concise summary: which classes were changed and a one-line description of each change. Don't dump full before/after text for unchanged classes.
+- Bump `pod-categories.ttl`'s `owl:versionIRI` and `dc:date`. It carries no `owl:versionInfo`.
+- Confirm the file parses: `python3 -c "import rdflib; rdflib.Graph().parse('pod-categories.ttl')"`.
+- Report briefly which concepts changed, with a line on each change.

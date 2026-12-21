@@ -13,7 +13,7 @@ Checks are grouped by **what the check reads**, and numbered from 1 within each 
 | Kind | Reads | Count |
 |---|---|---|
 | **PNG-n** | a diagram image — its pixels, or the drawing compared by eye against the data | 11 (+9 sub-checks, 2 of them retired) |
-| **TTL-n** | a `.ttl` file, asking about triples; parses with `rdflib` | 13 |
+| **TTL-n** | a `.ttl` file, asking about triples; parses with `rdflib` | 14 |
 | **YAML-n** | a pod DataBook's YAML frontmatter and Markdown body, as written | 12 |
 | **FS-n** | the filesystem, and the documentation prose that refers to it | 7 |
 
@@ -1334,6 +1334,88 @@ sys.exit(1 if errors else 0)
 ```
 
 If a violation is found: for **13a**, the position belongs in the map graph its own subject claims; if that party is not a member, or has no `pod:Location` connector of their own, the position has no place in the pod at all. For **13b**, keep the latest fix and drop the rest. For **13c**, move the position into the claimant's map graph on the pod's map.
+
+**TTL-14 — every category is described by `skos:definition` and `skos:scopeNote`, and the docs say the same**: A category concept carries its one-sentence summary as `skos:definition` and its details (what one pod holds, which category takes what it does not, the rules it follows) as `skos:scopeNote`, and never an `rdfs:comment`. README.md's category trees show each summary and [categories.md](categories.md) shows each summary with its details, so the three must agree. The docs are authoritative: the `sync-category-docs` skill rewrites the `.ttl` to match them. This is not expressible in SHACL, since it reads Markdown alongside the triples. It verifies:
+
+- **14a** — every `skos:Concept` in `pod-categories.ttl` and in every `pod-category-ext/` bundle has exactly one `skos:definition`@en, at most one `skos:scopeNote`@en, and no `rdfs:comment`;
+- **14b** — `categories.md` has exactly one entry per concept in `podcat:PodCategoryScheme`, headed by its `skos:prefLabel`. The entry's summary equals the concept's `skos:definition`, and its Holds / Not here / Rules / Notes lines, with links and backticks removed, equal its `skos:scopeNote` line for line. Every `#` link in the file resolves to a heading;
+- **14c** — README.md's category trees list every concept except the three top concepts, each linked to its `categories.md` entry, with a summary equal to its `skos:definition`.
+
+Run:
+
+```python
+import glob, re, sys
+import rdflib
+from rdflib.namespace import RDF, RDFS, SKOS
+
+P = 'http://mee.foundation/ontologies/pod-categories#'
+FIELDS = [('Holds', 'Holds'), ('Not here', 'Not here'), ('Rules', 'Rules'), ('Notes', 'Notes')]
+fail = []
+
+def plain(s):
+    return re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', s).replace('`', '')
+
+def anchor(text):
+    return re.sub(r'[^\w\- ]', '', text.strip().lower()).replace(' ', '-')
+
+# 14a: every concept, core and extension, is described by skos:definition/scopeNote alone
+core = rdflib.Graph().parse('pod-categories.ttl')
+for path in ['pod-categories.ttl'] + sorted(glob.glob('pod-category-ext/*.ttl')):
+    g = core if path == 'pod-categories.ttl' else rdflib.Graph().parse(path)
+    for c in g.subjects(RDF.type, SKOS.Concept):
+        defs = [o for o in g.objects(c, SKOS.definition) if getattr(o, 'language', None) == 'en']
+        notes = list(g.objects(c, SKOS.scopeNote))
+        if len(defs) != 1: fail.append(f'14a {path} {c}: {len(defs)} skos:definition@en')
+        if len(notes) > 1: fail.append(f'14a {path} {c}: {len(notes)} skos:scopeNote')
+        if any(getattr(o, 'language', None) != 'en' for o in notes): fail.append(f'14a {path} {c}: scopeNote not @en')
+        if (c, RDFS.comment, None) in core or (c, RDFS.comment, None) in g:
+            fail.append(f'14a {path} {c}: carries rdfs:comment')
+
+# 14b: categories.md has one entry per core concept, matching its definition and scopeNote
+concepts = {str(c)[len(P):] for c in core.subjects(SKOS.inScheme, rdflib.URIRef(P + 'PodCategoryScheme'))
+            if (c, RDF.type, SKOS.Concept) in core}
+md = open('categories.md').read()
+heads = {anchor(h) for h in re.findall(r'^#+ (.+)$', md, re.M)}
+entries = {}
+for m in re.finditer(r'^### (.+)\n\n`podcat:([^`]+)` · .+\n\n(.+)\n\n((?:- \*\*.+\n)*)', md, re.M):
+    entries[m.group(2)] = (m.group(1), m.group(3), m.group(4))
+for k in sorted(concepts):
+    c = rdflib.URIRef(P + k)
+    label, d = str(core.value(c, SKOS.prefLabel)), str(core.value(c, SKOS.definition))
+    note = str(core.value(c, SKOS.scopeNote) or '')
+    if k not in entries:
+        fail.append(f'14b categories.md: no entry for podcat:{k}'); continue
+    h, summ, bullets = entries[k]
+    if h != label: fail.append(f'14b categories.md podcat:{k}: heading {h!r} != prefLabel {label!r}')
+    if plain(summ) != d: fail.append(f'14b categories.md podcat:{k}: summary differs from skos:definition')
+    mdnote = '\n'.join(plain(re.sub(r'^- \*\*(.+?):\*\* ', r'\1: ', b)) for b in bullets.strip().split('\n') if b)
+    if mdnote != note: fail.append(f'14b categories.md podcat:{k}: details differ from skos:scopeNote')
+for k in set(entries) - concepts: fail.append(f'14b categories.md: entry for unknown podcat:{k}')
+for a in re.findall(r'\]\(#([^)]+)\)', md):
+    if a not in heads: fail.append(f'14b categories.md: broken link #{a}')
+
+# 14c: README's trees carry each concept below the top concepts, its summary the definition
+readme = open('README.md').read()
+tree = readme[readme.index('### Personal Categories\n'):readme.index('### Pod Categories File\n')]
+seen = set()
+for m in re.finditer(r'^\s*(?:1\.|-) \*\*\[([^\]]+)\]\(categories\.md#([^)]+)\)\*\* — (.+)$', tree, re.M):
+    label, a, summ = m.groups()
+    ks = [k for k in concepts if str(core.value(rdflib.URIRef(P + k), SKOS.prefLabel)) == label]
+    if len(ks) != 1: fail.append(f'14c README: no concept labeled {label!r}'); continue
+    k = ks[0]; seen.add(k)
+    if a not in heads: fail.append(f'14c README: broken link categories.md#{a}')
+    d = str(core.value(rdflib.URIRef(P + k), SKOS.definition))
+    if plain(summ) != d[0].lower() + d[1:] and plain(summ) != d:
+        fail.append(f'14c README {label}: summary differs from skos:definition')
+for k in sorted(concepts - seen - {'Person', 'Organization', 'Pet'}):
+    fail.append(f'14c README: podcat:{k} missing from the category trees')
+
+for f in fail: print(f)
+print(f'{len(fail)} failure(s)' if fail else 'TTL-14 PASS: every category is described by skos:definition and skos:scopeNote, matching README and categories.md.')
+sys.exit(1 if fail else 0)
+```
+
+If a violation is found, decide which side is right. For a wording difference, the docs win: rerun the `sync-category-docs` skill. For a missing entry, write the concept's summary and details in both docs, then sync.
 
 ## YAML — pod DataBook checks
 

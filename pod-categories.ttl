@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.56.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.57.0> ;
     dc:date "2026-12-21"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -21,6 +21,13 @@
 podcat:PodCategoryScheme rdf:type skos:ConceptScheme ;
     rdfs:label "Category Scheme"@en ;
     rdfs:comment """The SKOS concept scheme holding every category of information a user tracks about a person, an organization or a pet. Every podcat: concept in this file carries skos:inScheme podcat:PodCategoryScheme — this is what identifies a concept as one of this app's own category concepts, skos:Concept being the sole rdf:type every concept carries. Rooted at three top concepts, podcat:Person, podcat:Organization and podcat:Pet (skos:hasTopConcept), with every other concept reachable from one of the three by following skos:broader (asserted child → parent, at most one step at a time) — except a qualifier, a member of the podcat:Qualifiers collection, which sits under no concept and qualifies whatever other category tags a pod carries. skos:broader is a topical/thesaurus relation, not OWL subsumption: podcat:Vehicles skos:broader podcat:Person does not mean a vehicle is a kind of person, only that Vehicles is a narrower topic within the Person-rooted branch of information about one person's life — the same is true of every other skos:broader edge in this scheme. This scheme is the only hierarchy in the model, and it is what makes a tag search broaden. A pod carries zero or more of these concepts as its pod:categoryTag values (pod.ttl), each member's own, all beneath the one top concept its pod:PodSpace is rooted at (pod:spaceRoot) — podcat:Person for a space holding a person's life, podcat:Organization for an organization's, podcat:Pet for a pet's; searching for a concept matches every pod tagged with it or with any concept beneath it by skos:broader, transitively — and, for a category extension's concept, by its skos:broadMatch into this scheme. A pod tagged podcat:ImmediateFamily is therefore found by a search for podcat:Family and for podcat:Person, those broader tags being implied and never stored. pod:category (pod.ttl) is used only by a pod:TemplatePod, naming the one concept it is a template for."""@en ;
+    skos:scopeNote """Shared rules, which a concept's skos:scopeNote cites by name (categories.md states each in full):
+One pod per unit: An entry's Holds names the unit one pod holds — a policy, a loan, a vehicle, a firm. One pod covers however many things that unit covers: one policy pod covers every vehicle or home it insures, and one bank pod every account and card held there. A unit spanning two kinds carries both tags.
+Firm pod: A firm the organization deals with — a customer, prospect, supplier, partner, analyst firm, media outlet or law firm — has one relationship pod in the organization's space, tagged with what the firm is to the organization and holding what the firm is: its name, size, website and anything else its form records. That pod stays there once the firm has a pod space of its own. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the firm once you keep any such pod, where its people are tagged with what they are to the firm, usually podcat:Employees. Until then, its people are members of its relationship pod or are named in its content. A person who works alone, or at a firm the organization keeps no pod for, has a pod of their own in the firm's category.
+Ended → Former: A pod about a relationship or a standing thing that has ended carries podcat:Former, and keeps its other tags. There are three exceptions: Retag rather than mark. When a role or status changes but the relationship goes on, the tag changes instead: a prospect that becomes a customer is retagged Customers, a candidate who is hired Employees, and a reporting line or a working relationship that ends while the person stays (Direct Reports, Managers, Colleagues) loses its tag. Former marks the whole pod, so it is added only when the whole relationship has ended. Dated things need nothing. A pod whose own dates make it past — an expired document, a medication course run to its planned end, a tax year, a project, a meeting, an event — needs no qualifier. A document surrendered or replaced before it expires does carry Former. Relatives are never Former. When a marriage ends, the former spouse's pod is retagged; a relative or pet who has died carries podcat:Deceased. A pet given away or rehomed is the exception, and carries Former.
+Family first: A relative's pod carries Family tags only, even when the relative is also a friend, a colleague or a caregiver: family takes precedence over Friends & Others and Work. Someone else's relative, such as a friend's child, is not your family, and is tagged with what they are to you.
+Whose life: A pod goes in the pod space of the party whose life it is part of, whoever it is about: a child's school in the child's space, a caregiver in the space of the person cared for, a pet's medical care in the pet's space. A pod that serves several parties' lives, such as one policy covering several pets, sits in one of their spaces, chosen by the user.
+Known through work: A person known through work is placed by the reach of the working relationship. Someone never met is kept beside the organization that captured them, tagged podcat:Contacts or named in a firm's pod; someone met within one organizational setting has a pod in that setting's space, tagged with what they are there; and someone whose working relationship spans more than one setting is a colleague, with a podcat:Colleagues pod in your default space."""@en ;
     skos:hasTopConcept podcat:Person, podcat:Organization, podcat:Pet .
 
 
@@ -32,19 +39,24 @@ podcat:Person rdf:type skos:Concept ;
     skos:prefLabel "Person"@en ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:topConceptOf podcat:PodCategoryScheme ;
-    rdfs:comment "Root of the categories that organize the information about one person's life, in a pod space rooted at podcat:Person — the user's own default space, and one for each other person whose life the user keeps, such as a child or an aging parent. A pod tagged with the bare top concept holds what concerns the person in general. That life includes the person's relationships: the people, groups, organizations and pets in it are tagged from the Family, Friends & Others, Work, Groups and Companies categories, and every other category covers an aspect of the life itself — health, finances, home, government records and the like."@en .
+    skos:definition "The root of one person's life, in a pod space rooted at it."@en ;
+    skos:scopeNote """Holds: A pod tagged with the bare top concept holds what concerns the person in general."""@en .
 
 podcat:Organization rdf:type skos:Concept ;
     skos:prefLabel "Organization"@en ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:topConceptOf podcat:PodCategoryScheme ;
-    rdfs:comment "Root of the categories that organize the information about one organization's life, in a pod space rooted at podcat:Organization — one space per organization the user keeps, such as an employer or a firm the employer works with (see Placing Pods in Spaces in README.md). That life includes the user's own role within it: the user appears in the organization's space as one of its people, tagged Employees (or Direct Reports or Managers) like anyone else who works there, and a pod tagged with the bare top concept holds the organization's own profile. A pod about the organization itself, in the user's own space, is tagged from the Person branch instead — Work, Groups or Companies."@en .
+    skos:definition "The root of one organization's life, in a pod space rooted at it."@en ;
+    skos:scopeNote """Holds: A pod tagged with the bare top concept holds the organization's own profile.
+Not here: a pod about the organization itself, in your own space → podcat:Work, podcat:Groups or podcat:Companies."""@en .
 
 podcat:Pet rdf:type skos:Concept ;
     skos:prefLabel "Pet"@en ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:topConceptOf podcat:PodCategoryScheme ;
-    rdfs:comment "Root of the categories that organize the information about one pet's life, in a pod space rooted at podcat:Pet — one space per pet. That life is the pet's alone: its health, care, providers, records, belongings and travel, and a pod tagged with the bare top concept holds the pet's own profile. A pod about the pet itself, in the user's own space, is tagged podcat:Pets from the Person branch instead."@en .
+    skos:definition "The root of one pet's life, in a pod space rooted at it."@en ;
+    skos:scopeNote """Holds: A pod tagged with the bare top concept holds the pet's own profile.
+Not here: the pod about the pet itself, in your own space → podcat:Pets."""@en .
 
 #################################################################
 #    Qualifiers
@@ -59,12 +71,17 @@ podcat:Qualifiers rdf:type skos:Collection ;
 podcat:Former rdf:type skos:Concept ;
     skos:prefLabel "Former"@en ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A pod about a relationship or a standing thing that has ended — a home you have moved out of, an employer or employee you no longer work with, a customer or supplier the organization has lost, a provider you no longer use. It qualifies the pod's other category tags, and the pod keeps them: a former home is still tagged Homes, so a search for Homes finds it, and a search for Former finds every former pod. It is not for a pod whose own dates already make it past — a finished project, a meeting, an event, a tax year. Former describes the whole pod; a pod cannot be former in one respect and current in another. It is never used for a death; see podcat:Deceased."@en .
+    skos:definition "A pod about a relationship or a standing thing that has ended."@en ;
+    skos:scopeNote """Holds: A home you have moved out of, an employer or employee you no longer work with, a customer or supplier the organization has lost, a provider you no longer use.
+Not here: a pod whose own dates already make it past — a finished project, a meeting, an event, a tax year — which needs no qualifier; a death → podcat:Deceased.
+Rules: It qualifies the pod's other category tags, and the pod keeps them: a former home is still tagged Homes, so a search for Homes finds it, and a search for Former finds every former pod. Former describes the whole pod; a pod cannot be former in one respect and current in another. See Ended → Former for when it is used."""@en .
 
 podcat:Deceased rdf:type skos:Concept ;
     skos:prefLabel "Deceased"@en ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A pod about a person or pet who has died — a relative, a friend, a pet. It goes on the pod about the one who died, not on every pod about their life, and never on a pod about yourself. It qualifies the pod's other category tags, and the pod keeps them: a parent who has died is still tagged Immediate Family, so a search for Family finds the pod and a search for Deceased finds every such pod. A pod carries Deceased or podcat:Former, never both; an organization that has closed is Former."@en .
+    skos:definition "A pod about a person or pet who has died."@en ;
+    skos:scopeNote """Holds: The pod about the one who died — a relative, a friend, a pet — not every pod about their life, and never a pod about yourself.
+Rules: It qualifies the pod's other category tags, and the pod keeps them: a parent who has died is still tagged Immediate Family, so a search for Family finds the pod and a search for Deceased finds every such pod. A pod carries Deceased or podcat:Former, never both; an organization that has closed is Former."""@en .
 
 #################################################################
 #    Personal concepts
@@ -78,7 +95,9 @@ podcat:Community rdf:type skos:Concept ;
     skos:prefLabel "Community"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The people and groups in your life outside your family — friends, neighbors and acquaintances, colleagues whose working relationship with you is your own, and the clubs, charities, faith groups and other groups you belong to. See podcat:Family for relatives and podcat:Work for your employer and your own working life."@en .
+    skos:definition "The people and groups in your life outside your family."@en ;
+    skos:scopeNote """Holds: Friends, neighbors and acquaintances, colleagues whose working relationship with you is your own, and the clubs, charities, faith groups and other groups you belong to.
+Not here: relatives → podcat:Family; your employer and your own working life → podcat:Work."""@en .
 
 
 #################################################################
@@ -89,7 +108,8 @@ podcat:HomeBelongings rdf:type skos:Concept ;
     skos:prefLabel "Home & Belongings"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Where you live and what you own — your homes and the firms that serve them, and your personal possessions. See podcat:Vehicles for cars and other vehicles, and podcat:Mortgages and podcat:HomeInsurance for a home's loan and insurance."@en .
+    skos:definition "Where you live and what you own — your homes, the firms that serve them, and your possessions."@en ;
+    skos:scopeNote """Not here: cars and other vehicles → podcat:Vehicles; a home's loan → podcat:Mortgages; its insurance → podcat:HomeInsurance."""@en .
 
 
 #################################################################
@@ -100,7 +120,9 @@ podcat:IDsLegal rdf:type skos:Concept ;
     skos:prefLabel "IDs & Legal"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Your official identity and legal affairs — government-issued documents and identifiers, benefits and civic matters, and your wills, contracts and lawyers. A document surrendered or replaced before it expires carries the podcat:Former tag; one that has simply expired needs nothing, since its own expiry date says so. See podcat:IdVerification for the companies that verify who you are and issue you a credential."@en .
+    skos:definition "Your official identity and legal affairs — government-issued documents and identifiers, benefits and civic matters, and your wills, contracts and lawyers."@en ;
+    skos:scopeNote """Not here: companies that verify who you are and issue you a credential → podcat:IdVerification.
+Rules: Ended → Former: a document surrendered or replaced before it expires carries podcat:Former; one that has simply expired needs nothing, since its own expiry date says so."""@en .
 
 
 #################################################################
@@ -111,7 +133,7 @@ podcat:Interests rdf:type skos:Concept ;
     skos:prefLabel "Interests"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "What you enjoy and what you are like — food, sports and entertainment, the topics that interest and inspire you, your personality, and your life story."@en .
+    skos:definition "What you enjoy and what you are like — food, sports and entertainment, hobbies and topics, your personality and your life story."@en .
 
 
 #################################################################
@@ -123,7 +145,8 @@ podcat:Groups rdf:type skos:Concept ;
     skos:prefLabel "Groups"@en ;
     skos:broader podcat:Community ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A catch-all for clubs, charities, faith groups, and other groups that are not covered by a more specific category (e.g. podcat:SportsEntertainment, podcat:Food, etc.)."@en .
+    skos:definition "A catch-all for clubs, charities, faith groups and other groups no more specific category covers."@en ;
+    skos:scopeNote """Not here: groups a more specific category covers, such as podcat:SportsEntertainment or podcat:Food."""@en .
 
 
 #################################################################
@@ -134,37 +157,48 @@ podcat:Family rdf:type skos:Concept ;
     skos:prefLabel "Family"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Your family: your relatives — immediate, extended, and by marriage or guardianship — the pets you count among them, and the people who care for your family. A search for Family finds every relative's pod, every pet's pod and every caregiver's pod; skos:broader is topical, so placing Pets here says a pet is part of the user's family, not that it is a person. A relative's pod carries only Family tags, even when the relative is also a friend or a colleague, since family takes precedence over Friends & Others and Work. A relative's pod never carries the podcat:Former tag: when a marriage ends, the former spouse's pod is retagged — Immediate Family removed, and Friends & Others or In-Laws / Step-Family added as fits — and the pod of a relative or pet who has died carries the podcat:Deceased tag. A pet given away or rehomed is the exception: that relationship has ended, and its pod carries the podcat:Former tag. Your ancestry and family history — family trees, genealogy research, and ancestors whose connection to you is unconfirmed — is one pod tagged Family itself; an ancestor whose connection is confirmed may have a pod of their own under Extended Family, with the podcat:Deceased tag. See podcat:HobbiesTopics for genealogy pursued as a hobby, and podcat:LifeStory for your own life story."@en .
+    skos:definition "Your relatives, the pets you count among them, and the people who care for your family."@en ;
+    skos:scopeNote """Holds: A pod tagged Family itself holds your ancestry and family history — family trees, genealogy research, and ancestors whose connection to you is unconfirmed.
+Not here: genealogy pursued as a hobby → podcat:HobbiesTopics; your own life story → podcat:LifeStory.
+Rules: Family first: a relative's pod carries only Family tags, even when the relative is also a friend or a colleague. Relatives are never Former: when a marriage ends, the former spouse's pod is retagged — Immediate Family removed, and Friends & Others or In-Laws / Step-Family added as fits — and the pod of a relative or pet who has died carries podcat:Deceased. A pet given away or rehomed is the exception, and its pod carries podcat:Former. An ancestor whose connection is confirmed may have a pod of their own under Extended Family, with podcat:Deceased.
+Notes: A search for Family finds every relative's, pet's and caregiver's pod. skos:broader is topical, so placing Pets here says a pet is part of your family, not that it is a person."""@en .
 
 podcat:ImmediateFamily rdf:type skos:Concept ;
     skos:prefLabel "Immediate Family"@en ;
     skos:broader podcat:Family ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Your closest living relatives, which generally include parents, siblings, spouses/partners, and children. A child on the way is tagged here before birth, in a pod space of their own like any child of yours; prenatal care is tagged podcat:Medical in the expecting parent's space."@en .
+    skos:definition "Your closest living relatives — parents, siblings, spouses or partners, and children."@en ;
+    skos:scopeNote """Not here: prenatal care → podcat:Medical, in the expecting parent's space.
+Rules: A child on the way is tagged here before birth, in a pod space of their own like any child of yours."""@en .
 
 podcat:ExtendedFamily rdf:type skos:Concept ;
     skos:prefLabel "Extended Family"@en ;
     skos:broader podcat:Family ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Relatives outside the immediate nuclear group, such as grandparents, aunts, uncles, cousins, nieces and nephews."@en .
+    skos:definition "Relatives outside your immediate family — grandparents, aunts, uncles, cousins, nieces and nephews."@en .
 
 podcat:InLawsStepFamily rdf:type skos:Concept ;
     skos:prefLabel "In-Laws / Step-Family"@en ;
     skos:broader podcat:Family ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Relatives gained through marriage or legal guardianship, including a spouse's parents and siblings, or children from a previous relationship."@en .
+    skos:definition "Relatives gained through marriage or legal guardianship — a spouse's parents and siblings, or children from a previous relationship."@en .
 
 podcat:Pets rdf:type skos:Concept ;
     skos:prefLabel "Pets"@en ;
     skos:broader podcat:Family ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A pet in the user's life, and part of their family — the pod about the pet itself, as a pod about a relative is about that person. Everything about the pet's own life — its medical care, feeding, providers and records — is tagged from podcat:Pet's branch, in a pod space for that pet."@en .
+    skos:definition "A pet in your life, counted as part of your family."@en ;
+    skos:scopeNote """Holds: The pod about the pet itself, as a pod about a relative is about that person.
+Rules: Whose life: everything about the pet's own life — its medical care, feeding, providers and records — is tagged from the podcat:Pet branch, in a pod space for that pet."""@en .
 
 podcat:Caregivers rdf:type skos:Concept ;
     skos:prefLabel "Caregivers"@en ;
     skos:broader podcat:Family ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A person or service that cares for someone in your family, one pod per caregiver or provider — a babysitter, nanny or au pair; a daycare center or after-school program; or a home aide or companion who helps an aging parent with daily living. The pod sits in the pod space of the person being cared for, and a caregiver who no longer works for you carries the podcat:Former tag. A relative who looks after a child is tagged from Family's relative categories alone. See podcat:MedicalProviders for clinical care at home, such as home nursing, podcat:Education for a child's school, and podcat:PetSitters for a pet's sitter or walker."@en .
+    skos:definition "A person or service that cares for someone in your family."@en ;
+    skos:scopeNote """Holds: One pod per caregiver or provider — a babysitter, nanny or au pair; a daycare center or after-school program; or a home aide or companion who helps an aging parent with daily living.
+Not here: clinical care at home, such as home nursing → podcat:MedicalProviders; a child's school → podcat:Education; a pet's sitter or walker → podcat:PetSitters.
+Rules: Whose life: the pod sits in the pod space of the person being cared for. Family first: a relative who looks after a child is tagged from Family's relative categories alone. Ended → Former: a caregiver who no longer works for you."""@en .
 
 
 #################################################################
@@ -175,7 +209,9 @@ podcat:FriendsOthers rdf:type skos:Concept ;
     skos:prefLabel "Friends & Others"@en ;
     skos:broader podcat:Community ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "People you know socially who are not part of your family — friends, acquaintances, neighbors, or other connections. Use this category for people not otherwise tied to a specific domain — a pod about a bookkeeper you know is better tagged Advisory (within Money), one about your primary care physician Primary Care Physicians (within Health), one about your children's babysitter Caregivers (within Family), and one about a colleague Colleagues, rather than this one. A colleague who has become a friend carries both Friends & Others and Colleagues for as long as you work together, and keeps Friends & Others when the work ends: once a friend, always a friend. A relative is tagged from Family alone, never here, even when they are also a friend. A friend's relative you know through them is tagged here rather than from Family, since they are the friend's family, not yours; the relationship between them is recorded in the pod's content."@en .
+    skos:definition "People you know socially who are not family — friends, acquaintances, neighbors and other connections."@en ;
+    skos:scopeNote """Not here: anyone a more specific category covers — a bookkeeper you know → podcat:Advisory; your primary care physician → podcat:PrimaryCarePhysicians; your children's babysitter → podcat:Caregivers; a colleague → podcat:Colleagues.
+Rules: A colleague who has become a friend carries both Friends & Others and Colleagues for as long as you work together, and keeps Friends & Others when the work ends: once a friend, always a friend. Family first: a relative is never tagged here, even when also a friend. A friend's relative you know through them is tagged here rather than from Family, since they are the friend's family, not yours; the relationship between them is recorded in the pod's content."""@en .
 
 #################################################################
 #    podcat:Work and narrower concepts
@@ -185,13 +221,18 @@ podcat:Work rdf:type skos:Concept ;
     skos:prefLabel "Work"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Professional roles. Employment history, resume/CV and professional bios, job level, job function, industry. Your employer itself is a pod tagged Work in your default space; an organization's own life, as you keep it, goes in a pod space rooted at podcat:Organization. The people you work with are tagged podcat:Colleagues, under podcat:Community, or kept in an organization's space. See podcat:LifeStory for personal biographies."@en .
+    skos:definition "Your professional life — your roles, your employer and your working history."@en ;
+    skos:scopeNote """Holds: Employment history, resume/CV and professional bios, job level, job function and industry. Your employer itself is a pod tagged Work in your default space.
+Not here: an organization's own life, as you keep it → a pod space rooted at podcat:Organization; the people you work with → podcat:Colleagues, or an organization's space (Known through work); personal biographies → podcat:LifeStory."""@en .
 
 podcat:Colleagues rdf:type skos:Concept ;
     skos:prefLabel "Colleagues"@en ;
     skos:broader podcat:Community ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The people whose working relationship with you is your own, one pod per person: someone you have met at least once, online or in person, and had an exchange with, in more than one organizational setting — coworkers who have moved with you or on from you, people at a firm who have moved to another, people who work with several firms you deal with, and people you kept working with after the dealing that introduced you ended. You may also tag someone here before that, when you expect the relationship to outlast the dealing. Someone you know only within one setting — your employer, or one dealing between your organization and a firm — has a pod in the space you keep for it instead (tagged podcat:Employees, podcat:Consultants, podcat:Candidates, podcat:Advisors, podcat:BoardOfDirectors, podcat:Contacts, podcat:Analysts or podcat:Journalists), or is named in a customer's, supplier's or partner's pod there; only when you keep no such space is their pod tagged here. Someone you have never met is kept beside the organization that captured them (see podcat:Contacts). A pod between you and a colleague is about your relationship and stays in your default space; a pod about their place in an organization's life may sit in that organization's space beside it. Your employer itself is tagged podcat:Work. A colleague who is also a friend carries podcat:FriendsOthers as well; a friend you know through work within one setting has a pod in your default space tagged podcat:FriendsOthers alone. When you no longer work together, the Colleagues tag is removed rather than the pod being marked podcat:Former, since Former would mark the whole pod, friendship included; a friend keeps Friends & Others. A relative you work with is tagged from podcat:Family only, since family takes precedence over work."@en .
+    skos:definition "People whose working relationship with you is your own, spanning more than one organizational setting."@en ;
+    skos:scopeNote """Holds: One pod per person you have met at least once, online or in person, and had an exchange with, in more than one organizational setting — coworkers who have moved with you or on from you, people at a firm who have moved to another, people who work with several firms you deal with, and people you kept working with after the dealing that introduced you ended. You may also tag someone here sooner, when you expect the relationship to outlast the dealing.
+Not here: your employer itself → podcat:Work; someone you know only within one setting → a pod in the space you keep for it, tagged podcat:Employees, podcat:Consultants, podcat:Candidates, podcat:Advisors, podcat:BoardOfDirectors, podcat:Contacts, podcat:Analysts or podcat:Journalists, or a name in a customer's, supplier's or partner's pod there; someone you have never met → beside the organization that captured them (see podcat:Contacts).
+Rules: Known through work: someone known within one setting is tagged here only when you keep no space for that setting. A pod between you and a colleague is about your relationship and stays in your default space; a pod about their place in an organization's life may sit in that organization's space beside it. A colleague who is also a friend carries podcat:FriendsOthers as well; a friend you know through work within one setting has a pod in your default space tagged podcat:FriendsOthers alone. Retag rather than mark: when you no longer work together the Colleagues tag is removed, since podcat:Former would mark the whole pod, friendship included; a friend keeps Friends & Others. Family first: a relative you work with is tagged from podcat:Family only."""@en .
 
 
 #################################################################
@@ -202,13 +243,16 @@ podcat:Companies rdf:type skos:Concept ;
     skos:prefLabel "Companies"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A catch-all for your relationships with companies and organizations that provide services and/or products to you that are not included in more specific categories such as podcat:Money, podcat:Health, podcat:Food, etc., one pod per company, including the online account or subscription you hold with it — an email or cloud storage account, a mobile phone plan, a software subscription. The firms that serve a home (landlords, utilities, contractors) belong in podcat:HomeProviders, travel firms in podcat:TravelProviders, the shops that service a vehicle in podcat:VehicleProviders, streaming services in podcat:SportsEntertainment, and grocery and meal-delivery services in podcat:Food."@en .
+    skos:definition "A catch-all for companies that provide you services or products and that no more specific category covers."@en ;
+    skos:scopeNote """Holds: One pod per company, including the online account or subscription you hold with it — an email or cloud storage account, a mobile phone plan, a software subscription.
+Not here: firms a more specific category covers, such as podcat:Money, podcat:Health or podcat:Food; landlords, utilities and contractors → podcat:HomeProviders; travel firms → podcat:TravelProviders; shops that service a vehicle → podcat:VehicleProviders; streaming services → podcat:SportsEntertainment; grocery and meal-delivery services → podcat:Food."""@en .
 
 podcat:IdVerification rdf:type skos:Concept ;
     skos:prefLabel "ID Verification"@en ;
     skos:broader podcat:Companies ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Companies that verify who you are, or a single fact about you such as your age, and issue you a credential attesting to it — age-verification providers, identity-proofing services, and other credential issuers. A pod of this category holds the credentials a provider issued you, as files, alongside that provider as a service:WebsiteService member."@en .
+    skos:definition "Companies that verify who you are, or one fact about you such as your age, and issue you a credential attesting to it."@en ;
+    skos:scopeNote """Holds: Age-verification providers, identity-proofing services and other credential issuers. The pod holds the credentials a provider issued you, as files, alongside that provider as an s:WebsiteService member."""@en .
 
 
 #################################################################
@@ -219,7 +263,11 @@ podcat:Emergency rdf:type skos:Concept ;
     skos:prefLabel "Emergency"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "What a household and the people who help it need in an emergency: one pod per household, shared with the people in it, or one per person living alone, in that person's pod space. It holds whom to call and in what order; the household's plan: where to meet, how to leave, and where the water, gas and electric shutoffs are; and, for each person the plan covers, what responders need to know: allergies and medical history, which each member states for themselves. Much of it also lives in other pods, a doctor in podcat:PrimaryCarePhysicians or a health care proxy in podcat:Legal, and the app offers to update every copy when the user changes one. See podcat:Medical for the medical records themselves, and podcat:Legal for the health care proxy agreement."@en .
+    skos:definition "What a household and the people who help it need in an emergency."@en ;
+    skos:scopeNote """Holds: One pod per household, shared with the people in it, or one per person living alone — whom to call and in what order; the household's plan: where to meet, how to leave, and where the water, gas and electric shutoffs are; and, for each person the plan covers, what responders need to know, such as allergies and medical history, which each member states for themselves.
+Not here: the medical records themselves → podcat:Medical; the health care proxy agreement → podcat:Legal.
+Rules: A person living alone keeps the pod in their own pod space.
+Notes: Much of it also lives in other pods — a doctor in podcat:PrimaryCarePhysicians, a health care proxy in podcat:Legal — and the app offers to update every copy when the user changes one."""@en .
 
 
 #################################################################
@@ -230,73 +278,95 @@ podcat:Money rdf:type skos:Concept ;
     skos:prefLabel "Money"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Information about personal finances, bookkeeping, budgets, payment cards, bank accounts, brokerage accounts, insurance policies, financial advisors, etc."@en .
+    skos:definition "Your personal finances — bookkeeping, banking, investing, borrowing, insurance, financial advice and taxes."@en .
 
 podcat:Bookkeeping rdf:type skos:Concept ;
     skos:prefLabel "Bookkeeping"@en ;
     skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Budgeting, expense tracking, income, debts, IOUs, and savings goals."@en .
+    skos:definition "Budgeting, expense tracking, income, debts, IOUs and savings goals."@en .
 
 podcat:BankingPayments rdf:type skos:Concept ;
     skos:prefLabel "Banking & Payments"@en ;
     skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A bank, credit union, or payment service that holds your everyday money or moves it for you, one pod per firm, however many accounts and cards you hold with it — checking and savings accounts, debit cards, and the payment and money-transfer services you use to pay for things or send money to family and friends. See podcat:LendingCredit for a credit card."@en .
+    skos:definition "A bank, credit union or payment service that holds your everyday money or moves it for you."@en ;
+    skos:scopeNote """Holds: One pod per firm — checking and savings accounts, debit cards, and the payment and money-transfer services you use to pay for things or send money to family and friends.
+Not here: a credit card → podcat:LendingCredit."""@en .
 
 podcat:Investing rdf:type skos:Concept ;
     skos:prefLabel "Investing"@en ;
     skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A firm that holds your investments so your money can grow toward goals like buying a home or retiring, one pod per firm, however many accounts you hold with it — brokerage and retirement accounts and the stocks, bonds and funds in them, including an account that an app manages for you. See podcat:Advisory for a person who advises you on what to invest in."@en .
+    skos:definition "A firm that holds your investments so your money can grow toward goals like buying a home or retiring."@en ;
+    skos:scopeNote """Holds: One pod per firm — brokerage and retirement accounts and the stocks, bonds and funds in them, including an account that an app manages for you.
+Not here: a person who advises you on what to invest in → podcat:Advisory."""@en .
 
 podcat:LendingCredit rdf:type skos:Concept ;
     skos:prefLabel "Lending & Credit"@en ;
     skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A lender you borrow from, one pod per lender, however many cards or loans you hold with it — credit cards, personal loans, and student loans. A home loan is a podcat:Mortgages pod and a vehicle loan a podcat:AutoLoans pod, one pod per loan. See podcat:BankingPayments for a debit card."@en .
+    skos:definition "A lender you borrow from — credit cards, personal loans and student loans."@en ;
+    skos:scopeNote """Holds: One pod per lender, however many cards or loans you hold with it.
+Not here: a home loan → podcat:Mortgages, and a vehicle loan → podcat:AutoLoans, one pod per loan; a debit card → podcat:BankingPayments."""@en .
 
 podcat:AutoLoans rdf:type skos:Concept ;
     skos:prefLabel "Auto Loans"@en ;
     skos:broader podcat:LendingCredit ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A loan taken out to buy a vehicle, one pod per loan however many vehicles it finances — the lender, the lien, the payment schedule, and the payoff. See podcat:Vehicles for each vehicle and its title and lien paperwork."@en .
+    skos:definition "A loan taken out to buy a vehicle."@en ;
+    skos:scopeNote """Holds: One pod per loan — the lender, the lien, the payment schedule and the payoff.
+Not here: each vehicle and its title and lien paperwork → podcat:Vehicles."""@en .
 
 podcat:Mortgages rdf:type skos:Concept ;
     skos:prefLabel "Mortgages"@en ;
     skos:broader podcat:LendingCredit ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A loan secured by a home — a purchase mortgage, a refinance, or a home equity loan — one pod per loan however many properties secure it: the lender, the payment schedule, escrow, and the payoff. See podcat:Homes for each home itself."@en .
+    skos:definition "A loan secured by a home — a purchase mortgage, a refinance or a home equity loan."@en ;
+    skos:scopeNote """Holds: One pod per loan — the lender, the payment schedule, escrow and the payoff.
+Not here: each home itself → podcat:Homes."""@en .
 
 podcat:Insurance rdf:type skos:Concept ;
     skos:prefLabel "Insurance"@en ;
     skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "An insurance policy that protects you and your family against financial loss, such as life, disability, or umbrella insurance, one pod per policy however many people it covers — its insurer, coverage, and claims. A vehicle policy is tagged podcat:AutoInsurance and a homeowners or renters policy podcat:HomeInsurance. Health coverage goes under Health instead: podcat:MedicalInsurance, podcat:Dental, and podcat:Vision; a pet's goes under podcat:PetInsurance, in that pet's own space."@en .
+    skos:definition "An insurance policy that protects you and your family against financial loss, such as life, disability or umbrella insurance."@en ;
+    skos:scopeNote """Holds: One pod per policy — its insurer, coverage and claims.
+Not here: a vehicle policy → podcat:AutoInsurance; a homeowners or renters policy → podcat:HomeInsurance; health coverage → podcat:MedicalInsurance, podcat:Dental and podcat:Vision; a pet's coverage → podcat:PetInsurance, in that pet's own space."""@en .
 
 podcat:AutoInsurance rdf:type skos:Concept ;
     skos:prefLabel "Auto Insurance"@en ;
     skos:broader podcat:Insurance ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A vehicle insurance policy, one pod per policy however many vehicles it covers — its coverage, claims, and proof of insurance. See podcat:Vehicles for each vehicle it insures. A policy bundling vehicle and home coverage also carries podcat:HomeInsurance."@en .
+    skos:definition "A vehicle insurance policy."@en ;
+    skos:scopeNote """Holds: One pod per policy — its coverage, claims and proof of insurance.
+Not here: each vehicle it insures → podcat:Vehicles.
+Rules: A policy bundling vehicle and home coverage also carries podcat:HomeInsurance."""@en .
 
 podcat:HomeInsurance rdf:type skos:Concept ;
     skos:prefLabel "Home Insurance"@en ;
     skos:broader podcat:Insurance ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A homeowners, condo, or renters insurance policy, one pod per policy however many homes it covers — its coverage, claims, and proof of insurance. See podcat:Homes for each home it insures. A policy bundling home and vehicle coverage also carries podcat:AutoInsurance."@en .
+    skos:definition "A homeowners, condo or renters insurance policy."@en ;
+    skos:scopeNote """Holds: One pod per policy — its coverage, claims and proof of insurance.
+Not here: each home it insures → podcat:Homes.
+Rules: A policy bundling home and vehicle coverage also carries podcat:AutoInsurance."""@en .
 
 podcat:Advisory rdf:type skos:Concept ;
     skos:prefLabel "Advisory"@en ;
     skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A person or firm who advises you on your money, one pod per advisor — a financial planner who helps you plan for retirement, budgeting and taxes; an estate planner who helps you write a will and decide what passes to your children; and an accountant or bookkeeper who tracks your income and expenses or prepares your taxes. See podcat:Legal for the will or trust itself, and podcat:Taxes for your returns."@en .
+    skos:definition "A person or firm who advises you on your money."@en ;
+    skos:scopeNote """Holds: One pod per advisor — a financial planner who helps you plan for retirement, budgeting and taxes; an estate planner who helps you write a will and decide what passes to your children; and an accountant or bookkeeper who tracks your income and expenses or prepares your taxes.
+Not here: the will or trust itself → podcat:Legal; your returns → podcat:Taxes."""@en .
 
 podcat:Taxes rdf:type skos:Concept ;
     skos:prefLabel "Taxes"@en ;
     skos:broader podcat:Money ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Tax returns and records, one pod per tax year — income tax returns, W-2s and 1099s, estimated payments, property tax, and correspondence with tax authorities. See podcat:Advisory for the accountant or tax preparer who prepares them. See podcat:Government for your other dealings with government agencies."@en .
+    skos:definition "Your tax returns and records."@en ;
+    skos:scopeNote """Holds: One pod per tax year — income tax returns, W-2s and 1099s, estimated payments, property tax, and correspondence with tax authorities.
+Not here: the accountant or tax preparer who prepares them → podcat:Advisory; your other dealings with government agencies → podcat:Government."""@en .
 
 #################################################################
 #    podcat:Health
@@ -306,85 +376,105 @@ podcat:Health rdf:type skos:Concept ;
     skos:prefLabel "Health"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Your health across every kind of care, fitness, nutrition and mental health included. A pod tagged with it directly holds your physical characteristics — height, eye color, hair color. See the narrower categories for each kind of care."@en .
+    skos:definition "Your health across every kind of care, fitness, nutrition and mental health included."@en ;
+    skos:scopeNote """Holds: A pod tagged Health itself holds your physical characteristics — height, eye color, hair color.
+Not here: each kind of care → its narrower category."""@en .
 
 podcat:Medical rdf:type skos:Concept ;
     skos:prefLabel "Medical"@en ;
     skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Medical (as opposed to dental or vision) care — diagnoses, treatments, providers, insurance, and the pharmacies that fill your prescriptions. See podcat:Emergency for the summary of it that responders need."@en .
+    skos:definition "Medical care, as opposed to dental or vision care."@en ;
+    skos:scopeNote """Holds: Diagnoses, treatments, providers, insurance, and the pharmacies that fill your prescriptions.
+Not here: the summary of it that responders need → podcat:Emergency."""@en .
 
 podcat:MedicalHistory rdf:type skos:Concept ;
     skos:prefLabel "Medical History"@en ;
     skos:broader podcat:Medical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Past diagnoses, conditions, surgeries, and treatments."@en .
+    skos:definition "Past diagnoses, conditions, surgeries and treatments."@en .
 
 podcat:MedicalInsurance rdf:type skos:Concept ;
     skos:prefLabel "Medical Insurance"@en ;
     skos:broader podcat:Medical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A medical insurance policy, one pod per policy however many people it covers — its insurer, coverage, and claims, including the mental health care the plan covers."@en .
+    skos:definition "A medical insurance policy."@en ;
+    skos:scopeNote """Holds: One pod per policy — its insurer, coverage and claims, including the mental health care the plan covers."""@en .
 
 podcat:MedicalProviders rdf:type skos:Concept ;
     skos:prefLabel "Medical Providers"@en ;
     skos:broader podcat:Medical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Medical providers and practices you see for care, one pod per provider, such as a clinic, a hospital, or an urgent care center. See podcat:PrimaryCarePhysicians and podcat:Specialists for individual physicians, podcat:MedicalAppointments for an appointment with one, and podcat:Caregivers for non-medical care at home, such as a home aide."@en .
+    skos:definition "Medical providers and practices you see for care — a clinic, a hospital, an urgent care center."@en ;
+    skos:scopeNote """Holds: One pod per provider.
+Not here: individual physicians → podcat:PrimaryCarePhysicians and podcat:Specialists; an appointment with one → podcat:MedicalAppointments; non-medical care at home, such as a home aide → podcat:Caregivers."""@en .
 
 podcat:PrimaryCarePhysicians rdf:type skos:Concept ;
     skos:prefLabel "Primary Care Physicians"@en ;
     skos:broader podcat:MedicalProviders ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Your primary care doctor, the physician you generally see first for checkups, referrals, and everyday health concerns, including name, contact information, and the name of the provider they are associated with. See podcat:Specialists for a physician you see for one kind of condition."@en .
+    skos:definition "Your primary care doctor, the physician you see first for checkups, referrals and everyday health concerns."@en ;
+    skos:scopeNote """Holds: Name, contact information, and the provider they are associated with.
+Not here: a physician you see for one kind of condition → podcat:Specialists."""@en .
 
 podcat:Specialists rdf:type skos:Concept ;
     skos:prefLabel "Specialists"@en ;
     skos:broader podcat:MedicalProviders ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A medical specialist you see for one kind of condition, one pod per specialist — a cardiologist, dermatologist, allergist, endocrinologist or other physician — including name, contact information, specialty, and the name of the provider they are associated with. See podcat:PrimaryCarePhysicians for your primary care doctor."@en .
+    skos:definition "A medical specialist you see for one kind of condition."@en ;
+    skos:scopeNote """Holds: One pod per specialist — a cardiologist, dermatologist, allergist, endocrinologist or other physician — with name, contact information, specialty, and the provider they are associated with.
+Not here: your primary care doctor → podcat:PrimaryCarePhysicians."""@en .
 
 podcat:MedicalAppointments rdf:type skos:Concept ;
     skos:prefLabel "Medical Appointments"@en ;
     skos:broader podcat:Medical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A medical appointment and associated information required by the provider to arrange this appointment. See podcat:MedicalProviders for the provider."@en .
+    skos:definition "A medical appointment, with the information the provider needs to arrange it."@en ;
+    skos:scopeNote """Not here: the provider → podcat:MedicalProviders."""@en .
 
 podcat:Dental rdf:type skos:Concept ;
     skos:prefLabel "Dental"@en ;
     skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Dental care, one pod per dentist or practice, or per dental insurance policy — the dentist's contact information, your dental history and treatments, your appointments, and the policy's coverage and claims."@en .
+    skos:definition "Dental care."@en ;
+    skos:scopeNote """Holds: One pod per dentist or practice, or per dental insurance policy — the dentist's contact information, your dental history and treatments, your appointments, and the policy's coverage and claims."""@en .
 
 podcat:Vision rdf:type skos:Concept ;
     skos:prefLabel "Vision"@en ;
     skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Vision and eye care, one pod per eye doctor or practice, or per vision insurance policy — the doctor's contact information, your prescriptions and eye-care history, your appointments, and the policy's coverage and claims."@en .
+    skos:definition "Vision and eye care."@en ;
+    skos:scopeNote """Holds: One pod per eye doctor or practice, or per vision insurance policy — the doctor's contact information, your prescriptions and eye-care history, your appointments, and the policy's coverage and claims."""@en .
 
 podcat:Fitness rdf:type skos:Concept ;
     skos:prefLabel "Fitness"@en ;
     skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "General fitness and preventive physical health, one pod per gym, trainer, coach or class — memberships, training plans, and other non-clinical well-being information."@en .
+    skos:definition "General fitness and preventive physical health."@en ;
+    skos:scopeNote """Holds: One pod per gym, trainer, coach or class — memberships, training plans and other non-clinical well-being information."""@en .
 
 podcat:Nutrition rdf:type skos:Concept ;
     skos:prefLabel "Nutrition"@en ;
     skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Nutrition care, one pod per nutritionist or dietitian — their contact information, your consultations, diet plans, and dietary conditions. See podcat:Food for your food preferences and recipes."@en .
+    skos:definition "Nutrition care from a nutritionist or dietitian."@en ;
+    skos:scopeNote """Holds: One pod per nutritionist or dietitian — their contact information, your consultations, diet plans and dietary conditions.
+Not here: your food preferences and recipes → podcat:Food."""@en .
 
 podcat:MentalHealth rdf:type skos:Concept ;
     skos:prefLabel "Mental Health"@en ;
     skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Mental and behavioral health care, one pod per therapist, counselor, psychiatrist or practice — their contact information, your history and treatment, and your appointments. Mental health coverage that is part of a medical plan goes under podcat:MedicalInsurance."@en .
+    skos:definition "Mental and behavioral health care."@en ;
+    skos:scopeNote """Holds: One pod per therapist, counselor, psychiatrist or practice — their contact information, your history and treatment, and your appointments.
+Not here: mental health coverage that is part of a medical plan → podcat:MedicalInsurance."""@en .
 
 podcat:PhysicalTherapy rdf:type skos:Concept ;
     skos:prefLabel "Physical Therapy"@en ;
     skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Physical therapy and rehabilitative care, one pod per therapist or practice — their contact information, your injuries, treatments and rehabilitation plans, and your appointments."@en .
+    skos:definition "Physical therapy and rehabilitative care."@en ;
+    skos:scopeNote """Holds: One pod per therapist or practice — their contact information, your injuries, treatments and rehabilitation plans, and your appointments."""@en .
 
 #################################################################
 #    podcat:Personality
@@ -394,13 +484,16 @@ podcat:Personality rdf:type skos:Concept ;
     skos:prefLabel "Personality"@en ;
     skos:broader podcat:Interests ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Self-assessments of personality, temperament, or social style — e.g. Myers-Briggs (MBTI) type, Big Five, DISC, Enneagram, or similar self-assessment instruments. See podcat:LifeStory for journals and reflections."@en .
+    skos:definition "Self-assessments of personality, temperament or social style — Myers-Briggs (MBTI), Big Five, DISC, Enneagram and the like."@en ;
+    skos:scopeNote """Not here: journals and reflections → podcat:LifeStory."""@en .
 
 podcat:LifeStory rdf:type skos:Concept ;
     skos:prefLabel "Life Story"@en ;
     skos:broader podcat:Interests ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Your own story and inner life — journals and diaries, an autobiography or life timeline, memoirs and written memories, personal reflections such as values, resolutions and gratitude, and biographies of you written for personal rather than professional use. See podcat:Work for your resume/CV and professional bios, podcat:Personality for personality self-assessments, and podcat:SportsEntertainment and podcat:HobbiesTopics for the favorites and interests themselves, including those from your childhood."@en .
+    skos:definition "Your own story and inner life."@en ;
+    skos:scopeNote """Holds: Journals and diaries, an autobiography or life timeline, memoirs and written memories, personal reflections such as values, resolutions and gratitude, and biographies of you written for personal rather than professional use.
+Not here: your resume/CV and professional bios → podcat:Work; personality self-assessments → podcat:Personality; the favorites and interests themselves, including those from your childhood → podcat:SportsEntertainment and podcat:HobbiesTopics."""@en .
 
 #################################################################
 #    podcat:Occasions and narrower concepts
@@ -410,37 +503,39 @@ podcat:Occasions rdf:type skos:Concept ;
     skos:prefLabel "Occasions"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Participation in or relationship to a specific occasion or gathering. Sporting events, concerts, etc. would be in podcat:SportsEntertainment. Events put on by clubs, faith groups, and other groups would be in podcat:Groups."@en .
+    skos:definition "Taking part in, or your relationship to, a specific occasion or gathering."@en ;
+    skos:scopeNote """Not here: sporting events, concerts and the like → podcat:SportsEntertainment; events put on by clubs, faith groups and other groups → podcat:Groups."""@en .
 
 podcat:Holidays rdf:type skos:Concept ;
     skos:prefLabel "Holidays"@en ;
     skos:broader podcat:Occasions ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A holiday celebrated or observed, one pod per holiday, named for it — New Year's, Christmas, Ramadan, Diwali, Hanukkah, Lunar New Year, Thanksgiving and the like."@en .
+    skos:definition "A holiday celebrated or observed — New Year's, Christmas, Ramadan, Diwali, Hanukkah, Lunar New Year, Thanksgiving and the like."@en ;
+    skos:scopeNote """Holds: One pod per holiday, named for it."""@en .
 
 podcat:Birthdays rdf:type skos:Concept ;
     skos:prefLabel "Birthdays"@en ;
     skos:broader podcat:Occasions ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A birthday celebration, your own or someone else's."@en .
+    skos:definition "A birthday celebration, your own or someone else's."@en .
 
 podcat:Anniversaries rdf:type skos:Concept ;
     skos:prefLabel "Anniversaries"@en ;
     skos:broader podcat:Occasions ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A wedding, relationship, or other anniversary being marked."@en .
+    skos:definition "A wedding, relationship or other anniversary being marked."@en .
 
 podcat:Weddings rdf:type skos:Concept ;
     skos:prefLabel "Weddings"@en ;
     skos:broader podcat:Occasions ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A wedding you are part of or attending."@en .
+    skos:definition "A wedding you are part of or attending."@en .
 
 podcat:Funerals rdf:type skos:Concept ;
     skos:prefLabel "Funerals"@en ;
     skos:broader podcat:Occasions ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A funeral, memorial, or wake you are part of or attending."@en .
+    skos:definition "A funeral, memorial or wake you are part of or attending."@en .
 
 
 #################################################################
@@ -451,37 +546,39 @@ podcat:Government rdf:type skos:Concept ;
     skos:prefLabel "Government"@en ;
     skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Your dealings with government agencies that no more specific category covers, one pod per program or matter — benefits such as Social Security and Medicare, voter registration, jury duty, resident, parking and building permits, local courts, and town services. See podcat:SSNs, podcat:Passports, podcat:BirthCertificates, podcat:DriversLicenses and podcat:MarriageLicenses for the documents themselves, and podcat:Taxes for tax returns and property tax."@en .
+    skos:definition "Your dealings with government agencies that no more specific category covers."@en ;
+    skos:scopeNote """Holds: One pod per program or matter — benefits such as Social Security and Medicare, voter registration, jury duty, resident, parking and building permits, local courts, and town services.
+Not here: the documents themselves → podcat:SSNs, podcat:Passports, podcat:BirthCertificates, podcat:DriversLicenses and podcat:MarriageLicenses; tax returns and property tax → podcat:Taxes."""@en .
 
 podcat:SSNs rdf:type skos:Concept ;
     skos:prefLabel "Social Security Numbers"@en ;
     skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Social Security number issued by the federal Social Security Administration."@en .
+    skos:definition "A Social Security number issued by the federal Social Security Administration."@en .
 
 podcat:Passports rdf:type skos:Concept ;
     skos:prefLabel "Passports"@en ;
     skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Passport issued by the Department of State."@en .
+    skos:definition "A passport issued by the Department of State."@en .
 
 podcat:BirthCertificates rdf:type skos:Concept ;
     skos:prefLabel "Birth Certificates"@en ;
     skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A birth certificate issued by a state agency that issues and holds these records."@en .
+    skos:definition "A birth certificate issued by a state agency that issues and holds these records."@en .
 
 podcat:DriversLicenses rdf:type skos:Concept ;
     skos:prefLabel "Driver's Licenses"@en ;
     skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A driver's license issued by a state agency that issues and holds these records."@en .
+    skos:definition "A driver's license issued by a state agency that issues and holds these records."@en .
 
 podcat:MarriageLicenses rdf:type skos:Concept ;
     skos:prefLabel "Marriage Licenses"@en ;
     skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A marriage license, and the certificate it becomes once the marriage is solemnized and recorded, issued under state law."@en .
+    skos:definition "A marriage license, and the certificate it becomes once the marriage is solemnized and recorded, issued under state law."@en .
 
 #################################################################
 #    podcat:HobbiesTopics and narrower concepts
@@ -491,7 +588,9 @@ podcat:HobbiesTopics rdf:type skos:Concept ;
     skos:prefLabel "Hobbies & Topics"@en ;
     skos:broader podcat:Interests ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A hobby, pastime or topic that interests or inspires you, one pod per hobby or topic — drawing, painting, dancing, music, gaming, religion — and the articles, web links, documents and images you collect about it. See podcat:SportsEntertainment for sports and entertainment, podcat:Education for lessons, and podcat:Groups for formal memberships tied to a hobby or interest."@en .
+    skos:definition "A hobby, pastime or topic that interests or inspires you."@en ;
+    skos:scopeNote """Holds: One pod per hobby or topic — drawing, painting, dancing, music, gaming, religion — and the articles, web links, documents and images you collect about it.
+Not here: sports and entertainment → podcat:SportsEntertainment; lessons → podcat:Education; formal memberships tied to a hobby or interest → podcat:Groups."""@en .
 
 #################################################################
 #    podcat:Things
@@ -501,7 +600,9 @@ podcat:Things rdf:type skos:Concept ;
     skos:prefLabel "Things"@en ;
     skos:broader podcat:HomeBelongings ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Personal possessions — valuables, electronics, appliances, furniture, collections, and the cards and documents you carry, along with their receipts, manuals and warranties. See podcat:Homes for the home itself and podcat:Vehicles for cars and other vehicles. See podcat:HomeProviders for a home warranty company that covers a home's systems."@en .
+    skos:definition "Your personal possessions, and the cards and documents you carry."@en ;
+    skos:scopeNote """Holds: Valuables, electronics, appliances, furniture, collections, and the cards and documents you carry, with their receipts, manuals and warranties.
+Not here: the home itself → podcat:Homes; cars and other vehicles → podcat:Vehicles; a home warranty company that covers a home's systems → podcat:HomeProviders."""@en .
 
 #################################################################
 #    podcat:Vehicles and narrower concepts
@@ -511,25 +612,33 @@ podcat:Vehicles rdf:type skos:Concept ;
     skos:prefLabel "Vehicles"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Related to owning and maintaining a vehicle. Each pod tagged with it holds one particular vehicle, with its registration, title, maintenance and repair history. The vehicle's paperwork — title and lien applications, odometer disclosure, purchase agreement, arbitration agreement, insurance acknowledgment, powertrain warranty and service agreement — is kept as the pod's attachments or as files in its graphs. See podcat:VehicleProviders for the firms and shops that service a vehicle, podcat:AutoLoans for its financing, and podcat:AutoInsurance for its insurance."@en .
+    skos:definition "A vehicle you own and maintain."@en ;
+    skos:scopeNote """Holds: One pod per vehicle — its registration, title, and maintenance and repair history. Its paperwork — title and lien applications, odometer disclosure, purchase agreement, arbitration agreement, insurance acknowledgment, powertrain warranty and service agreement — is kept as the pod's attachments or as files in its graphs.
+Not here: the firms and shops that service it → podcat:VehicleProviders; its financing → podcat:AutoLoans; its insurance → podcat:AutoInsurance."""@en .
 
 podcat:VehicleProviders rdf:type skos:Concept ;
     skos:prefLabel "Vehicle Providers"@en ;
     skos:broader podcat:Vehicles ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Firms and shops that keep a vehicle on the road — roadside assistance, dealerships, accessory vendors, and repair shops. See podcat:AutoInsurance for vehicle insurance."@en .
+    skos:definition "Firms and shops that keep a vehicle on the road — roadside assistance, dealerships, accessory vendors and repair shops."@en ;
+    skos:scopeNote """Not here: vehicle insurance → podcat:AutoInsurance."""@en .
 
 podcat:Homes rdf:type skos:Concept ;
     skos:prefLabel "Homes"@en ;
     skos:broader podcat:HomeBelongings ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Owning or renting a home, apartment, or other dwelling — the residence itself, its address and dates, leases and deeds, and the renovations and improvements made to it; a home you have left carries the podcat:Former tag. See podcat:HomeProviders for the landlords, utilities and other firms that serve it."@en .
+    skos:definition "A home, apartment or other dwelling you own or rent."@en ;
+    skos:scopeNote """Holds: The residence itself, its address and dates, leases and deeds, and the renovations and improvements made to it.
+Not here: the landlords, utilities and other firms that serve it → podcat:HomeProviders.
+Rules: Ended → Former: a home you have left."""@en .
 
 podcat:HomeProviders rdf:type skos:Concept ;
     skos:prefLabel "Home Providers"@en ;
     skos:broader podcat:Homes ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Firms that serve a home you own or rent, one pod per firm, however many homes it serves, including the account held for each — landlords, property managers and rental companies; real estate brokers; electricity, gas, heating oil and propane suppliers; water and sewer; trash, recycling and sanitation; homeowners associations; and the people and firms who maintain it — contractors, plumbers and electricians, cleaners, lawn care and snow removal, pest control, and home warranty companies. See podcat:HomeInsurance for homeowners or renters insurance and podcat:Mortgages for a mortgage."@en .
+    skos:definition "A firm that serves a home you own or rent."@en ;
+    skos:scopeNote """Holds: One pod per firm, however many homes it serves, including the account held for each — landlords, property managers and rental companies; real estate brokers; electricity, gas, heating oil and propane suppliers; water and sewer; trash, recycling and sanitation; homeowners associations; and the people and firms who maintain it — contractors, plumbers and electricians, cleaners, lawn care and snow removal, pest control, and home warranty companies.
+Not here: homeowners or renters insurance → podcat:HomeInsurance; a mortgage → podcat:Mortgages."""@en .
 
 #################################################################
 #    podcat:Projects and narrower concepts
@@ -539,7 +648,8 @@ podcat:Projects rdf:type skos:Concept ;
     skos:prefLabel "Projects"@en ;
     skos:broader podcat:Work ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Involvement in a specific project or initiative at work. See podcat:Homes for a renovation of your home."@en .
+    skos:definition "Your involvement in a specific project or initiative at work."@en ;
+    skos:scopeNote """Not here: a renovation of your home → podcat:Homes."""@en .
 
 #################################################################
 #    podcat:Legal
@@ -549,7 +659,9 @@ podcat:Legal rdf:type skos:Concept ;
     skos:prefLabel "Legal"@en ;
     skos:broader podcat:IDsLegal ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Legal matters, contracts, agreements, trusts, wills, and the lawyers and law firms you work with. Includes durable power of attorney and healthcare proxy agreements. See podcat:Emergency for the household's emergency plan."@en .
+    skos:definition "Legal matters, contracts, agreements, trusts and wills, and the lawyers and law firms you work with."@en ;
+    skos:scopeNote """Holds: Includes durable power of attorney and health care proxy agreements.
+Not here: the household's emergency plan → podcat:Emergency."""@en .
 
 #################################################################
 #    podcat:Travel
@@ -559,7 +671,8 @@ podcat:Travel rdf:type skos:Concept ;
     skos:prefLabel "Travel"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Travel plans, trips, and related information. Loyalty programs, airlines, bus lines, trains."@en .
+    skos:definition "Travel plans, trips and related information."@en ;
+    skos:scopeNote """Holds: Loyalty programs, airlines, bus lines and trains."""@en .
 
 #################################################################
 #    podcat:Trips
@@ -569,7 +682,9 @@ podcat:Trips rdf:type skos:Concept ;
     skos:prefLabel "Trips"@en ;
     skos:broader podcat:Travel ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "An individual trip being planned or taken — its own itinerary, dates, and destination-specific details, as distinct from podcat:Travel's broader loyalty-program/airline/general travel information."@en .
+    skos:definition "An individual trip being planned or taken."@en ;
+    skos:scopeNote """Holds: Its own itinerary, dates and destination-specific details.
+Not here: loyalty programs, airlines and general travel information → podcat:Travel."""@en .
 
 #################################################################
 #    podcat:TravelProviders
@@ -579,7 +694,8 @@ podcat:TravelProviders rdf:type skos:Concept ;
     skos:prefLabel "Travel Providers"@en ;
     skos:broader podcat:Travel ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Travel providers you book with — airlines, hotels, rail and bus lines, car rental companies, cruise lines, and travel agencies, including the loyalty program accounts and preferences held with each."@en .
+    skos:definition "Travel providers you book with — airlines, hotels, rail and bus lines, car rental companies, cruise lines and travel agencies."@en ;
+    skos:scopeNote """Holds: Including the loyalty program accounts and preferences held with each."""@en .
 
 #################################################################
 #    podcat:Food
@@ -589,7 +705,8 @@ podcat:Food rdf:type skos:Concept ;
     skos:prefLabel "Food"@en ;
     skos:broader podcat:Interests ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Food preferences, dietary restrictions, favorite restaurants, recipes, shopping lists, and other food-related interests, plus the grocery and meal-delivery services you use. See podcat:Nutrition for a nutritionist or dietitian."@en .
+    skos:definition "Food preferences, dietary restrictions, favorite restaurants, recipes and shopping lists, and the grocery and meal-delivery services you use."@en ;
+    skos:scopeNote """Not here: a nutritionist or dietitian → podcat:Nutrition."""@en .
 
 #################################################################
 #    podcat:Education
@@ -599,7 +716,10 @@ podcat:Education rdf:type skos:Concept ;
     skos:prefLabel "Education"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Educational history and ongoing learning — schools, degrees, certifications, transcripts, enrolled courses, and conferences attended for professional development or life-long learning. See podcat:Caregivers for daycare and after-school care. A child's school, tutoring and lessons are tagged here in that child's pod space, one pod per school or program. See podcat:SportsEntertainment for a team or league."@en .
+    skos:definition "Your educational history and ongoing learning."@en ;
+    skos:scopeNote """Holds: Schools, degrees, certifications, transcripts, enrolled courses, and conferences attended for professional development or life-long learning; for a child, one pod per school or program, covering school, tutoring and lessons.
+Not here: daycare and after-school care → podcat:Caregivers; a team or league → podcat:SportsEntertainment.
+Rules: Whose life: a child's schooling goes in that child's pod space."""@en .
 
 #################################################################
 #    podcat:SportsEntertainment
@@ -609,7 +729,10 @@ podcat:SportsEntertainment rdf:type skos:Concept ;
     skos:prefLabel "Sports & Entertainment"@en ;
     skos:broader podcat:Interests ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Sports events (watching or participating) and entertainment (movies, plays, jazz clubs). Favorite teams/groups, venues, streaming services, ticketing. A team, league or club you or your child play in is tagged here, in the player's pod space, and so is a carpool to a child's games or practices. See podcat:Education for lessons and coaching, and podcat:HobbiesTopics for other interests."@en .
+    skos:definition "Sports, watched or played, and entertainment — movies, plays, jazz clubs."@en ;
+    skos:scopeNote """Holds: Favorite teams and groups, venues, streaming services and ticketing; a team, league or club you or your child play in, and a carpool to a child's games or practices.
+Not here: lessons and coaching → podcat:Education; other interests → podcat:HobbiesTopics.
+Rules: Whose life: a team, league or club goes in the player's pod space."""@en .
 
 #################################################################
 #    Pet concepts
@@ -619,139 +742,157 @@ podcat:PetHealth rdf:type skos:Concept ;
     skos:prefLabel "Pet Health"@en ;
     skos:broader podcat:Pet ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A pet's health: its medical care and the insurance that pays for it."@en .
+    skos:definition "A pet's health — its medical care and the insurance that pays for it."@en .
 
 podcat:PetMedical rdf:type skos:Concept ;
     skos:prefLabel "Pet Medical"@en ;
     skos:broader podcat:PetHealth ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A pet's medical care — veterinarians, prescriptions, medications and dosing instructions, devices, diagnoses, and treatments. A pod tagged with it gains a medical history form, for the pet's allergies and conditions."@en .
+    skos:definition "A pet's medical care."@en ;
+    skos:scopeNote """Holds: Veterinarians, prescriptions, medications and dosing instructions, devices, diagnoses and treatments. A pod tagged with it gains a medical history form, for the pet's allergies and conditions."""@en .
 
 podcat:PetVeterinarians rdf:type skos:Concept ;
     skos:prefLabel "Veterinarians"@en ;
     skos:broader podcat:PetMedical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Veterinary practices and providers a pet sees for care; the visits made with them are podcat:PetVetVisits. See podcat:PetCareProviders for those who look after a pet other than for medical care."@en .
+    skos:definition "Veterinary practices and providers a pet sees for care."@en ;
+    skos:scopeNote """Not here: the visits made with them → podcat:PetVetVisits; those who look after a pet other than for medical care → podcat:PetCareProviders."""@en .
 
 podcat:PetVetVisits rdf:type skos:Concept ;
     skos:prefLabel "Vet Visits"@en ;
     skos:broader podcat:PetMedical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Appointments with a veterinarian, and the record of each visit — reason, findings, and follow-up. See podcat:PetVeterinarians for the practices themselves."@en .
+    skos:definition "Appointments with a veterinarian, and the record of each visit — reason, findings and follow-up."@en ;
+    skos:scopeNote """Not here: the practices themselves → podcat:PetVeterinarians."""@en .
 
 podcat:PetMedications rdf:type skos:Concept ;
     skos:prefLabel "Medications"@en ;
     skos:broader podcat:PetMedical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Medicines a pet takes, with dosage, schedule, and refill details. A pod tagged with it gains a medication record form. A medicine the pet has stopped taking carries the podcat:Former tag; a course that ran to its planned end needs nothing, since its own dates say so."@en .
+    skos:definition "Medicines a pet takes, with dosage, schedule and refill details."@en ;
+    skos:scopeNote """Holds: A pod tagged with it gains a medication record form.
+Rules: Ended → Former: a medicine the pet has stopped taking carries podcat:Former; a course that ran to its planned end needs nothing, since its own dates say so."""@en .
 
 podcat:PetVaccinations rdf:type skos:Concept ;
     skos:prefLabel "Vaccinations"@en ;
     skos:broader podcat:PetMedical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A pet's vaccination history and certificates, e.g. a rabies certificate, and when each booster is due."@en .
+    skos:definition "A pet's vaccination history and certificates, such as a rabies certificate, and when each booster is due."@en .
 
 podcat:PetDevices rdf:type skos:Concept ;
     skos:prefLabel "Devices"@en ;
     skos:broader podcat:PetMedical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Medical devices and supplies used in a pet's care, e.g. syringes, nebulizers, and injection solutions. See podcat:PetThings for everyday belongings and supplies."@en .
+    skos:definition "Medical devices and supplies used in a pet's care — syringes, nebulizers, injection solutions."@en ;
+    skos:scopeNote """Not here: everyday belongings and supplies → podcat:PetThings."""@en .
 
 podcat:PetInsurance rdf:type skos:Concept ;
     skos:prefLabel "Pet Insurance"@en ;
     skos:broader podcat:PetHealth ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A pet health insurance policy, one pod per policy however many pets it covers — its coverage and claims. A policy covering several pets sits in one of their spaces, chosen by the user (see The Placement Rules in README.md)."@en .
+    skos:definition "A pet health insurance policy."@en ;
+    skos:scopeNote """Holds: One pod per policy — its coverage and claims.
+Rules: Whose life: a policy covering several pets sits in one of their spaces, chosen by the user."""@en .
 
 podcat:PetCareAndFeeding rdf:type skos:Concept ;
     skos:prefLabel "Care & Feeding"@en ;
     skos:broader podcat:Pet ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Day-to-day instructions for someone else to take care of a pet — feeding, sleeping, and other routine care, summarized in one place. See podcat:PetDiet, podcat:PetGrooming and podcat:PetExercise for each in detail."@en .
+    skos:definition "Day-to-day instructions for someone else to take care of a pet, summarized in one place."@en ;
+    skos:scopeNote """Holds: Feeding, sleeping and other routine care.
+Not here: each in detail → podcat:PetDiet, podcat:PetGrooming and podcat:PetExercise."""@en .
 
 podcat:PetDiet rdf:type skos:Concept ;
     skos:prefLabel "Diet"@en ;
     skos:broader podcat:PetCareAndFeeding ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "What a pet eats — food brands and where to buy them, portions, feeding schedule, treats, and dietary restrictions."@en .
+    skos:definition "What a pet eats — food brands and where to buy them, portions, feeding schedule, treats and dietary restrictions."@en .
 
 podcat:PetGrooming rdf:type skos:Concept ;
     skos:prefLabel "Grooming"@en ;
     skos:broader podcat:PetCareAndFeeding ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Grooming routines — bathing, brushing, nail trimming, and dental care. See podcat:PetGroomers for the people who do it."@en .
+    skos:definition "Grooming routines — bathing, brushing, nail trimming and dental care."@en ;
+    skos:scopeNote """Not here: the people who do it → podcat:PetGroomers."""@en .
 
 podcat:PetExercise rdf:type skos:Concept ;
     skos:prefLabel "Exercise"@en ;
     skos:broader podcat:PetCareAndFeeding ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Walks, play, and other exercise a pet needs, and when."@en .
+    skos:definition "Walks, play and other exercise a pet needs, and when."@en .
 
 podcat:PetCareProviders rdf:type skos:Concept ;
     skos:prefLabel "Care Providers"@en ;
     skos:broader podcat:Pet ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "People and businesses who look after a pet, other than for medical care. See podcat:PetVeterinarians for veterinary care."@en .
+    skos:definition "People and businesses who look after a pet, other than for medical care."@en ;
+    skos:scopeNote """Not here: veterinary care → podcat:PetVeterinarians."""@en .
 
 podcat:PetSitters rdf:type skos:Concept ;
     skos:prefLabel "Sitters & Walkers"@en ;
     skos:broader podcat:PetCareProviders ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Pet sitters and dog walkers. See podcat:Caregivers for the people who care for the people in your family."@en .
+    skos:definition "Pet sitters and dog walkers."@en ;
+    skos:scopeNote """Not here: the people who care for the people in your family → podcat:Caregivers."""@en .
 
 podcat:PetBoarding rdf:type skos:Concept ;
     skos:prefLabel "Boarding"@en ;
     skos:broader podcat:PetCareProviders ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Kennels and other boarding facilities that keep a pet while its owner is away. See podcat:PetTravel for traveling with a pet."@en .
+    skos:definition "Kennels and other boarding facilities that keep a pet while its owner is away."@en ;
+    skos:scopeNote """Not here: traveling with a pet → podcat:PetTravel."""@en .
 
 podcat:PetGroomers rdf:type skos:Concept ;
     skos:prefLabel "Groomers"@en ;
     skos:broader podcat:PetCareProviders ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Groomers and grooming salons. See podcat:PetGrooming for the routine itself."@en .
+    skos:definition "Groomers and grooming salons."@en ;
+    skos:scopeNote """Not here: the routine itself → podcat:PetGrooming."""@en .
 
 podcat:PetTrainers rdf:type skos:Concept ;
     skos:prefLabel "Trainers"@en ;
     skos:broader podcat:PetCareProviders ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Trainers and behaviorists, and the classes a pet attends."@en .
+    skos:definition "Trainers and behaviorists, and the classes a pet attends."@en .
 
 podcat:PetRecords rdf:type skos:Concept ;
     skos:prefLabel "Records"@en ;
     skos:broader podcat:Pet ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Official and identifying records about a pet."@en .
+    skos:definition "Official and identifying records about a pet."@en .
 
 podcat:PetRegistrations rdf:type skos:Concept ;
     skos:prefLabel "Registrations"@en ;
     skos:broader podcat:PetRecords ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A pet's license or registration with a city or county, and its license tag. A license surrendered or transferred before it expires carries the podcat:Former tag; one that has simply expired needs nothing, since its own expiry date says so."@en .
+    skos:definition "A pet's license or registration with a city or county, and its license tag."@en ;
+    skos:scopeNote """Rules: Ended → Former: a license surrendered or transferred before it expires carries podcat:Former; one that has simply expired needs nothing, since its own expiry date says so."""@en .
 
 podcat:PetMicrochips rdf:type skos:Concept ;
     skos:prefLabel "Microchips"@en ;
     skos:broader podcat:PetRecords ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A pet's microchip number and the registry it is enrolled with."@en .
+    skos:definition "A pet's microchip number and the registry it is enrolled with."@en .
 
 podcat:PetOrigin rdf:type skos:Concept ;
     skos:prefLabel "Adoption & Pedigree"@en ;
     skos:broader podcat:PetRecords ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Where a pet came from — adoption papers, breeder, purchase records, and pedigree."@en .
+    skos:definition "Where a pet came from — adoption papers, breeder, purchase records and pedigree."@en .
 
 podcat:PetThings rdf:type skos:Concept ;
     skos:prefLabel "Pet Things"@en ;
     skos:broader podcat:Pet ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A pet's belongings and supplies — crate, carrier, bed, collar, and toys. See podcat:PetDevices for medical devices and supplies."@en .
+    skos:definition "A pet's belongings and supplies — crate, carrier, bed, collar and toys."@en ;
+    skos:scopeNote """Not here: medical devices and supplies → podcat:PetDevices."""@en .
 
 podcat:PetTravel rdf:type skos:Concept ;
     skos:prefLabel "Pet Travel"@en ;
     skos:broader podcat:Pet ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Traveling with a pet — pet passport, health certificates for travel, and airline or hotel pet rules. See podcat:PetVaccinations for the vaccination certificates travel requires, and podcat:PetBoarding for where a pet stays when it does not travel."@en .
+    skos:definition "Traveling with a pet — pet passport, health certificates for travel, and airline or hotel pet rules."@en ;
+    skos:scopeNote """Not here: the vaccination certificates travel requires → podcat:PetVaccinations; where a pet stays when it does not travel → podcat:PetBoarding."""@en .
 
 #################################################################
 #    Organizational concepts
@@ -761,214 +902,272 @@ podcat:Customers rdf:type skos:Concept ;
     skos:prefLabel "Customers"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Customer organizations. Can be renamed, e.g. to \"Clients\". A customer the organization has lost carries the podcat:Former tag. See podcat:ProspectsOpportunities for those not yet customers. This pod is the customer's one pod in the organization's space, holding what the customer is. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the customer once you keep any, where its people are tagged with what they are to it, usually podcat:Employees."@en .
+    skos:definition "The organization's customers."@en ;
+    skos:scopeNote """Holds: One pod per customer, holding what the customer is.
+Not here: those not yet customers → podcat:ProspectsOpportunities.
+Rules: Firm pod. Ended → Former: a customer the organization has lost.
+Notes: Can be renamed, e.g. to "Clients"."""@en .
 
 podcat:SalesMarketing rdf:type skos:Concept ;
     skos:prefLabel "Sales & Marketing"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Sales and marketing activities, campaigns, and related organizations. See podcat:Contacts for the individual people the organization's sales and marketing reach, podcat:ProspectsOpportunities for the firms it hopes to sell to and the deals it pursues, podcat:Analysts for the industry analysts it briefs, podcat:Journalists for the press that covers it, and podcat:MarketResearch for its studies of its markets, customers and competitors."@en .
+    skos:definition "Sales and marketing activities, campaigns and related organizations."@en ;
+    skos:scopeNote """Not here: the individual people sales and marketing reach → podcat:Contacts; the firms it hopes to sell to and the deals it pursues → podcat:ProspectsOpportunities; the industry analysts it briefs → podcat:Analysts; the press that covers it → podcat:Journalists; its studies of its markets, customers and competitors → podcat:MarketResearch."""@en .
 
 podcat:ProspectsOpportunities rdf:type skos:Concept ;
     skos:prefLabel "Prospects & Opportunities"@en ;
     skos:broader podcat:SalesMarketing ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Customer prospects and sales opportunities, one pod per prospect or opportunity — a firm the organization hopes to sell to, or a specific deal it is pursuing. Can be renamed, e.g. to \"Client prospects & opportunities\". Once a prospect becomes a customer, its pod is retagged podcat:Customers; a prospect or opportunity lost without a sale carries the podcat:Former tag. An opportunity with a firm that already has a pod in the organization's space, such as a customer expanding its account, goes in that firm's pod space (see podcat:Customers)."@en .
+    skos:definition "A firm the organization hopes to sell to, or a specific deal it is pursuing."@en ;
+    skos:scopeNote """Holds: One pod per prospect or opportunity.
+Rules: Retag rather than mark: once a prospect becomes a customer, its pod is retagged podcat:Customers; a prospect or opportunity lost without a sale carries podcat:Former. Firm pod: an opportunity with a firm that already has a pod in the organization's space, such as a customer expanding its account, goes in that firm's pod space.
+Notes: Can be renamed, e.g. to "Client prospects & opportunities"."""@en .
 
 podcat:Contacts rdf:type skos:Concept ;
     skos:prefLabel "Contacts"@en ;
     skos:broader podcat:SalesMarketing ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The people the organization's sales and marketing reach, one pod per person — leads, people met at events and trade shows, inbound inquiries, and mailing-list subscribers. A contact who works for a firm the organization keeps a pod for is named in that firm's pod instead (see podcat:ProspectsOpportunities, podcat:Customers, podcat:Suppliers, podcat:Partners, podcat:Analysts and podcat:Journalists), and one who works for the organization itself is tagged podcat:Employees. Someone at such a firm whom you have met and had an exchange with has a pod of their own in that firm's pod space, tagged with what they are to it, usually podcat:Employees. This pod remains the person's pod once you have met them and had an exchange with them; only when the working relationship comes to span another organizational setting do they also get a pod tagged podcat:Colleagues in your default space. Industry analysts are tagged podcat:Analysts, and journalists podcat:Journalists."@en .
+    skos:definition "The people the organization's sales and marketing reach — leads, people met at events and trade shows, inbound inquiries and mailing-list subscribers."@en ;
+    skos:scopeNote """Holds: One pod per person.
+Not here: someone who works for a firm the organization keeps a pod for → named in that firm's pod (podcat:ProspectsOpportunities, podcat:Customers, podcat:Suppliers, podcat:Partners, podcat:Analysts, podcat:Journalists); someone who works for the organization itself → podcat:Employees; industry analysts → podcat:Analysts; journalists → podcat:Journalists.
+Rules: Firm pod: someone at such a firm whom you have met and had an exchange with has a pod of their own in that firm's pod space, tagged with what they are to it, usually podcat:Employees. Known through work: this stays the person's pod once you have met them; only when the working relationship comes to span another organizational setting do they also get a pod tagged podcat:Colleagues in your default space."""@en .
 
 podcat:Analysts rdf:type skos:Concept ;
     skos:prefLabel "Analysts"@en ;
     skos:broader podcat:SalesMarketing ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The industry analysts the organization briefs and the firms they work for, one pod per analyst or analyst firm — research and advisory firms such as Gartner, Forrester and IDC, and independent analysts — with their coverage areas, briefings, reports, and rankings that mention the organization. Market research the organization buys from an analyst firm is tagged podcat:MarketResearch. An analyst firm is tagged here even when the organization pays for its research or advice, rather than under podcat:Suppliers. This pod is the firm's one pod in the organization's space, holding what the firm is. Its analysts, and every other pod about the organization's dealings with it, go in a pod space for the firm once you keep any, where its analysts are tagged podcat:Employees. An independent analyst, or one at a firm the organization keeps no pod for, has a pod of their own here. Journalists are tagged podcat:Journalists, and the people sales and marketing reach podcat:Contacts. An analyst the organization no longer works with carries the podcat:Former tag."@en .
+    skos:definition "The industry analysts the organization briefs, and the firms they work for."@en ;
+    skos:scopeNote """Holds: One pod per analyst or analyst firm — research and advisory firms such as Gartner, Forrester and IDC, and independent analysts — with their coverage areas, briefings, reports, and rankings that mention the organization.
+Not here: market research the organization buys from an analyst firm → podcat:MarketResearch; journalists → podcat:Journalists; the people sales and marketing reach → podcat:Contacts.
+Rules: Firm pod, its analysts tagged podcat:Employees in the firm's space. An analyst firm is tagged here rather than podcat:Suppliers, even when the organization pays for its research or advice. Ended → Former: an analyst the organization no longer works with."""@en .
 
 podcat:Journalists rdf:type skos:Concept ;
     skos:prefLabel "Journalists"@en ;
     skos:broader podcat:SalesMarketing ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The journalists and media outlets that cover the organization, one pod per journalist or outlet — reporters, editors, freelance writers, podcasters and newsletter writers, and the publications, broadcasters and other outlets they work for — with their beats, briefings, interviews, embargoes and the coverage they publish. This pod is the outlet's one pod in the organization's space, holding what the outlet is. Its journalists, and every other pod about the organization's dealings with it, go in a pod space for the outlet once you keep any, where its journalists are tagged podcat:Employees. A freelance journalist, or one at an outlet the organization keeps no pod for, has a pod of their own here. A meeting with the press is kept in the journalist's or outlet's pod; a press conference or other press event the organization holds is tagged podcat:Events. Industry analysts are tagged podcat:Analysts, and influencers and the other people sales and marketing reach are tagged podcat:Contacts. A journalist the organization no longer works with carries the podcat:Former tag."@en .
+    skos:definition "The journalists and media outlets that cover the organization."@en ;
+    skos:scopeNote """Holds: One pod per journalist or outlet — reporters, editors, freelance writers, podcasters and newsletter writers, and the publications, broadcasters and other outlets they work for — with their beats, briefings, interviews, embargoes and the coverage they publish. A meeting with the press is kept in the journalist's or outlet's pod.
+Not here: a press conference or other press event the organization holds → podcat:Events; industry analysts → podcat:Analysts; influencers and the other people sales and marketing reach → podcat:Contacts.
+Rules: Firm pod, an outlet's journalists tagged podcat:Employees in its space. Ended → Former: a journalist the organization no longer works with."""@en .
 
 podcat:MarketResearch rdf:type skos:Concept ;
     skos:prefLabel "Market Research"@en ;
     skos:broader podcat:SalesMarketing ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The organization's research into its markets, customers and competitors, one pod per study or report — market sizing, customer surveys and interviews, focus groups, competitive analyses, and research reports the organization buys. A research firm hired to carry out a study is tagged podcat:Suppliers, and an industry analyst firm podcat:Analysts; the study itself is tagged here. Reports an analyst firm publishes that mention or rank the organization stay in that firm's podcat:Analysts pod. See podcat:Research for research behind the organization's own products or services."@en .
+    skos:definition "The organization's research into its markets, customers and competitors."@en ;
+    skos:scopeNote """Holds: One pod per study or report — market sizing, customer surveys and interviews, focus groups, competitive analyses, and research reports the organization buys.
+Not here: a research firm hired to carry out a study → podcat:Suppliers; an industry analyst firm, and the reports it publishes that mention or rank the organization → podcat:Analysts; research behind the organization's own products or services → podcat:Research."""@en .
 
 podcat:ProductsServices rdf:type skos:Concept ;
     skos:prefLabel "Products & Services"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Pods about a specific product or service the organization offers. Work in progress toward one is Research or Development."@en .
+    skos:definition "A specific product or service the organization offers."@en ;
+    skos:scopeNote """Not here: work in progress toward one → podcat:Research or podcat:Development."""@en .
 
 podcat:Research rdf:type skos:Concept ;
     skos:prefLabel "Research"@en ;
     skos:broader podcat:ProductsServices ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Research behind the organization's products or services. Most relevant to product companies, though a services firm may research its own service offerings. See podcat:MarketResearch for research into the organization's markets, customers and competitors."@en .
+    skos:definition "Research behind the organization's products or services."@en ;
+    skos:scopeNote """Not here: research into the organization's markets, customers and competitors → podcat:MarketResearch.
+Notes: Most relevant to product companies, though a services firm may research its own service offerings."""@en .
 
 podcat:Development rdf:type skos:Concept ;
     skos:prefLabel "Development"@en ;
     skos:broader podcat:ProductsServices ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Development of the organization's products or services. Most relevant to product companies, though a services firm may develop specific service offerings."@en .
+    skos:definition "Development of the organization's products or services."@en ;
+    skos:scopeNote """Notes: Most relevant to product companies, though a services firm may develop specific service offerings."""@en .
 
 podcat:Partners rdf:type skos:Concept ;
     skos:prefLabel "Partners"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Firms the organization works with as peers rather than buys from — resellers and channel partners, technology and integration partners, co-marketing partners, and joint ventures. See podcat:Suppliers for firms that sell to the organization. This pod is the partner's one pod in the organization's space, holding what the partner is. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the partner once you keep any, where its people are tagged with what they are to it, usually podcat:Employees."@en .
+    skos:definition "Firms the organization works with as peers rather than buys from."@en ;
+    skos:scopeNote """Holds: Resellers and channel partners, technology and integration partners, co-marketing partners, and joint ventures.
+Not here: firms that sell to the organization → podcat:Suppliers.
+Rules: Firm pod."""@en .
 
 podcat:Employees rdf:type skos:Concept ;
     skos:prefLabel "Employees"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The organization's employees, one pod per person — role, start date, contact information, and employment records; a former employee's pod carries the podcat:Former tag. See podcat:DirectReports and podcat:Managers for the employees you report to or who report to you, and podcat:Candidates for the people the organization may hire."@en .
+    skos:definition "The organization's employees."@en ;
+    skos:scopeNote """Holds: One pod per person — role, start date, contact information and employment records.
+Not here: the employees you report to or who report to you → podcat:Managers and podcat:DirectReports; the people the organization may hire → podcat:Candidates.
+Rules: Ended → Former: a former employee."""@en .
 
 podcat:Consultants rdf:type skos:Concept ;
     skos:prefLabel "Consultants"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Engaged consultants, one pod per person or firm; a past engagement's pod carries the podcat:Former tag. See Advisory (org) for outsourced financial and accounting help."@en .
+    skos:definition "Consultants the organization engages."@en ;
+    skos:scopeNote """Holds: One pod per person or firm.
+Not here: outsourced financial and accounting help → podcat:Advisory(org).
+Rules: Ended → Former: a past engagement."""@en .
 
 podcat:Candidates rdf:type skos:Concept ;
     skos:prefLabel "Candidates"@en ;
     skos:broader podcat:Employees ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Job applicants and recruits — résumés, interview notes, and offers. A candidate who is hired is retagged Employees; one who is not hired or withdraws carries the podcat:Former tag."@en .
+    skos:definition "Job applicants and recruits — résumés, interview notes and offers."@en ;
+    skos:scopeNote """Rules: Retag rather than mark: a candidate who is hired is retagged Employees; one who is not hired or withdraws carries podcat:Former."""@en .
 
 podcat:Advisors rdf:type skos:Concept ;
     skos:prefLabel "Advisors"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Individuals who advise the organization in a non-employee capacity. See Advisory (org) for financial advisory firms."@en .
+    skos:definition "Individuals who advise the organization in a non-employee capacity."@en ;
+    skos:scopeNote """Not here: financial advisory firms → podcat:Advisory(org)."""@en .
 
 podcat:BoardOfDirectors rdf:type skos:Concept ;
     skos:prefLabel "Board of Directors"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The organization's board members."@en .
+    skos:definition "The organization's board members."@en .
 
 podcat:DirectReports rdf:type skos:Concept ;
     skos:prefLabel "Direct Reports"@en ;
     skos:broader podcat:Employees ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Employees who report directly to a specific manager or role within the organization. When the reporting line changes, the tag is removed; the podcat:Former tag is added only when the person leaves the organization, since it marks the whole pod."@en .
+    skos:definition "Employees who report directly to a specific manager or role within the organization."@en ;
+    skos:scopeNote """Rules: Retag rather than mark: when the reporting line changes the tag is removed; podcat:Former is added only when the person leaves the organization, since it marks the whole pod."""@en .
 
 podcat:Managers rdf:type skos:Concept ;
     skos:prefLabel "Managers"@en ;
     skos:broader podcat:Employees ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The manager or managers a specific employee or role reports to within the organization. When the reporting line changes, the tag is removed; the podcat:Former tag is added only when the person leaves the organization, since it marks the whole pod."@en .
+    skos:definition "The manager or managers a specific employee or role reports to within the organization."@en ;
+    skos:scopeNote """Rules: Retag rather than mark: when the reporting line changes the tag is removed; podcat:Former is added only when the person leaves the organization, since it marks the whole pod."""@en .
 
 podcat:KB rdf:type skos:Concept ;
     skos:prefLabel "KB"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The organization's knowledge bases — internal documentation, how-tos, policies, and reference material."@en .
+    skos:definition "The organization's knowledge bases — internal documentation, how-tos, policies and reference material."@en .
 
 podcat:Projects\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Projects (org)"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The organization's time-bound efforts, one pod per project — work with a defined goal or deliverable, a team, and a planned end date, in any function: R&D, manufacturing, sales, marketing, operations, HR. See podcat:Programs for continuing initiatives with no planned end, and podcat:Research and podcat:Development for work toward a specific product or service. In a pod space for a firm the organization works with, the organization's projects for or with that firm are tagged here, since they are part of the firm's account (see podcat:Customers)."@en .
+    skos:definition "The organization's time-bound efforts, in any function."@en ;
+    skos:scopeNote """Holds: One pod per project — work with a defined goal or deliverable, a team, and a planned end date, in R&D, manufacturing, sales, marketing, operations or HR.
+Not here: continuing initiatives with no planned end → podcat:Programs; work toward a specific product or service → podcat:Research and podcat:Development.
+Rules: Firm pod: in a pod space for a firm the organization works with, its projects for or with that firm are tagged here, since they are part of the firm's account."""@en .
 
 podcat:Programs rdf:type skos:Concept ;
     skos:prefLabel "Programs"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The organization's continuing initiatives, one pod per program — a standing effort with an ongoing purpose and no planned end, such as a mentoring or internship program, a safety or compliance program, a sustainability initiative, a community outreach program, or a partner program, with its owner, goals, budget, and recurring activities. See Projects (org) for a time-bound effort with a defined goal and end date; a program often spawns projects, each a pod of its own."@en .
+    skos:definition "The organization's continuing initiatives, with an ongoing purpose and no planned end."@en ;
+    skos:scopeNote """Holds: One pod per program — a mentoring or internship program, a safety or compliance program, a sustainability initiative, a community outreach program or a partner program — with its owner, goals, budget and recurring activities.
+Not here: a time-bound effort with a defined goal and end date → podcat:Projects(org); a program often spawns projects, each a pod of its own."""@en .
 
 podcat:Meetings rdf:type skos:Concept ;
     skos:prefLabel "Meetings"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Face-to-face or online meetings, whether internal or with clients/customers. See also Events for external, travel-to or larger-scale gatherings."@en .
+    skos:definition "Face-to-face or online meetings, internal or with clients and customers."@en ;
+    skos:scopeNote """Not here: external, travel-to or larger-scale gatherings → podcat:Events."""@en .
 
 podcat:Events rdf:type skos:Concept ;
     skos:prefLabel "Events"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "External events that people travel to, or larger-scale gatherings — conferences, webinars, town halls, and similar events. See also Meetings for ordinary internal or client/customer meetings."@en .
+    skos:definition "External events people travel to, or larger-scale gatherings — conferences, webinars, town halls and the like."@en ;
+    skos:scopeNote """Not here: ordinary internal or client and customer meetings → podcat:Meetings."""@en .
 
 podcat:Conferences rdf:type skos:Concept ;
     skos:prefLabel "Conferences"@en ;
     skos:broader podcat:Events ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "A conference or professional gathering."@en .
+    skos:definition "A conference or professional gathering."@en .
 
 podcat:Suppliers rdf:type skos:Concept ;
     skos:prefLabel "Suppliers"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Companies that supply goods or services to this organization, including its landlords and utilities. Law firms and lawyers are tagged podcat:LawFirms, under Legal (org), instead, and analyst firms podcat:Analysts, even when the organization pays them. See podcat:Partners for firms it works with as peers, and Finances for its banks, investors, insurers, and financial advisors. This pod is the supplier's one pod in the organization's space, holding what the supplier is. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the supplier once you keep any, where its people are tagged with what they are to it, usually podcat:Employees."@en .
+    skos:definition "Companies that supply goods or services to the organization, including its landlords and utilities."@en ;
+    skos:scopeNote """Not here: law firms and lawyers → podcat:LawFirms; analyst firms → podcat:Analysts, even when the organization pays them; firms it works with as peers → podcat:Partners; its banks, investors, insurers and financial advisors → podcat:Finances.
+Rules: Firm pod."""@en .
 
 podcat:Legal\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Legal (org)"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Contracts and agreements, intellectual property such as patents and trademarks, and disputes and litigation. See podcat:LawFirms for the outside counsel who handle them."@en .
+    skos:definition "The organization's contracts and agreements, intellectual property such as patents and trademarks, and disputes and litigation."@en ;
+    skos:scopeNote """Not here: the outside counsel who handle them → podcat:LawFirms."""@en .
 
 podcat:LawFirms rdf:type skos:Concept ;
     skos:prefLabel "Law Firms"@en ;
     skos:broader podcat:Legal\(org\) ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The law firms and individual lawyers the organization engages as outside counsel, one pod per firm or lawyer — engagement letters, contacts, billing rates, and invoices. A firm or lawyer the organization no longer uses carries the podcat:Former tag. The contracts, patents, and disputes they work on each have a pod of their own under Legal (org). Law firms and lawyers are tagged here rather than under podcat:Suppliers. This pod is the firm's one pod in the organization's space, holding what the firm is. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the firm once you keep any, where its people are tagged with what they are to it, usually podcat:Employees."@en .
+    skos:definition "The law firms and individual lawyers the organization engages as outside counsel."@en ;
+    skos:scopeNote """Holds: One pod per firm or lawyer — engagement letters, contacts, billing rates and invoices.
+Not here: the contracts, patents and disputes they work on → each a pod of its own under podcat:Legal(org).
+Rules: Firm pod; law firms and lawyers are tagged here rather than podcat:Suppliers. Ended → Former: a firm or lawyer the organization no longer uses."""@en .
 
 podcat:Government\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Government (org)"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Interactions with government organizations — business registrations, licenses and permits, and regulatory filings. See Taxes (org) for tax filings."@en .
+    skos:definition "The organization's dealings with government — business registrations, licenses and permits, and regulatory filings."@en ;
+    skos:scopeNote """Not here: tax filings → podcat:Taxes(org)."""@en .
 
 podcat:Finances rdf:type skos:Concept ;
     skos:prefLabel "Finances"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Corporate finance-related matters."@en .
+    skos:definition "Corporate finance — banking, investors, fundraising, lending, insurance, financial advice and taxes."@en .
 
 podcat:BankingPayments\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Banking & Payments (org)"@en ;
     skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Firms that help organizations store, access, move, and invest their cash. These include Retail Banks & Credit Unions, which provide checking accounts, savings accounts, and debit cards. These also include Payment Processors like Visa, Mastercard, or PayPal, and Brokerage Firms like Charles Schwab and mutual fund companies like Vanguard or Fidelity, which invest the organization's cash."@en .
+    skos:definition "Firms that help the organization store, access, move and invest its cash."@en ;
+    skos:scopeNote """Holds: Retail banks and credit unions, which provide checking accounts, savings accounts and debit cards; payment processors such as Visa, Mastercard or PayPal; and brokerage firms such as Charles Schwab and mutual fund companies such as Vanguard or Fidelity, which invest the organization's cash."""@en .
 
 podcat:Investors rdf:type skos:Concept ;
     skos:prefLabel "Investors"@en ;
     skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The parties that invest in the organization, one pod per investor. They include venture capital and private equity firms, angel investors, and, for a nonprofit, its major donors and grant-making foundations, each with its contacts, terms, and holdings. See podcat:Fundraising for each round or campaign in which the organization raises money."@en .
+    skos:definition "The parties that invest in the organization."@en ;
+    skos:scopeNote """Holds: One pod per investor — venture capital and private equity firms, angel investors, and, for a nonprofit, its major donors and grant-making foundations — each with its contacts, terms and holdings.
+Not here: each round or campaign in which the organization raises money → podcat:Fundraising."""@en .
 
 podcat:Fundraising rdf:type skos:Concept ;
     skos:prefLabel "Fundraising"@en ;
     skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The organization's efforts to raise money, one pod per effort. That covers an equity or debt round, a donor or capital campaign, a grant application, or a crowdfunding drive, each with its target, timeline, pitch materials, prospects, and commitments. See podcat:Investors for the parties who invest, each with a pod of its own there, and Lending & Credit (org) for a loan from a bank."@en .
+    skos:definition "The organization's efforts to raise money."@en ;
+    skos:scopeNote """Holds: One pod per effort — an equity or debt round, a donor or capital campaign, a grant application, or a crowdfunding drive — each with its target, timeline, pitch materials, prospects and commitments.
+Not here: the parties who invest, each with a pod of its own → podcat:Investors; a loan from a bank → podcat:LendingCredit(org)."""@en .
 
 podcat:LendingCredit\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Lending & Credit (org)"@en ;
     skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Banks or specialized companies that give loans for specific purposes, and Credit Card Issuers that give employees a card for travel and related expenses."@en .
+    skos:definition "Banks and specialized companies that lend for specific purposes, and card issuers that give employees a card for travel and related expenses."@en .
 
 podcat:Insurance\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Insurance (org)"@en ;
     skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Firms that protect organizations from risks."@en .
+    skos:definition "Firms that protect the organization from risks."@en .
 
 podcat:Advisory\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Advisory (org)"@en ;
     skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "Financial planners, outsourced CFO consultants, accountants, bookkeepers, and tax preparers. See podcat:Consultants and podcat:Advisors for consultants and advisors outside finance, and Taxes (org) for the filings themselves."@en .
+    skos:definition "Financial planners, outsourced CFO consultants, accountants, bookkeepers and tax preparers."@en ;
+    skos:scopeNote """Not here: consultants and advisors outside finance → podcat:Consultants and podcat:Advisors; the filings themselves → podcat:Taxes(org)."""@en .
 
 podcat:Taxes\(org\) rdf:type skos:Concept ;
     skos:prefLabel "Taxes (org)"@en ;
     skos:broader podcat:Finances ;
     skos:inScheme podcat:PodCategoryScheme ;
-    rdfs:comment "The organization's tax filings and records, one pod per filing period — income, payroll, and sales tax returns, and correspondence with tax authorities. See Advisory (org) for the accountants who prepare them."@en .
+    skos:definition "The organization's tax filings and records."@en ;
+    skos:scopeNote """Holds: One pod per filing period — income, payroll and sales tax returns, and correspondence with tax authorities.
+Not here: the accountants who prepare them → podcat:Advisory(org)."""@en .

@@ -12,10 +12,10 @@
 @base <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society> .
 
 <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/1.3.1> ;
-    dc:date "2026-11-08"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/1.4.0> ;
+    dc:date "2026-12-21"^^xsd:date ;
     owl:imports <http://mee.foundation/ontologies/pod> ;
-    owl:versionInfo "Version 1.3.1 - BostonHubSociety comment describes broadMatch as tag-search broadening"@en ;
+    owl:versionInfo "Version 1.4.0 - BostonHubSociety described by skos:definition and skos:scopeNote"@en ;
     rdfs:label "Boston Hub Society Category Extension"@en ;
     rdfs:comment """The first **category extension** — a self-contained bundle an organization
                     publishes so that other instances of the app can find and validate pods of a
@@ -70,11 +70,8 @@ bhscat:BostonHubSociety rdf:type skos:Concept ;
     skos:prefLabel "Boston Hub Society"@en ;
     skos:broadMatch podcat:Groups ;
     skos:inScheme bhscat:BostonHubSocietyScheme ;
-    rdfs:comment """A person's membership of the Boston Hub Society — the society's own directory
-                    entry for them, alongside the society's organizational profile. Narrower than
-                    podcat:Groups, the app's catch-all for clubs and societies. A search for podcat:Groups
-                    finds a pod tagged with this concept, and an app without this extension installed
-                    treats the tag as podcat:Groups; the skos:broadMatch above says exactly that."""@en .
+    skos:definition "A person's membership of the Boston Hub Society — the society's own directory entry for them, alongside the society's organizational profile."@en ;
+    skos:scopeNote """Rules: Narrower than podcat:Groups, the app's catch-all for clubs and societies. A search for podcat:Groups finds a pod tagged with this concept, and an app without this extension installed treats the tag as podcat:Groups; the skos:broadMatch above says exactly that."""@en .
 
 
 #################################################################
