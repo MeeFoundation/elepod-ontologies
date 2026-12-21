@@ -621,7 +621,7 @@ Self-assessments of personality, temperament or social style — Myers-Briggs (M
 
 Your own story and inner life.
 
-- **Holds:** Journals and diaries, an autobiography or life timeline, memoirs and written memories, personal reflections such as values, resolutions and gratitude, and biographies of you written for personal rather than professional use.
+- **Holds:** Journals and diaries, including a log of what you did each day, week, month or year, which some people keep as a calendar; an autobiography or life timeline, memoirs and written memories, personal reflections such as values, resolutions and gratitude, and biographies of you written for personal rather than professional use.
 - **Not here:** your resume/CV and professional bios → [`podcat:Work`](#work); personality self-assessments → [`podcat:Personality`](#personality); the favorites and interests themselves, including those from your childhood → [`podcat:SportsEntertainment`](#sports--entertainment) and [`podcat:HobbiesTopics`](#hobbies--topics).
 
 ### Companies

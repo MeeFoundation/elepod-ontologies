@@ -492,7 +492,7 @@ podcat:LifeStory rdf:type skos:Concept ;
     skos:broader podcat:Interests ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Your own story and inner life."@en ;
-    skos:scopeNote """Holds: Journals and diaries, an autobiography or life timeline, memoirs and written memories, personal reflections such as values, resolutions and gratitude, and biographies of you written for personal rather than professional use.
+    skos:scopeNote """Holds: Journals and diaries, including a log of what you did each day, week, month or year, which some people keep as a calendar; an autobiography or life timeline, memoirs and written memories, personal reflections such as values, resolutions and gratitude, and biographies of you written for personal rather than professional use.
 Not here: your resume/CV and professional bios → podcat:Work; personality self-assessments → podcat:Personality; the favorites and interests themselves, including those from your childhood → podcat:SportsEntertainment and podcat:HobbiesTopics."""@en .
 
 #################################################################
