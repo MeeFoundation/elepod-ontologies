@@ -528,9 +528,9 @@ None of Alice's pods falls under Consultants.
 
 None of Alice's pods falls under Advisors.
 
-#### Board of Directors
+#### Directors
 
-None of Alice's pods falls under Board of Directors.
+None of Alice's pods falls under Directors.
 
 #### KB
 

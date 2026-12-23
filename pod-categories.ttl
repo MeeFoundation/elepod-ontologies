@@ -231,7 +231,7 @@ podcat:Colleagues rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "People whose working relationship with you is your own, spanning more than one organizational setting."@en ;
     skos:scopeNote """Holds: One pod per person you have met at least once, online or in person, and had an exchange with, in more than one organizational setting — coworkers who have moved with you or on from you, people at a firm who have moved to another, people who work with several firms you deal with, and people you kept working with after the dealing that introduced you ended. You may also tag someone here sooner, when you expect the relationship to outlast the dealing.
-Not here: your employer itself → podcat:Work; someone you know only within one setting → a pod in the space you keep for it, tagged podcat:Employees, podcat:Consultants, podcat:Candidates, podcat:Advisors, podcat:BoardOfDirectors, podcat:Contacts, podcat:Analysts or podcat:Journalists, or a name in a customer's, supplier's or partner's pod there; someone you have never met → beside the organization that captured them (see podcat:Contacts).
+Not here: your employer itself → podcat:Work; someone you know only within one setting → a pod in the space you keep for it, tagged podcat:Employees, podcat:Consultants, podcat:Candidates, podcat:Advisors, podcat:Directors, podcat:Contacts, podcat:Analysts or podcat:Journalists, or a name in a customer's, supplier's or partner's pod there; someone you have never met → beside the organization that captured them (see podcat:Contacts).
 Rules: Known through work: someone known within one setting is tagged here only when you keep no space for that setting. A pod between you and a colleague is about your relationship and stays in your default space; a pod about their place in an organization's life may sit in that organization's space beside it. A colleague who is also a friend carries podcat:FriendsOthers as well; a friend you know through work within one setting has a pod in your default space tagged podcat:FriendsOthers alone. Retag rather than mark: when you no longer work together the Colleagues tag is removed, since podcat:Former would mark the whole pod, friendship included; a friend keeps Friends & Others. Family first: a relative you work with is tagged from podcat:Family only."""@en .
 
 
@@ -1022,11 +1022,11 @@ podcat:Advisors rdf:type skos:Concept ;
     skos:definition "Individuals who advise the organization in a non-employee capacity."@en ;
     skos:scopeNote """Not here: financial advisory firms → podcat:Advisory(org)."""@en .
 
-podcat:BoardOfDirectors rdf:type skos:Concept ;
-    skos:prefLabel "Board of Directors"@en ;
+podcat:Directors rdf:type skos:Concept ;
+    skos:prefLabel "Directors"@en ;
     skos:broader podcat:Organization ;
     skos:inScheme podcat:PodCategoryScheme ;
-    skos:definition "The organization's board members."@en .
+    skos:definition "Members of the organization's Board of Directors."@en .
 
 podcat:DirectReports rdf:type skos:Concept ;
     skos:prefLabel "Direct Reports"@en ;

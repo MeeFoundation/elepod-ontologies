@@ -129,7 +129,7 @@ People you know socially who are not family — friends, acquaintances, neighbor
 People whose working relationship with you is your own, spanning more than one organizational setting.
 
 - **Holds:** One pod per person you have met at least once, online or in person, and had an exchange with, in more than one organizational setting — coworkers who have moved with you or on from you, people at a firm who have moved to another, people who work with several firms you deal with, and people you kept working with after the dealing that introduced you ended. You may also tag someone here sooner, when you expect the relationship to outlast the dealing.
-- **Not here:** your employer itself → [`podcat:Work`](#work); someone you know only within one setting → a pod in the space you keep for it, tagged [`podcat:Employees`](#employees), [`podcat:Consultants`](#consultants), [`podcat:Candidates`](#candidates), [`podcat:Advisors`](#advisors), [`podcat:BoardOfDirectors`](#board-of-directors), [`podcat:Contacts`](#contacts), [`podcat:Analysts`](#analysts) or [`podcat:Journalists`](#journalists), or a name in a customer's, supplier's or partner's pod there; someone you have never met → beside the organization that captured them (see [`podcat:Contacts`](#contacts)).
+- **Not here:** your employer itself → [`podcat:Work`](#work); someone you know only within one setting → a pod in the space you keep for it, tagged [`podcat:Employees`](#employees), [`podcat:Consultants`](#consultants), [`podcat:Candidates`](#candidates), [`podcat:Advisors`](#advisors), [`podcat:Directors`](#directors), [`podcat:Contacts`](#contacts), [`podcat:Analysts`](#analysts) or [`podcat:Journalists`](#journalists), or a name in a customer's, supplier's or partner's pod there; someone you have never met → beside the organization that captured them (see [`podcat:Contacts`](#contacts)).
 - **Rules:** [Known through work](#known-through-work): someone known within one setting is tagged here only when you keep no space for that setting. A pod between you and a colleague is about your relationship and stays in your default space; a pod about their place in an organization's life may sit in that organization's space beside it. A colleague who is also a friend carries [`podcat:FriendsOthers`](#friends--others) as well; a friend you know through work within one setting has a pod in your default space tagged [`podcat:FriendsOthers`](#friends--others) alone. [Retag rather than mark](#ended--former): when you no longer work together the Colleagues tag is removed, since [`podcat:Former`](#former) would mark the whole pod, friendship included; a friend keeps Friends & Others. [Family first](#family-first): a relative you work with is tagged from [`podcat:Family`](#family) only.
 
 ### Groups
@@ -807,11 +807,11 @@ Individuals who advise the organization in a non-employee capacity.
 
 - **Not here:** financial advisory firms → [`podcat:Advisory(org)`](#advisory-org).
 
-### Board of Directors
+### Directors
 
-`podcat:BoardOfDirectors` · Organization › Board of Directors
+`podcat:Directors` · Organization › Directors
 
-The organization's board members.
+Members of the organization's Board of Directors.
 
 ### KB
 
