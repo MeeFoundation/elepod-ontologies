@@ -402,7 +402,7 @@ def filled_shapes(path):
 # The pods each diagram draws, by pod name (its folder under example/pod-spaces/).
 DIAGRAM = {
     'groups':      ['Boston Hub Society', 'Chestnut Hill Village Association'],
-    'companies':   ['ATT', 'Arca', 'Facenook', 'Google', 'PRIVO'],
+    'companies':   ['ATT', 'Arca', 'Facenook', 'Google', 'PRIVO', 'Passwords'],
     'money':       ['Citibank', 'Payment Cards'],
     'emergency':   ['Emergency'],
     'ids-legal':   ['Birth Certificate', 'Drivers License', 'Marriage License', 'Passport', 'SSN'],
