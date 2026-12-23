@@ -230,6 +230,39 @@ The external ontologies reused above, and one deliberately not used:
 
 `other/shacl/medical-shacl.ttl` runs against individual graphs (the template pass), selected the same `pod:shape`-driven way as every other per-template shape. A graph whose form carries two shapes, as the form on a pod tagged Medical Appointments does, is checked against each. See [Validation](example.md#validation).
 
+## Banking Ontology
+
+The Banking ontology (`other/banking.ttl`) is a small `other/` peer ontology for things a person merely *has* rather than *is*: their payment cards, the checking account a debit card draws on, and the list of cards a household keeps together. `persona.ttl` holds only the thin link into it, `p:hasBankAccount`; a person is linked to each card they hold by CCO's *has payment card* (`cco:ent00000073`).
+
+A card usually appears in two kinds of pod. Its issuer's own record of it sits in the bank's or lender's pod (`podcat:BankingPayments`, `podcat:LendingCredit`), claimed by the issuer. A household's everyday collection of cards sits in one `podcat:PaymentCards` pod, shared with the people in it, whose form's topic is a `banking:PaymentCardList`. Each member contributes their own graph about the one list, adding the cards they hold, and the app shows the graphs merged as one list. A card in that list may exist only there, or be a copy of the issuer's record: a copied value is the copying member's own claim, carrying `prov:wasDerivedFrom` naming the graph where the issuer claimed it, and a copy into a pod whose other members never received it is made only after the app's warning (see elepod-app's [Copying Content Between Pods](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#copying-content-between-pods)).
+
+Throughout this section, `banking:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/banking#`).
+
+### Banking-Related Classes and Properties
+
+**Classes:**
+
+- `banking:PaymentCard` — a card its holder pays with. Never asserted on its own: every card is a `banking:DebitCard` or a `banking:CreditCard`, each a subclass of it.
+- `banking:DebitCard` — a debit card, always multi-typed alongside CCO's Debit Card (`cco:ent00000051`), whose designator pattern it reuses: a card number (`cco:ent00000052`), a CVV (`cco:ent00000053`), and, via *has expiration date* (`cco:ent00000070`), a Calendar Date Identifier.
+- `banking:CreditCard` — a credit card, designated the same way. No loaded ontology declares a CCO credit card class, so it carries this type alone.
+- `banking:CheckingAccount` — a checking account, designated by an account number (`cco:ent00000071`) and a routing number (`cco:ent00000072`).
+- `banking:PaymentCardList` — the payment cards a person or household keeps together, whatever their issuers: the topic of the form `podcat:PaymentCards`'s template declares. An independent template type label class, asserted via `rdf:type` directly on the list individual and targeted directly by its own SHACL shape.
+
+**Properties:**
+
+- `banking:includesCard` — links a `banking:PaymentCardList` to a `banking:PaymentCard` in it. Repeat for each card.
+- `banking:issuedBy` — the bank or lender that issued a `banking:PaymentCard`, as a `mention:OrganizationMention` (see [Mentions Ontology](#mentions-ontology)): the name as the holder wrote it, and the organization once they confirm it. At most one.
+- `banking:accessesBankAccount` — links a debit card to the `banking:CheckingAccount` it draws funds from. At most one.
+
+### Banking Ontology Files
+
+- **`other/banking.ttl`** — Defines the classes and properties above. Carries no `owl:imports`.
+- **`other/shacl/banking-shacl.ttl`** — `:DebitCardShape` (targeting `cco:ent00000051`) and `:CreditCardShape` (targeting `banking:CreditCard`) each require exactly one card number and one expiration date, and cap the CVV and the issuer at one, the issuer validated through `mentionshapes:OrganizationMentionShape`; a debit card may also name one checking account. `:CheckingAccountShape` requires exactly one account number and one routing number. `:PaymentCardListShape` requires nothing, since each member's graph about the list is validated on its own, and requires every card in it to be a debit or a credit card.
+
+### Banking Ontology Validation
+
+`other/shacl/banking-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked bank record, see [example.md](example.md#checking-account-and-debit-card); for a household's shared card list, see [example.md](example.md#payment-cards).
+
 ## Education Ontology
 
 The Education ontology (`other/education.ttl`) is a small `other/` peer ontology for a domain a person merely *has* — a record of one stage of their schooling — rather than *is*. It is the exact parallel of `other/medical.ttl`'s record classes, such as `med:MedicationList`: a reified record individual, not a property of the person. `p:hasEducation` (`persona.ttl`) is the thin link into it.

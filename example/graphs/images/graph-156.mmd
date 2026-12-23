@@ -1,0 +1,27 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Dave\nformTopic: :Walker_Payment_Cards\nshape: ['bankingshapes:PaymentCardListShape', 'bankingshapes:CreditCardShape']"]:::meta
+    end
+
+    n09f1bbfc1b91[":Dave\n(Person)"]:::person
+    n0d92f5e2a3d8[":Dave_Credit_Card\n(CreditCard)"]
+    n106c435dc134("5500-0000-0000-0004"):::lit
+    ne18ef77fec92("07/30"):::lit
+    n725897418b7b{"OrganizationMention"}
+    n890b27e8cece("Sierra Central Credit Union"):::lit
+    n4bdc132a2f4c[":Walker_Payment_Cards\n(PaymentCardList)"]
+
+    n09f1bbfc1b91 -->|"hasPaymentCard"| n0d92f5e2a3d8
+    n0d92f5e2a3d8 -->|"CardNumber"| n106c435dc134
+    n0d92f5e2a3d8 -->|"ExpirationDate"| ne18ef77fec92
+    n0d92f5e2a3d8 -->|"issuedBy"| n725897418b7b
+    n725897418b7b -->|"nameAsWritten"| n890b27e8cece
+    n4bdc132a2f4c -->|"includesCard"| n0d92f5e2a3d8

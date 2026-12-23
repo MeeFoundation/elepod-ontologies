@@ -7,19 +7,26 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix cco: <https://w3id.org/cco-domains/cco/> .
 @prefix banking: <http://mee.foundation/ontologies/banking#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <http://mee.foundation/ontologies/banking/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/banking> ;
-    owl:versionIRI <http://mee.foundation/ontologies/banking/shapes/1.4.0> ;
-    dc:date "2026-12-11"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/banking/shapes/1.5.0> ;
+    dc:date "2026-12-23"^^xsd:date ;
     rdfs:label "Banking Template SHACL Shapes"@en ;
     rdfs:comment """SHACL shapes for validating graph files carrying pod:shape
-                    bankingshapes:DebitCardShape or bankingshapes:CheckingAccountShape. Apply in addition
+                    bankingshapes:DebitCardShape, bankingshapes:CreditCardShape,
+                    bankingshapes:CheckingAccountShape or bankingshapes:PaymentCardListShape. Apply in addition
                     to shacl/persona-shacl.ttl when validating a banking graph file. Paired with
                     other/banking.ttl, the ontology it validates. :DebitCardShape targets
                     cco:ent00000051 (Debit Card) directly rather than banking:DebitCard, since every
-                    banking:DebitCard individual is always multi-typed alongside that CCO class."""@en .
+                    banking:DebitCard individual is always multi-typed alongside that CCO class;
+                    :CreditCardShape targets banking:CreditCard, which has no CCO counterpart. A
+                    card's issuer is an organization mention, validated through
+                    mentionshapes:OrganizationMentionShape in other/shacl/mentions-shacl.ttl, which a
+                    validator loads beside this file."""@en .
 
 
 #################################################################
@@ -64,6 +71,74 @@
         sh:class banking:CheckingAccount ;
         sh:maxCount 1 ;
         sh:message "A DebitCard may access at most one CheckingAccount."@en
+    ] ;
+
+    # Optional: issuer (0..1)
+    sh:property [
+        sh:path banking:issuedBy ;
+        dash:editor dash:DetailsEditor ;
+        sh:class mention:OrganizationMention ;
+        sh:node mentionshapes:OrganizationMentionShape ;
+        sh:maxCount 1 ;
+        sh:message "A DebitCard may have at most one banking:issuedBy, an OrganizationMention."@en
+    ] .
+
+:CreditCardShape
+    a sh:NodeShape ;
+    sh:targetClass banking:CreditCard ;
+    sh:message "A CreditCard must have a card number and expiration date."@en ;
+
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by → Card Number (PAN)
+        dash:editor dash:DetailsEditor ;
+        sh:qualifiedValueShape [ sh:class cco:ent00000052 ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A CreditCard must be designated by exactly one CardNumber (PAN)."@en
+    ] ;
+
+    sh:property [
+        sh:path cco:ent00000070 ;  # has expiration date → Calendar Date Identifier
+        dash:editor dash:DetailsEditor ;
+        sh:qualifiedValueShape [ sh:class cco:ont00001340 ] ;  # Calendar Date Identifier
+        sh:qualifiedMinCount 1 ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A CreditCard must have exactly one expiration date (has expiration date → Calendar Date Identifier)."@en
+    ] ;
+
+    sh:property [
+        sh:path <https://w3id.org/cco-domains/cco/ont00001879> ;  # designated by → CVV (optional)
+        dash:editor dash:DetailsEditor ;
+        sh:qualifiedValueShape [ sh:class cco:ent00000053 ] ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "A CreditCard may have at most one CVV."@en
+    ] ;
+
+    # Optional: issuer (0..1)
+    sh:property [
+        sh:path banking:issuedBy ;
+        dash:editor dash:DetailsEditor ;
+        sh:class mention:OrganizationMention ;
+        sh:node mentionshapes:OrganizationMentionShape ;
+        sh:maxCount 1 ;
+        sh:message "A CreditCard may have at most one banking:issuedBy, an OrganizationMention."@en
+    ] .
+
+#################################################################
+#  Payment Card List
+#################################################################
+
+:PaymentCardListShape
+    a sh:NodeShape ;
+    sh:targetClass banking:PaymentCardList ;
+    sh:message "Every card in a PaymentCardList must be a DebitCard or a CreditCard."@en ;
+
+    sh:property [
+        sh:path banking:includesCard ;
+        dash:editor dash:DetailsEditor ;
+        sh:or ( [ sh:class cco:ent00000051 ]  # Debit Card
+                [ sh:class banking:CreditCard ] ) ;
+        sh:message "banking:includesCard values must be a Debit Card (cco:ent00000051) or a banking:CreditCard."@en
     ] .
 
 #################################################################

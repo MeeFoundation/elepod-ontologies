@@ -272,7 +272,7 @@ What a household and the people who help it need in an emergency.
 
 `podcat:Money` · Person › Money
 
-Your personal finances — bookkeeping, banking, investing, borrowing, insurance, financial advice and taxes.
+Your personal finances — bookkeeping, banking, payment cards, investing, borrowing, insurance, financial advice and taxes.
 
 ### Bookkeeping
 
@@ -287,7 +287,8 @@ Budgeting, expense tracking, income, debts, IOUs and savings goals.
 A bank, credit union or payment service that holds your everyday money or moves it for you.
 
 - **Holds:** One pod per firm — checking and savings accounts, debit cards, and the payment and money-transfer services you use to pay for things or send money to family and friends.
-- **Not here:** a credit card → [`podcat:LendingCredit`](#lending--credit).
+- **Not here:** a credit card → [`podcat:LendingCredit`](#lending--credit); the cards you and your household carry, gathered in one place → [`podcat:PaymentCards`](#payment-cards).
+- **Notes:** The bank's own record of a debit card stays here; a copy of it can sit in a [`podcat:PaymentCards`](#payment-cards) pod.
 
 ### Investing
 
@@ -305,7 +306,8 @@ A firm that holds your investments so your money can grow toward goals like buyi
 A lender you borrow from — credit cards, personal loans and student loans.
 
 - **Holds:** One pod per lender, however many cards or loans you hold with it.
-- **Not here:** a home loan → [`podcat:Mortgages`](#mortgages), and a vehicle loan → [`podcat:AutoLoans`](#auto-loans), one pod per loan; a debit card → [`podcat:BankingPayments`](#banking--payments).
+- **Not here:** a home loan → [`podcat:Mortgages`](#mortgages), and a vehicle loan → [`podcat:AutoLoans`](#auto-loans), one pod per loan; a debit card → [`podcat:BankingPayments`](#banking--payments); the cards you and your household carry, gathered in one place → [`podcat:PaymentCards`](#payment-cards).
+- **Notes:** The lender's own record of a credit card stays here; a copy of it can sit in a [`podcat:PaymentCards`](#payment-cards) pod.
 
 ### Auto Loans
 
@@ -324,6 +326,16 @@ A loan secured by a home — a purchase mortgage, a refinance or a home equity l
 
 - **Holds:** One pod per loan — the lender, the payment schedule, escrow and the payoff.
 - **Not here:** each home itself → [`podcat:Homes`](#homes).
+
+### Payment Cards
+
+`podcat:PaymentCards` · Person › Money › Payment Cards
+
+The debit and credit cards you and your household carry, gathered in one place.
+
+- **Holds:** One pod per household, shared with the people in it, or one per person — each card's holder, issuer, number, expiration date and CVV, whatever bank or lender issued it.
+- **Not here:** the bank that issued a debit card, and its accounts → [`podcat:BankingPayments`](#banking--payments); the lender that issued a credit card → [`podcat:LendingCredit`](#lending--credit); the plastic card as a thing you own, and where it is kept → [`podcat:Things`](#things).
+- **Notes:** A card's details often also live in its issuer's pod, claimed by the issuer; a member copies them here as their own claim, and the app offers to update every copy when the user changes one.
 
 ### Insurance
 
@@ -406,7 +418,7 @@ A firm that serves a home you own or rent.
 Your personal possessions, and the cards and documents you carry.
 
 - **Holds:** Valuables, electronics, appliances, furniture, collections, and the cards and documents you carry, with their receipts, manuals and warranties.
-- **Not here:** the home itself → [`podcat:Homes`](#homes); cars and other vehicles → [`podcat:Vehicles`](#vehicles); a home warranty company that covers a home's systems → [`podcat:HomeProviders`](#home-providers).
+- **Not here:** the home itself → [`podcat:Homes`](#homes); cars and other vehicles → [`podcat:Vehicles`](#vehicles); a home warranty company that covers a home's systems → [`podcat:HomeProviders`](#home-providers); a payment card's number, expiration date and CVV → [`podcat:PaymentCards`](#payment-cards).
 
 ### Vehicles
 

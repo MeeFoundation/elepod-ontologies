@@ -169,6 +169,8 @@ SHAPE_TO_FILE = {
     "SpecialistShape":               "shacl/persona-shacl.ttl",
     "CheckingAccountShape":          "other/shacl/banking-shacl.ttl",
     "DebitCardShape":                "other/shacl/banking-shacl.ttl",
+    "CreditCardShape":               "other/shacl/banking-shacl.ttl",
+    "PaymentCardListShape":          "other/shacl/banking-shacl.ttl",
     "SSNShape":                      "shacl/persona-shacl.ttl",
     "HealthShape":           "shacl/persona-shacl.ttl",
     "PossessionsShape":              "shacl/persona-shacl.ttl",
@@ -200,6 +202,7 @@ SHAPE_DEPENDENCIES = {
     ],
     "other/shacl/education-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
     "other/shacl/medical-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
+    "other/shacl/banking-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
     "shacl/contactinfo-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
 }
 

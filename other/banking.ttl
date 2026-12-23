@@ -5,13 +5,14 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 @base <http://mee.foundation/ontologies/banking> .
 
 <http://mee.foundation/ontologies/banking> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/banking/1.6.0> ;
-    dc:date "2026-12-10"^^xsd:date ;
-    owl:versionInfo "Version 1.6.0 - comment cross-reference points to other/medical.ttl"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/banking/1.7.0> ;
+    dc:date "2026-12-23"^^xsd:date ;
+    owl:versionInfo "Version 1.7.0 - added PaymentCard, CreditCard, PaymentCardList, includesCard and issuedBy for the Payment Cards pod"@en ;
     rdfs:label "Banking Ontology"@en ;
     rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
                     general pattern) for a domain a person merely *has* — a debit card and the
@@ -35,7 +36,28 @@
                     podcat:BankingPayments's own class-level pod (pod-category-templates.ttl) via
                     pod:formShape, alongside serviceaccounts:ServiceAccount
                     (other/service-accounts.ttl) — a single Citibank-claimed tool graph holds all
-                    three templates' content together."""@en .
+                    three templates' content together. banking:PaymentCardList is the topic of
+                    the form tool podcat:PaymentCards declares, whose graphs each add their
+                    claimant's cards to it via banking:includesCard."""@en .
+
+
+#################################################################
+#    PaymentCard
+#################################################################
+
+banking:PaymentCard rdf:type owl:Class ;
+    rdfs:label "Payment Card"@en ;
+    rdfs:comment """A card its holder pays with: a banking:DebitCard or a banking:CreditCard. Never
+                    asserted on its own: every card is one of the two kinds. Its holder is linked
+                    to it by CCO's has payment card (cco:ent00000073)."""@en .
+
+banking:issuedBy rdf:type owl:ObjectProperty ;
+    rdfs:domain banking:PaymentCard ;
+    rdfs:range mention:OrganizationMention ;
+    rdfs:label "issued by"@en ;
+    rdfs:comment """The bank or lender that issued a payment card, as a mention: the name as the
+                    holder wrote it, plus mention:organization once the holder confirms which
+                    organization it is."""@en .
 
 
 #################################################################
@@ -43,6 +65,7 @@
 #################################################################
 
 banking:DebitCard rdf:type owl:Class ;
+    rdfs:subClassOf banking:PaymentCard ;
     rdfs:label "Debit Card"@en ;
     rdfs:comment """Label for a graph whose purpose is to carry one of a person's
                     debit cards. The individual carrying this type is always also typed
@@ -54,8 +77,9 @@ banking:DebitCard rdf:type owl:Class ;
                     funds from. Asserted via rdf:type directly on the graph file's own
                     individual, validated by the SHACL shape :DebitCardShape (other/shacl/banking-shacl.ttl,
                     targeting cco:ent00000051 directly), linked from
-                    podcat:BankingPayments's own class-level pod (pod-category-templates.ttl) via
-                    pod:formShape. Not an identitydocuments:IdentityDocument."""@en .
+                    the class-level pods of podcat:BankingPayments and podcat:PaymentCards
+                    (pod-category-templates.ttl) via pod:formShape. Not an
+                    identitydocuments:IdentityDocument."""@en .
 
 
 #################################################################
@@ -79,3 +103,37 @@ banking:accessesBankAccount rdf:type owl:ObjectProperty ;
     rdfs:range banking:CheckingAccount ;
     rdfs:label "accesses bank account"@en ;
     rdfs:comment "Links a DebitCard to the CheckingAccount it draws funds from."@en .
+
+
+#################################################################
+#    CreditCard
+#################################################################
+
+banking:CreditCard rdf:type owl:Class ;
+    rdfs:subClassOf banking:PaymentCard ;
+    rdfs:label "Credit Card"@en ;
+    rdfs:comment """A credit card held by a person, charging purchases to a line of credit with its
+                    issuer. Designated like a debit card: a card number (cco:ent00000052), an
+                    optional CVV (cco:ent00000053), and, via has expiration date (cco:ent00000070),
+                    a Calendar Date Identifier (cco:ont00001340). Validated by the SHACL shape
+                    :CreditCardShape (other/shacl/banking-shacl.ttl), which targets this class
+                    directly, since no loaded ontology declares a CCO credit card class."""@en .
+
+
+#################################################################
+#    PaymentCardList
+#################################################################
+
+banking:PaymentCardList rdf:type owl:Class ;
+    rdfs:label "Payment Card List"@en ;
+    rdfs:comment """The payment cards a person or household keeps together in one place, whatever
+                    their issuers: the topic of the form tool podcat:PaymentCards declares. Each
+                    member's graph names the list and adds their own cards to it, so the app shows
+                    the graphs merged as one list. Validated by :PaymentCardListShape
+                    (other/shacl/banking-shacl.ttl)."""@en .
+
+banking:includesCard rdf:type owl:ObjectProperty ;
+    rdfs:domain banking:PaymentCardList ;
+    rdfs:range banking:PaymentCard ;
+    rdfs:label "includes card"@en ;
+    rdfs:comment "Links a PaymentCardList to a card in it, a DebitCard or a CreditCard."@en .

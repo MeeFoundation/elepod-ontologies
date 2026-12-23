@@ -1,0 +1,48 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nformTopic: :Walker_Payment_Cards\nshape: ['bankingshapes:PaymentCardListShape', 'bankingshapes:DebitCardShape', 'bankingshapes:CreditCardShape']"]:::meta
+    end
+
+    n282f21ec3cd3[":Alice_Chase_Card\n(CreditCard)"]
+    n1b2b95799c2a("4147-2020-3030-4040"):::lit
+    n074a16ff9c7a("456"):::lit
+    n4db51d0f4e9b("03/29"):::lit
+    nc68fdf325c76{"OrganizationMention"}
+    n23d07207c224("Chase"):::lit
+    n2b35e6a0a1fe[":Alice_Debit_Card\n(DebitCard)"]
+    neb7f270db388("4111-1111-1111-1111"):::lit
+    n375028e74b61["graph 76\nclaimed by :Citibank\nin Citibank"]:::origin
+    n1118e55c435c("123"):::lit
+    n9e8e7c708921("12/28"):::lit
+    ncb3263b98cc8{"OrganizationMention"}
+    n5f3552b96cc8("Citibank"):::lit
+    nc80c82708be2[":Citibank\n(Organization)"]:::org
+    n8ca8daf09588[":Self\n(Person)"]:::person
+    n4bdc132a2f4c[":Walker_Payment_Cards\n(PaymentCardList)"]
+
+    n282f21ec3cd3 -->|"CardNumber"| n1b2b95799c2a
+    n282f21ec3cd3 -->|"CVV"| n074a16ff9c7a
+    n282f21ec3cd3 -->|"ExpirationDate"| n4db51d0f4e9b
+    n282f21ec3cd3 -->|"issuedBy"| nc68fdf325c76
+    nc68fdf325c76 -->|"nameAsWritten"| n23d07207c224
+    n2b35e6a0a1fe -->|"CardNumber"| neb7f270db388
+    neb7f270db388 -.->|"copied from"| n375028e74b61
+    n2b35e6a0a1fe -->|"CVV"| n1118e55c435c
+    n1118e55c435c -.->|"copied from"| n375028e74b61
+    n2b35e6a0a1fe -->|"ExpirationDate"| n9e8e7c708921
+    n9e8e7c708921 -.->|"copied from"| n375028e74b61
+    n2b35e6a0a1fe -->|"issuedBy"| ncb3263b98cc8
+    ncb3263b98cc8 -->|"nameAsWritten"| n5f3552b96cc8
+    ncb3263b98cc8 -->|"organization"| nc80c82708be2
+    n8ca8daf09588 -->|"hasPaymentCard"| n2b35e6a0a1fe
+    n8ca8daf09588 -->|"hasPaymentCard"| n282f21ec3cd3
+    n4bdc132a2f4c -->|"includesCard"| n2b35e6a0a1fe
+    n4bdc132a2f4c -->|"includesCard"| n282f21ec3cd3

@@ -8,8 +8,8 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.57.0> ;
-    dc:date "2026-12-21"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.58.0> ;
+    dc:date "2026-12-23"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
 
@@ -278,7 +278,7 @@ podcat:Money rdf:type skos:Concept ;
     skos:prefLabel "Money"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    skos:definition "Your personal finances — bookkeeping, banking, investing, borrowing, insurance, financial advice and taxes."@en .
+    skos:definition "Your personal finances — bookkeeping, banking, payment cards, investing, borrowing, insurance, financial advice and taxes."@en .
 
 podcat:Bookkeeping rdf:type skos:Concept ;
     skos:prefLabel "Bookkeeping"@en ;
@@ -292,7 +292,8 @@ podcat:BankingPayments rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "A bank, credit union or payment service that holds your everyday money or moves it for you."@en ;
     skos:scopeNote """Holds: One pod per firm — checking and savings accounts, debit cards, and the payment and money-transfer services you use to pay for things or send money to family and friends.
-Not here: a credit card → podcat:LendingCredit."""@en .
+Not here: a credit card → podcat:LendingCredit; the cards you and your household carry, gathered in one place → podcat:PaymentCards.
+Notes: The bank's own record of a debit card stays here; a copy of it can sit in a podcat:PaymentCards pod."""@en .
 
 podcat:Investing rdf:type skos:Concept ;
     skos:prefLabel "Investing"@en ;
@@ -308,7 +309,8 @@ podcat:LendingCredit rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "A lender you borrow from — credit cards, personal loans and student loans."@en ;
     skos:scopeNote """Holds: One pod per lender, however many cards or loans you hold with it.
-Not here: a home loan → podcat:Mortgages, and a vehicle loan → podcat:AutoLoans, one pod per loan; a debit card → podcat:BankingPayments."""@en .
+Not here: a home loan → podcat:Mortgages, and a vehicle loan → podcat:AutoLoans, one pod per loan; a debit card → podcat:BankingPayments; the cards you and your household carry, gathered in one place → podcat:PaymentCards.
+Notes: The lender's own record of a credit card stays here; a copy of it can sit in a podcat:PaymentCards pod."""@en .
 
 podcat:AutoLoans rdf:type skos:Concept ;
     skos:prefLabel "Auto Loans"@en ;
@@ -325,6 +327,15 @@ podcat:Mortgages rdf:type skos:Concept ;
     skos:definition "A loan secured by a home — a purchase mortgage, a refinance or a home equity loan."@en ;
     skos:scopeNote """Holds: One pod per loan — the lender, the payment schedule, escrow and the payoff.
 Not here: each home itself → podcat:Homes."""@en .
+
+podcat:PaymentCards rdf:type skos:Concept ;
+    skos:prefLabel "Payment Cards"@en ;
+    skos:broader podcat:Money ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    skos:definition "The debit and credit cards you and your household carry, gathered in one place."@en ;
+    skos:scopeNote """Holds: One pod per household, shared with the people in it, or one per person — each card's holder, issuer, number, expiration date and CVV, whatever bank or lender issued it.
+Not here: the bank that issued a debit card, and its accounts → podcat:BankingPayments; the lender that issued a credit card → podcat:LendingCredit; the plastic card as a thing you own, and where it is kept → podcat:Things.
+Notes: A card's details often also live in its issuer's pod, claimed by the issuer; a member copies them here as their own claim, and the app offers to update every copy when the user changes one."""@en .
 
 podcat:Insurance rdf:type skos:Concept ;
     skos:prefLabel "Insurance"@en ;
@@ -602,7 +613,7 @@ podcat:Things rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Your personal possessions, and the cards and documents you carry."@en ;
     skos:scopeNote """Holds: Valuables, electronics, appliances, furniture, collections, and the cards and documents you carry, with their receipts, manuals and warranties.
-Not here: the home itself → podcat:Homes; cars and other vehicles → podcat:Vehicles; a home warranty company that covers a home's systems → podcat:HomeProviders."""@en .
+Not here: the home itself → podcat:Homes; cars and other vehicles → podcat:Vehicles; a home warranty company that covers a home's systems → podcat:HomeProviders; a payment card's number, expiration date and CVV → podcat:PaymentCards."""@en .
 
 #################################################################
 #    podcat:Vehicles and narrower concepts
