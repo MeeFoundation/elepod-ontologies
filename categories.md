@@ -287,8 +287,8 @@ Budgeting, expense tracking, income, debts, IOUs and savings goals.
 A bank, credit union or payment service that holds your everyday money or moves it for you.
 
 - **Holds:** One pod per firm — checking and savings accounts, debit cards, and the payment and money-transfer services you use to pay for things or send money to family and friends.
-- **Not here:** a credit card → [`podcat:LendingCredit`](#lending--credit); the cards you and your household carry, gathered in one place → [`podcat:PaymentCards`](#payment-cards).
-- **Notes:** The bank's own record of a debit card stays here; a copy of it can sit in a [`podcat:PaymentCards`](#payment-cards) pod.
+- **Not here:** a credit card → [`podcat:LendingCredit`](#lending--credit); the cards you and your household carry, gathered in one place → [`podcat:PaymentCards`](#payment-cards); the logins you and your household share, gathered in one place → [`podcat:Passwords`](#passwords).
+- **Notes:** The bank's own record of a debit card stays here; a copy of it can sit in a [`podcat:PaymentCards`](#payment-cards) pod. Its online account stays here too; a copy of its login can sit in a [`podcat:Passwords`](#passwords) pod.
 
 ### Investing
 
@@ -334,7 +334,7 @@ A loan secured by a home — a purchase mortgage, a refinance or a home equity l
 The debit and credit cards you and your household carry, gathered in one place.
 
 - **Holds:** One pod per household, shared with the people in it, or one per person — each card's holder, issuer, number, expiration date and CVV, whatever bank or lender issued it.
-- **Not here:** the bank that issued a debit card, and its accounts → [`podcat:BankingPayments`](#banking--payments); the lender that issued a credit card → [`podcat:LendingCredit`](#lending--credit); the plastic card as a thing you own, and where it is kept → [`podcat:Things`](#things).
+- **Not here:** the bank that issued a debit card, and its accounts → [`podcat:BankingPayments`](#banking--payments); the lender that issued a credit card → [`podcat:LendingCredit`](#lending--credit); the plastic card as a thing you own, and where it is kept → [`podcat:Things`](#things); the logins you and your household share → [`podcat:Passwords`](#passwords).
 - **Notes:** A card's details often also live in its issuer's pod, claimed by the issuer; a member copies them here as their own claim, and the app offers to update every copy when the user changes one.
 
 ### Insurance
@@ -409,7 +409,8 @@ A home, apartment or other dwelling you own or rent.
 A firm that serves a home you own or rent.
 
 - **Holds:** One pod per firm, however many homes it serves, including the account held for each — landlords, property managers and rental companies; real estate brokers; electricity, gas, heating oil and propane suppliers; water and sewer; trash, recycling and sanitation; homeowners associations; and the people and firms who maintain it — contractors, plumbers and electricians, cleaners, lawn care and snow removal, pest control, and home warranty companies.
-- **Not here:** homeowners or renters insurance → [`podcat:HomeInsurance`](#home-insurance); a mortgage → [`podcat:Mortgages`](#mortgages).
+- **Not here:** homeowners or renters insurance → [`podcat:HomeInsurance`](#home-insurance); a mortgage → [`podcat:Mortgages`](#mortgages); the logins you and your household share, gathered in one place → [`podcat:Passwords`](#passwords).
+- **Notes:** The account held with a firm stays here; a copy of its login can sit in a [`podcat:Passwords`](#passwords) pod.
 
 ### Things
 
@@ -585,6 +586,8 @@ An individual trip being planned or taken.
 Travel providers you book with — airlines, hotels, rail and bus lines, car rental companies, cruise lines and travel agencies.
 
 - **Holds:** Including the loyalty program accounts and preferences held with each.
+- **Not here:** the logins you and your household share, gathered in one place → [`podcat:Passwords`](#passwords).
+- **Notes:** The account held with a firm stays here; a copy of its login can sit in a [`podcat:Passwords`](#passwords) pod.
 
 ### Interests
 
@@ -607,8 +610,9 @@ Food preferences, dietary restrictions, favorite restaurants, recipes and shoppi
 Sports, watched or played, and entertainment — movies, plays, jazz clubs.
 
 - **Holds:** Favorite teams and groups, venues, streaming services and ticketing; a team, league or club you or your child play in, and a carpool to a child's games or practices.
-- **Not here:** lessons and coaching → [`podcat:Education`](#education); other interests → [`podcat:HobbiesTopics`](#hobbies--topics).
+- **Not here:** lessons and coaching → [`podcat:Education`](#education); other interests → [`podcat:HobbiesTopics`](#hobbies--topics); the logins you and your household share, gathered in one place → [`podcat:Passwords`](#passwords).
 - **Rules:** [Whose life](#whose-life): a team, league or club goes in the player's pod space.
+- **Notes:** A streaming or ticketing account stays here; a copy of its login can sit in a [`podcat:Passwords`](#passwords) pod.
 
 ### Hobbies & Topics
 
@@ -643,7 +647,8 @@ Your own story and inner life.
 A catch-all for companies that provide you services or products and that no more specific category covers.
 
 - **Holds:** One pod per company, including the online account or subscription you hold with it — an email or cloud storage account, a mobile phone plan, a software subscription.
-- **Not here:** firms a more specific category covers, such as [`podcat:Money`](#money), [`podcat:Health`](#health) or [`podcat:Food`](#food); landlords, utilities and contractors → [`podcat:HomeProviders`](#home-providers); travel firms → [`podcat:TravelProviders`](#travel-providers); shops that service a vehicle → [`podcat:VehicleProviders`](#vehicle-providers); streaming services → [`podcat:SportsEntertainment`](#sports--entertainment); grocery and meal-delivery services → [`podcat:Food`](#food).
+- **Not here:** firms a more specific category covers, such as [`podcat:Money`](#money), [`podcat:Health`](#health) or [`podcat:Food`](#food); landlords, utilities and contractors → [`podcat:HomeProviders`](#home-providers); travel firms → [`podcat:TravelProviders`](#travel-providers); shops that service a vehicle → [`podcat:VehicleProviders`](#vehicle-providers); streaming services → [`podcat:SportsEntertainment`](#sports--entertainment); grocery and meal-delivery services → [`podcat:Food`](#food); the logins you and your household share, gathered in one place → [`podcat:Passwords`](#passwords).
+- **Notes:** The account held with a firm stays here; a copy of its login can sit in a [`podcat:Passwords`](#passwords) pod.
 
 ### ID Verification
 
@@ -652,6 +657,16 @@ A catch-all for companies that provide you services or products and that no more
 Companies that verify who you are, or one fact about you such as your age, and issue you a credential attesting to it.
 
 - **Holds:** Age-verification providers, identity-proofing services and other credential issuers. The pod holds the credentials a provider issued you, as files, alongside that provider as an `s:WebsiteService` member.
+
+### Passwords
+
+`podcat:Passwords` · Person › Companies › Passwords
+
+The logins and access codes you and your household share, gathered in one place.
+
+- **Holds:** One pod per household, shared with the people in it, or one per person — the logins for any company's online account, and the codes for doors, alarms, Wi-Fi networks and safes.
+- **Not here:** the company itself, and its own record of your account → that company's pod, such as [`podcat:Companies`](#companies), [`podcat:BankingPayments`](#banking--payments), [`podcat:HomeProviders`](#home-providers), [`podcat:TravelProviders`](#travel-providers) or [`podcat:SportsEntertainment`](#sports--entertainment); payment cards → [`podcat:PaymentCards`](#payment-cards).
+- **Notes:** A login often also lives in its company's pod; a member copies it here as their own claim, and the app offers to update every copy when the user changes one.
 
 ## Organizational Categories
 

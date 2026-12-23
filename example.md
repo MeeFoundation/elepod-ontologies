@@ -52,7 +52,7 @@ A category tag says what kind of thing a pod is about, never whose (see README's
 
 | Space | Root | Subject | Pods in it |
 |---|---|---|---|
-| Alice Walker (default) | `podcat:Person` | `:Self` | 30 pods, [*Sophia Walker*](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md>), [*Paula Arnold*](<example/pod-spaces/Alice Walker (default)/Paula Arnold/Paula Arnold.databook.md>), [*Acme*](<example/pod-spaces/Alice Walker (default)/Acme/Acme.databook.md>) and [*Ginger*](<example/pod-spaces/Alice Walker (default)/Ginger/Ginger.databook.md>) included |
+| Alice Walker (default) | `podcat:Person` | `:Self` | 31 pods, [*Sophia Walker*](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md>), [*Paula Arnold*](<example/pod-spaces/Alice Walker (default)/Paula Arnold/Paula Arnold.databook.md>), [*Acme*](<example/pod-spaces/Alice Walker (default)/Acme/Acme.databook.md>) and [*Ginger*](<example/pod-spaces/Alice Walker (default)/Ginger/Ginger.databook.md>) included |
 | Sophia Walker | `podcat:Person` | `:Sophia_Walker` | Sophia's Health, Jane Starostina, Appointment, Soccer Carpool |
 | Paula Arnold | `podcat:Person` | `:Paula_Arnold` | Honda, Ruth Alvarez |
 | Acme | `podcat:Organization` | `:Acme` | Alice Walker, Raj Patel, Lena Ortiz, ScooterZone |
@@ -80,7 +80,7 @@ Every one of Alice's pods is placed by README's [test](README.md#placing-pods-in
 - **Pods about another party's own life go in that party's space.** [*Sophia's Health*](<example/pod-spaces/Sophia Walker/Sophia's Health/Sophia's Health.databook.md>) holds Sophia's Health, [*Jane Starostina*](<example/pod-spaces/Sophia Walker/Jane Starostina/Jane Starostina.databook.md>) one of her Primary Care Physicians and [*Appointment*](<example/pod-spaces/Sophia Walker/Appointment/Appointment.databook.md>) one of her Medical Appointments, and [*Soccer Carpool*](<example/pod-spaces/Sophia Walker/Soccer Carpool/Soccer Carpool.databook.md>), the carpool to her soccer matches, is part of her Sports & Entertainment. [*Honda*](<example/pod-spaces/Paula Arnold/Honda/Honda.databook.md>) is Paula's Vehicles and [*Ruth Alvarez*](<example/pod-spaces/Paula Arnold/Ruth Alvarez/Ruth Alvarez.databook.md>) one of her Primary Care Physicians. [*Medical*](<example/pod-spaces/Ginger/Medical/Medical.databook.md>) and [*Untitled-1*](<example/pod-spaces/Ginger/Untitled-1/Untitled-1.databook.md>) are Ginger's medical care and his care & feeding. [*Sam Rivera*](<example/pod-spaces/ScooterZone/Sam Rivera/Sam Rivera.databook.md>) is one of ScooterZone's Employees, and [*RocketScooter*](<example/pod-spaces/ScooterZone/RocketScooter/RocketScooter.databook.md>), Acme's project for ScooterZone, is one of ScooterZone's Projects (org): the organization's work with a firm is part of that firm's account. Were Alice to record Sophia's Social Security number, it would join Sophia's pods, tagged `podcat:SSNs` (see [Taking Care of Sophia](#taking-care-of-sophia)).
 - **Who a pod is about does not decide.** [*Sophia Walker*](<example/pod-spaces/Alice Walker (default)/Sophia Walker/Sophia Walker.databook.md>) and [*Sophia's Health*](<example/pod-spaces/Sophia Walker/Sophia's Health/Sophia's Health.databook.md>) both have Sophia as their form topic, yet sit in different spaces. [*Marcus Bell*](<example/pod-spaces/Alice Walker (default)/Marcus Bell/Marcus Bell.databook.md>) is about Marcus but is one of Alice's own Primary Care Physicians, so it sits in her default space. And Alice's [*Alice Walker*](<example/pod-spaces/Acme/Alice Walker/Alice Walker.databook.md>) pod, about nobody but herself, is one of Acme's Employees, so it sits in Acme's space.
 - **Spaces only for lives Alice helps run.** She has spaces for her daughter, her mother, her cat, her employer and her employer's customer ScooterZone, the five parties whose own affairs she keeps pods about, ScooterZone's because she keeps pods about Acme's dealings with it beyond its relationship pod. Bob, Fred and Pebbles have relationship pods and no space, and need none: that Pebbles is Fred's daughter is no reason for a space for Fred.
-- **No untagged pods.** Every one of Alice's forty-five pods carries a category tag, so the rule's case for an untagged pod never arises.
+- **No untagged pods.** Every one of Alice's forty-six pods carries a category tag, so the rule's case for an untagged pod never arises.
 
 Run through README's [Placement Rules](README.md#the-placement-rules), the pods whose placement the possessive reading alone does not settle — those with more than one party, and those whose matter is a thing rather than a person — come out as follows. Alice is M throughout; "parties" and the "step" in the Matter column are as the Placement Rules define them.
 
@@ -108,11 +108,11 @@ The rule places pods, not claims, and Alice uses that latitude once: Paula is al
 
 ## Alice's Pods and Spaces
 
-Alice holds forty-five pods in all. Every one carries a category tag, and each sits in one of her pod spaces (see [Pod Spaces](#pod-spaces)). The sections below follow the taxonomy: the top-level categories of its Person, Pet and Organization branches, in the order README lists them, each taking the pods whose category tag falls beneath it, whichever space they sit in. A top-level category that none of Alice's pods falls under says so. [Pods Mentioned](#pods-mentioned) lists the pods in the same order.
+Alice holds forty-six pods in all. Every one carries a category tag, and each sits in one of her pod spaces (see [Pod Spaces](#pod-spaces)). The sections below follow the taxonomy: the top-level categories of its Person, Pet and Organization branches, in the order README lists them, each taking the pods whose category tag falls beneath it, whichever space they sit in. A top-level category that none of Alice's pods falls under says so. [Pods Mentioned](#pods-mentioned) lists the pods in the same order.
 
 ### Person Categories
 
-Thirty-six of Alice's pods carry a tag from the Person branch. Thirty sit in her default space, and the other six in her spaces for Sophia and for Paula, which are rooted at `podcat:Person` too.
+Thirty-seven of Alice's pods carry a tag from the Person branch. Thirty-one sit in her default space, and the other six in her spaces for Sophia and for Paula, which are rooted at `podcat:Person` too.
 
 #### Family
 
@@ -434,7 +434,7 @@ Its matter is the carpool, an arrangement, since the note, calendar and map make
 
 #### Companies
 
-Five pods fall under Companies: four tagged `podcat:Companies` itself, and one tagged `podcat:IdVerification`, which sits beneath it.
+Six pods fall under Companies: four tagged `podcat:Companies` itself, one tagged `podcat:IdVerification` and one tagged `podcat:Passwords`, both of which sit beneath it.
 
 ##### Service Providers
 
@@ -461,6 +461,14 @@ Alice's app also serves as her credential wallet, through the `pod:Browser` conn
 **Presenting.** Later, Alice signs up at facenook.com, a social network site, which asks for an age credential from any of a set of age-verification providers it trusts, PRIVO among them. No pod has a member for `facenook.com` either, so the app creates [Facenook](<example/pod-spaces/Alice Walker (default)/Facenook/Facenook.databook.md>). This time the classifier isn't confident what kind of company the site is, so it falls back to the broader category tag `podcat:Companies`. Its members are Alice ([graph 104](<example/pod-spaces/Alice Walker (default)/Facenook/Facenook.databook.md#graph-104>)) and `:Facenook_Site` ([graph 105](<example/pod-spaces/Alice Walker (default)/Facenook/Facenook.databook.md#graph-105>)). Unlike PRIVO, facenook.com takes no part in the pod, so Alice's app mints its member itself and Alice claims that entry. The new pod holds no suitable credential, so the app searches every pod for one from a trusted issuer, finds PRIVO's, copies it bit for bit into the [*Facenook*](<example/pod-spaces/Alice Walker (default)/Facenook/Facenook.databook.md>) pod as the same file, asserted in Alice's own tool graph and so claimed by her, and hands it through the extension to facenook.com.
 
 The Facenook pod carries one tool and, in Alice's copy, one connector. The tool is the form tool the Companies template declares, holding Alice's Facenook account ([graph 106](<example/pod-spaces/Alice Walker (default)/Facenook/Facenook.databook.md#graph-106>)), typed `sa:ServiceAccount` like the [*Google*](<example/pod-spaces/Alice Walker (default)/Google/Google.databook.md>), [*ATT*](<example/pod-spaces/Alice Walker (default)/ATT/ATT.databook.md>), and [*Arca*](<example/pod-spaces/Alice Walker (default)/Arca/Arca.databook.md>) accounts. The connector is a `pod:Browser`, which the Companies template does not declare: the app added it to Alice's copy during the presenting flow. The [*PRIVO*](<example/pod-spaces/Alice Walker (default)/PRIVO/PRIVO.databook.md>) pod, by contrast, carries no tool but its note, and in Alice's copy only the `pod:Browser` connector its template declares. Being connectors, neither would reach anyone Alice shared these pods with: the link is to the browser on her own device.
+
+##### Passwords
+
+Alice and Dave keep the logins they both need in one [*Passwords*](<example/pod-spaces/Alice Walker (default)/Passwords/Passwords.databook.md>) pod (`podcat:Passwords`), which Alice created and shared with him, as they keep their cards in *Payment Cards* (see [Payment Cards](#payment-cards)). Each has a member entry, [graph 157](<example/pod-spaces/Alice Walker (default)/Passwords/Passwords.databook.md#graph-157>) and [graph 158](<example/pod-spaces/Alice Walker (default)/Passwords/Passwords.databook.md#graph-158>). The pod's form tool, declared by the `podcat:Passwords` template, has the household's password list `:Walker_Passwords` as its topic, and each of them contributes one graph about it, which the app shows merged as one list.
+
+Alice's part, [graph 159](<example/pod-spaces/Alice Walker (default)/Passwords/Passwords.databook.md#graph-159>), holds three items. Her Google login is copied from her own *Google* pod (graph 73). She claims it there herself, so the copy records no origin, but Dave is not a member of that pod, so the app warned her first that the copy would show him the login. Here the login gains what a password manager keeps with it: a title, the email it is registered to, a second website, its one-time code secret, a security question, the date she last changed the password and a logo. The household's Netflix login exists only in this pod, with her profile PIN as a concealed custom field and a note. The home Wi-Fi is a `sa:AccessCode`, used at `:Alice_Home`. Dave's part, [graph 160](<example/pod-spaces/Alice Walker (default)/Passwords/Passwords.databook.md#graph-160>), holds his Google, Apple ID and Amazon logins, which exist only here; his Apple ID carries two security questions, and his Amazon login signs in with his phone number, so the email address it is registered to is a separate value.
+
+Each login's logo is a file of its graph, fetched once from the site's favicon so that only one device contacts the site; in the example each is a lettered placeholder.
 
 ### Pet Categories
 
@@ -580,7 +588,7 @@ None of Alice's pods falls under Finances.
 
 ## Pods Mentioned
 
-A summary of all forty-five pods under `example/pod-spaces/`, in the order [Alice's Pods and Spaces](#alices-pods-and-spaces) takes them: by branch, then by the top-level category each pod's category tag falls beneath. User tags and pod spaces are Alice's own and secret to her; a pod with no space noted sits in her default space.
+A summary of all forty-six pods under `example/pod-spaces/`, in the order [Alice's Pods and Spaces](#alices-pods-and-spaces) takes them: by branch, then by the top-level category each pod's category tag falls beneath. User tags and pod spaces are Alice's own and secret to her; a pod with no space noted sits in her default space.
 
 | Branch | Top-Level Category | Name | Pod DataBook | Subject(s) | Category Tag | Space | User Tags | Graphs |
 |---|---|---|---|---|---|---|---|---|
@@ -621,6 +629,7 @@ A summary of all forty-five pods under `example/pod-spaces/`, in the order [Alic
 | Person | Companies | Arca | [Arca.databook.md](<example/pod-spaces/Alice Walker (default)/Arca/Arca.databook.md>) {50} | Alice's Arca Account | `podcat:Companies` | — | — | 95, 96, 97 |
 | Person | Companies | PRIVO | [PRIVO.databook.md](<example/pod-spaces/Alice Walker (default)/PRIVO/PRIVO.databook.md>) {53} | Self, PRIVO's site | `podcat:IdVerification` | — | — | 102, 103 |
 | Person | Companies | Facenook | [Facenook.databook.md](<example/pod-spaces/Alice Walker (default)/Facenook/Facenook.databook.md>) {54} | Alice's Facenook Account | `podcat:Companies` | — | — | 104, 105, 106 |
+| Person | Companies | Passwords | [Passwords.databook.md](<example/pod-spaces/Alice Walker (default)/Passwords/Passwords.databook.md>) {70} | The Walker household's password list | `podcat:Passwords` | — | — | 157, 158, 159, 160 |
 | Pet | Pet Health | Medical | [Medical.databook.md](<example/pod-spaces/Ginger/Medical/Medical.databook.md>) {40} | Ginger | `podcat:PetMedications` | Ginger | "Ginger" | 32, 33, 57 |
 | Pet | Care & Feeding | Untitled-1 | [Untitled-1.databook.md](<example/pod-spaces/Ginger/Untitled-1/Untitled-1.databook.md>) {42} | Ginger | `podcat:PetCareAndFeeding` | Ginger | "Ginger" | 58, 59, 60 |
 | Organization | Customers | ScooterZone | [ScooterZone.databook.md](<example/pod-spaces/Acme/ScooterZone/ScooterZone.databook.md>) {63} | ScooterZone | `podcat:Customers` | Acme | "Acme" | 125, 126 |
@@ -746,6 +755,10 @@ Every graph in Alice's pods, grouped as [Pods Mentioned](#pods-mentioned) groups
 | Companies | 104 | [Facenook.databook.md](<example/pod-spaces/Alice Walker (default)/Facenook/Facenook.databook.md#graph-104>) {54} | `podcat:Companies` | `:Self` | `:Self` | The Facenook pod's own `:Self` member entry — carries her given name (required by `ContactInfoShape`, `pod:memberShape`) | [view](example/graphs/images/graph-104.png) |
 | Companies | 105 | [Facenook.databook.md](<example/pod-spaces/Alice Walker (default)/Facenook/Facenook.databook.md#graph-105>) {54} | `podcat:Companies` | `:Self` | `:Facenook_Site` | Facenook's website, a social network site, as a pod member — `:Facenook_Site`, typed `s:WebsiteService`, carrying `s:siteDomain "facenook.com"`; minted by Alice's app during the presenting flow and claimed by Alice | [view](example/graphs/images/graph-105.png) |
 | Companies | 106 | [Facenook.databook.md](<example/pod-spaces/Alice Walker (default)/Facenook/Facenook.databook.md#graph-106>) {54} | `podcat:Companies` | `:Self` | `:Alice_Facenook_Account` | Alice's basic claim about her Facenook account itself — service name, username, service URI, and password — backs the Facenook pod's form tool, whose `formTopic: ":Alice_Facenook_Account"` is the pod's derived subject; typed `sa:ServiceAccount`; holds the file `privo-age-credential.json`, Alice's copy of PRIVO's credential | [view](example/graphs/images/graph-106.png) |
+| Companies | 157 | [Passwords.databook.md](<example/pod-spaces/Alice Walker (default)/Passwords/Passwords.databook.md#graph-157>) {70} | `podcat:Passwords` | `:Self` | `:Self` | Alice's `member` entry — her given-name stub | [view](example/graphs/images/graph-157.png) |
+| Companies | 158 | [Passwords.databook.md](<example/pod-spaces/Alice Walker (default)/Passwords/Passwords.databook.md#graph-158>) {70} | `podcat:Passwords` | `:Dave` | `:Dave` | Dave's `member` entry — his given-name stub, claimed from his own instance | [view](example/graphs/images/graph-158.png) |
+| Companies | 159 | [Passwords.databook.md](<example/pod-spaces/Alice Walker (default)/Passwords/Passwords.databook.md#graph-159>) {70} | `podcat:Passwords` | `:Self` | `:Walker_Passwords` | Alice's part of the household's password list — her Google login, copied from graph 73 after the app's warning and enriched with a one-time code secret, security question and logo; the household Netflix login; the home Wi-Fi as an access code used at her home | [view](example/graphs/images/graph-159.png) |
+| Companies | 160 | [Passwords.databook.md](<example/pod-spaces/Alice Walker (default)/Passwords/Passwords.databook.md#graph-160>) {70} | `podcat:Passwords` | `:Dave` | `:Walker_Passwords` | Dave's part — his Google, Apple ID and Amazon logins, each with a logo | [view](example/graphs/images/graph-160.png) |
 
 ### Pet-Branch Pods
 
@@ -868,7 +881,7 @@ and `other/shacl/education-shacl.ttl` beside the Boston Hub Society shape, which
 schooling row through `:EducationRecordShape`.
 
 The two passes use **different base merges**. `pod-category-templates.ttl` is in the template pass's base but
-deliberately out of the pod pass's, so `pod-shacl`'s `:PodShape` can't fire on the 135
+deliberately out of the pod pass's, so `pod-shacl`'s `:PodShape` can't fire on the 136
 `ctpl:*TemplatePod` individuals — generic class-level content bound to no real person, and not what
 a pod-databook's own validation is about. Both bases are built once per run, not once per pod.
 

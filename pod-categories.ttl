@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.58.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.59.0> ;
     dc:date "2026-12-23"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -245,7 +245,8 @@ podcat:Companies rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "A catch-all for companies that provide you services or products and that no more specific category covers."@en ;
     skos:scopeNote """Holds: One pod per company, including the online account or subscription you hold with it — an email or cloud storage account, a mobile phone plan, a software subscription.
-Not here: firms a more specific category covers, such as podcat:Money, podcat:Health or podcat:Food; landlords, utilities and contractors → podcat:HomeProviders; travel firms → podcat:TravelProviders; shops that service a vehicle → podcat:VehicleProviders; streaming services → podcat:SportsEntertainment; grocery and meal-delivery services → podcat:Food."""@en .
+Not here: firms a more specific category covers, such as podcat:Money, podcat:Health or podcat:Food; landlords, utilities and contractors → podcat:HomeProviders; travel firms → podcat:TravelProviders; shops that service a vehicle → podcat:VehicleProviders; streaming services → podcat:SportsEntertainment; grocery and meal-delivery services → podcat:Food; the logins you and your household share, gathered in one place → podcat:Passwords.
+Notes: The account held with a firm stays here; a copy of its login can sit in a podcat:Passwords pod."""@en .
 
 podcat:IdVerification rdf:type skos:Concept ;
     skos:prefLabel "ID Verification"@en ;
@@ -253,6 +254,15 @@ podcat:IdVerification rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Companies that verify who you are, or one fact about you such as your age, and issue you a credential attesting to it."@en ;
     skos:scopeNote """Holds: Age-verification providers, identity-proofing services and other credential issuers. The pod holds the credentials a provider issued you, as files, alongside that provider as an s:WebsiteService member."""@en .
+
+podcat:Passwords rdf:type skos:Concept ;
+    skos:prefLabel "Passwords"@en ;
+    skos:broader podcat:Companies ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    skos:definition "The logins and access codes you and your household share, gathered in one place."@en ;
+    skos:scopeNote """Holds: One pod per household, shared with the people in it, or one per person — the logins for any company's online account, and the codes for doors, alarms, Wi-Fi networks and safes.
+Not here: the company itself, and its own record of your account → that company's pod, such as podcat:Companies, podcat:BankingPayments, podcat:HomeProviders, podcat:TravelProviders or podcat:SportsEntertainment; payment cards → podcat:PaymentCards.
+Notes: A login often also lives in its company's pod; a member copies it here as their own claim, and the app offers to update every copy when the user changes one."""@en .
 
 
 #################################################################
@@ -292,8 +302,8 @@ podcat:BankingPayments rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "A bank, credit union or payment service that holds your everyday money or moves it for you."@en ;
     skos:scopeNote """Holds: One pod per firm — checking and savings accounts, debit cards, and the payment and money-transfer services you use to pay for things or send money to family and friends.
-Not here: a credit card → podcat:LendingCredit; the cards you and your household carry, gathered in one place → podcat:PaymentCards.
-Notes: The bank's own record of a debit card stays here; a copy of it can sit in a podcat:PaymentCards pod."""@en .
+Not here: a credit card → podcat:LendingCredit; the cards you and your household carry, gathered in one place → podcat:PaymentCards; the logins you and your household share, gathered in one place → podcat:Passwords.
+Notes: The bank's own record of a debit card stays here; a copy of it can sit in a podcat:PaymentCards pod. Its online account stays here too; a copy of its login can sit in a podcat:Passwords pod."""@en .
 
 podcat:Investing rdf:type skos:Concept ;
     skos:prefLabel "Investing"@en ;
@@ -334,7 +344,7 @@ podcat:PaymentCards rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "The debit and credit cards you and your household carry, gathered in one place."@en ;
     skos:scopeNote """Holds: One pod per household, shared with the people in it, or one per person — each card's holder, issuer, number, expiration date and CVV, whatever bank or lender issued it.
-Not here: the bank that issued a debit card, and its accounts → podcat:BankingPayments; the lender that issued a credit card → podcat:LendingCredit; the plastic card as a thing you own, and where it is kept → podcat:Things.
+Not here: the bank that issued a debit card, and its accounts → podcat:BankingPayments; the lender that issued a credit card → podcat:LendingCredit; the plastic card as a thing you own, and where it is kept → podcat:Things; the logins you and your household share → podcat:Passwords.
 Notes: A card's details often also live in its issuer's pod, claimed by the issuer; a member copies them here as their own claim, and the app offers to update every copy when the user changes one."""@en .
 
 podcat:Insurance rdf:type skos:Concept ;
@@ -649,7 +659,8 @@ podcat:HomeProviders rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "A firm that serves a home you own or rent."@en ;
     skos:scopeNote """Holds: One pod per firm, however many homes it serves, including the account held for each — landlords, property managers and rental companies; real estate brokers; electricity, gas, heating oil and propane suppliers; water and sewer; trash, recycling and sanitation; homeowners associations; and the people and firms who maintain it — contractors, plumbers and electricians, cleaners, lawn care and snow removal, pest control, and home warranty companies.
-Not here: homeowners or renters insurance → podcat:HomeInsurance; a mortgage → podcat:Mortgages."""@en .
+Not here: homeowners or renters insurance → podcat:HomeInsurance; a mortgage → podcat:Mortgages; the logins you and your household share, gathered in one place → podcat:Passwords.
+Notes: The account held with a firm stays here; a copy of its login can sit in a podcat:Passwords pod."""@en .
 
 #################################################################
 #    podcat:Projects and narrower concepts
@@ -706,7 +717,9 @@ podcat:TravelProviders rdf:type skos:Concept ;
     skos:broader podcat:Travel ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Travel providers you book with — airlines, hotels, rail and bus lines, car rental companies, cruise lines and travel agencies."@en ;
-    skos:scopeNote """Holds: Including the loyalty program accounts and preferences held with each."""@en .
+    skos:scopeNote """Holds: Including the loyalty program accounts and preferences held with each.
+Not here: the logins you and your household share, gathered in one place → podcat:Passwords.
+Notes: The account held with a firm stays here; a copy of its login can sit in a podcat:Passwords pod."""@en .
 
 #################################################################
 #    podcat:Food
@@ -742,8 +755,9 @@ podcat:SportsEntertainment rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Sports, watched or played, and entertainment — movies, plays, jazz clubs."@en ;
     skos:scopeNote """Holds: Favorite teams and groups, venues, streaming services and ticketing; a team, league or club you or your child play in, and a carpool to a child's games or practices.
-Not here: lessons and coaching → podcat:Education; other interests → podcat:HobbiesTopics.
-Rules: Whose life: a team, league or club goes in the player's pod space."""@en .
+Not here: lessons and coaching → podcat:Education; other interests → podcat:HobbiesTopics; the logins you and your household share, gathered in one place → podcat:Passwords.
+Rules: Whose life: a team, league or club goes in the player's pod space.
+Notes: A streaming or ticketing account stays here; a copy of its login can sit in a podcat:Passwords pod."""@en .
 
 #################################################################
 #    Pet concepts

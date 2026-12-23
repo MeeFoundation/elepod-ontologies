@@ -4,7 +4,7 @@
 
 ## What this lists
 
-Every property and every class Elepod can write into a pod or reads to run tag search: each term declared in Elepod's own ontologies, and each term from an upper or standard ontology that a SHACL shape names, that `persona.ttl`'s usage profile lists, that the app writes for the user (TTL-10's exemptions), that an example graph uses, or that the category scheme is built from. The documentation annotation properties (`p:usesCCOProperty` and its siblings) and the OWL, RDFS and SHACL schema vocabulary the ontology files themselves are written in are left out, and so are the [DASH](https://datashapes.org/forms.html) form annotations on the shapes (`dash:editor` and its editors), which say how a form field's value comes to exist and are never written into a pod. 258 properties and 155 classes in all.
+Every property and every class Elepod can write into a pod or reads to run tag search: each term declared in Elepod's own ontologies, and each term from an upper or standard ontology that a SHACL shape names, that `persona.ttl`'s usage profile lists, that the app writes for the user (TTL-10's exemptions), that an example graph uses, or that the category scheme is built from. The documentation annotation properties (`p:usesCCOProperty` and its siblings) and the OWL, RDFS and SHACL schema vocabulary the ontology files themselves are written in are left out, and so are the [DASH](https://datashapes.org/forms.html) form annotations on the shapes (`dash:editor` and its editors), which say how a form field's value comes to exist and are never written into a pod. 273 properties and 159 classes in all.
 
 **Used as** says how a term gets into a pod. For a property:
 
@@ -247,26 +247,41 @@ Prefixes: `obo:` = `http://purl.obolibrary.org/obo/`, `cco:` = `https://w3id.org
 
 | Property | Label | Used as |
 |---|---|---|
+| `sa:answer` | answer | form field |
+| `sa:code` | code | form field |
+| `sa:concealed` | concealed | form field |
+| `sa:customField` | custom field | form field |
+| `sa:email` | email | form field |
+| `sa:fieldLabel` | field label | form field |
+| `sa:fieldValue` | field value | form field |
 | `sa:hasPassword` | has password | form field |
+| `sa:includesLogin` | includes login | form field |
+| `sa:logo` | logo | form field |
 | `sa:loyaltyProgramID` | loyalty program ID | form field |
+| `sa:otpSecret` | one-time code secret | form field |
+| `sa:passwordChanged` | password changed | form field |
+| `sa:question` | question | form field |
+| `sa:securityQuestion` | security question | form field |
+| `sa:title` | title | form field |
+| `sa:usedAt` | used at | form field |
 
 #### Sources — `other/sources.ttl`
 
 | Property | Label | Used as |
 |---|---|---|
-| `sources:addedAt` | added at | written by app |
+| `sources:addedAt` | added at | form field; written by app |
 | `sources:authoritativeSource` | authoritative source | written by app |
-| `sources:byteSize` | byte size | written by app |
+| `sources:byteSize` | byte size | form field; written by app |
 | `sources:confidence` | confidence | written by app |
-| `sources:contentHash` | content hash | written by app |
+| `sources:contentHash` | content hash | form field; written by app |
 | `sources:derivedBy` | derived by | written by app |
 | `sources:extractedAt` | extracted at | written by app |
 | `sources:extractedBy` | extracted by | written by app |
 | `sources:extractedFrom` | extracted from | written by app |
-| `sources:extractedText` | extracted text | written by app |
+| `sources:extractedText` | extracted text | form field; written by app |
 | `sources:extractionMethod` | extraction method | written by app |
-| `sources:fileName` | file name | written by app |
-| `sources:mediaType` | media type | written by app |
+| `sources:fileName` | file name | form field; written by app |
+| `sources:mediaType` | media type | form field; written by app |
 
 #### Vehicles — `other/vehicles.ttl`
 
@@ -602,7 +617,11 @@ No file in the repo declares these: `project_files/` holds no module that define
 
 | Class | Label | Used as |
 |---|---|---|
-| `sa:ServiceAccount` | Service Account | example graph; form target |
+| `sa:AccessCode` | Access Code | example graph; field value; form target |
+| `sa:CustomField` | Custom Field | example graph; field value |
+| `sa:PasswordList` | Password List | example graph; form target |
+| `sa:SecurityQuestion` | Security Question | example graph; field value |
+| `sa:ServiceAccount` | Service Account | example graph; field value; form target |
 
 #### Sources — `other/sources.ttl`
 
@@ -610,7 +629,7 @@ No file in the repo declares these: `project_files/` holds no module that define
 |---|---|---|
 | `sources:Document` | Document | example graph; shape constraint |
 | `sources:Extraction` | Extraction | example graph; shape constraint |
-| `sources:Image` | Image | example graph; shape constraint |
+| `sources:Image` | Image | example graph; field value |
 | `sources:SourceItem` | Source Item | shape constraint |
 | `sources:TextBlob` | Text Blob | shape constraint |
 | `sources:Video` | Video | shape constraint |

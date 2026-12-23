@@ -1,0 +1,102 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nformTopic: :Walker_Passwords\nshape: ['sashapes:PasswordListShape', 'sashapes:ServiceAccountShape', 'sashapes:AccessCodeShape']"]:::meta
+    end
+
+    nd6c5817bb2d5[":Alice_Google_Account\n(ServiceAccount)"]
+    n88f031b22743("Google — Alice"):::lit
+    n5d9dbd33f7ac("Google"):::lit
+    na23ee303fdc9("awalker@gmail.com"):::lit
+    n7c46fd9e47dd("awalker@gmail.com"):::lit
+    na207fb6b4505("Alice#Google2026!"):::lit
+    n92f7f9c1db06("https://myaccount.google.com"):::lit
+    nc2e90b4efbc9("https://accounts.google.com/signin"):::lit
+    n4103ad6c73ac("otpauth://totp/Google:awalker%40gmail.com?secret=JBSWY3DPEHPK3PXP&issuer=Google"):::lit
+    n4d19e82030c1("2026-03-14"):::lit
+    n29586c8b921b{"SecurityQuestion"}
+    nb1b75bb41c21("What was the name of your first pet?"):::lit
+    n349912d6bfa1("Biscuit"):::lit
+    n00dd52c3a981[":Alice_Google_Logo\n(Image)"]
+    n152c8915d872("alice-google-logo.png"):::lit
+    n347184ac7b6a("image/png"):::lit
+    n3685e29e1b64("1097"):::lit
+    n2917c9d96549("2026-12-23T09:12:00-08:00"):::lit
+    n1f24f364768d[":Alice_Home\n(ResidentialFacility)"]
+    n8ca8daf09588[":Self\n(Person)"]:::person
+    n0d3a603122d9[":Walker_Netflix_Account\n(ServiceAccount)"]
+    n9278ee651084[":Walker_Home_WiFi\n(AccessCode)"]
+    n4ebc590bf9cd("Home Wi-Fi (WalkerNet)"):::lit
+    n312b94007eb5("paradise-pines-2025"):::lit
+    n61026dd29c06{"CustomField"}
+    n3f3ba120d6c1("Guest network"):::lit
+    nc678f7c92b9c("WalkerNet-Guest / welcome-to-paradise"):::lit
+    ne8f21db89e82("Netflix"):::lit
+    nb4211d46fd45("Netflix"):::lit
+    nb5bdea13a312("walkers.home@gmail.com"):::lit
+    n48b2748fdf5e("walkers.home@gmail.com"):::lit
+    n3ff92a1f03d0("Popcorn-Friday-42"):::lit
+    n404e8d8dfa6f("https://www.netflix.com"):::lit
+    nbc3ef2734a7f{"CustomField"}
+    n1becad6a704b("Profile PIN (Alice)"):::lit
+    n6e2bada45f6e("4821"):::lit
+    n3c257eb5049c("true"):::lit
+    n4906f19432bb("Standard plan, billed to the Citi debit card."):::lit
+    n003c232ab537[":Walker_Netflix_Logo\n(Image)"]
+    n434e71c934ce("netflix-logo.png"):::lit
+    n6014747def40("image/png"):::lit
+    n60e3dd6c99e7("701"):::lit
+    n4be3acd21dd7("2026-12-23T09:15:00-08:00"):::lit
+    n0559919217f1[":Walker_Passwords\n(PasswordList)"]
+
+    nd6c5817bb2d5 -->|"title"| n88f031b22743
+    nd6c5817bb2d5 -->|"serviceName"| n5d9dbd33f7ac
+    nd6c5817bb2d5 -->|"userHandle"| na23ee303fdc9
+    nd6c5817bb2d5 -->|"email"| n7c46fd9e47dd
+    nd6c5817bb2d5 -->|"hasPassword"| na207fb6b4505
+    nd6c5817bb2d5 -->|"serviceURI"| n92f7f9c1db06
+    nd6c5817bb2d5 -->|"serviceURI"| nc2e90b4efbc9
+    nd6c5817bb2d5 -->|"otpSecret"| n4103ad6c73ac
+    nd6c5817bb2d5 -->|"passwordChanged"| n4d19e82030c1
+    nd6c5817bb2d5 -->|"securityQuestion"| n29586c8b921b
+    n29586c8b921b -->|"question"| nb1b75bb41c21
+    n29586c8b921b -->|"answer"| n349912d6bfa1
+    nd6c5817bb2d5 -->|"logo"| n00dd52c3a981
+    n00dd52c3a981 -->|"fileName"| n152c8915d872
+    n00dd52c3a981 -->|"mediaType"| n347184ac7b6a
+    n00dd52c3a981 -->|"byteSize"| n3685e29e1b64
+    n00dd52c3a981 -->|"addedAt"| n2917c9d96549
+    n8ca8daf09588 -->|"holdsUserAccount"| nd6c5817bb2d5
+    n8ca8daf09588 -->|"holdsUserAccount"| n0d3a603122d9
+    n9278ee651084 -->|"title"| n4ebc590bf9cd
+    n9278ee651084 -->|"code"| n312b94007eb5
+    n9278ee651084 -->|"usedAt"| n1f24f364768d
+    n9278ee651084 -->|"customField"| n61026dd29c06
+    n61026dd29c06 -->|"fieldLabel"| n3f3ba120d6c1
+    n61026dd29c06 -->|"fieldValue"| nc678f7c92b9c
+    n0d3a603122d9 -->|"title"| ne8f21db89e82
+    n0d3a603122d9 -->|"serviceName"| nb4211d46fd45
+    n0d3a603122d9 -->|"userHandle"| nb5bdea13a312
+    n0d3a603122d9 -->|"email"| n48b2748fdf5e
+    n0d3a603122d9 -->|"hasPassword"| n3ff92a1f03d0
+    n0d3a603122d9 -->|"serviceURI"| n404e8d8dfa6f
+    n0d3a603122d9 -->|"customField"| nbc3ef2734a7f
+    nbc3ef2734a7f -->|"fieldLabel"| n1becad6a704b
+    nbc3ef2734a7f -->|"fieldValue"| n6e2bada45f6e
+    nbc3ef2734a7f -->|"concealed"| n3c257eb5049c
+    n0d3a603122d9 -->|"ont00001917"| n4906f19432bb
+    n0d3a603122d9 -->|"logo"| n003c232ab537
+    n003c232ab537 -->|"fileName"| n434e71c934ce
+    n003c232ab537 -->|"mediaType"| n6014747def40
+    n003c232ab537 -->|"byteSize"| n60e3dd6c99e7
+    n003c232ab537 -->|"addedAt"| n4be3acd21dd7
+    n0559919217f1 -->|"includesLogin"| nd6c5817bb2d5
+    n0559919217f1 -->|"includesLogin"| n0d3a603122d9
+    n0559919217f1 -->|"includesLogin"| n9278ee651084

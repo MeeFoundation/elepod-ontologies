@@ -1,0 +1,105 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Dave\nformTopic: :Walker_Passwords\nshape: ['sashapes:PasswordListShape', 'sashapes:ServiceAccountShape']"]:::meta
+    end
+
+    n09f1bbfc1b91[":Dave\n(Person)"]:::person
+    n08680f85e96b[":Dave_Google_Account\n(ServiceAccount)"]
+    n0b168b3cdee1[":Dave_Apple_ID\n(ServiceAccount)"]
+    n3d02d0ea3da8[":Dave_Amazon_Account\n(ServiceAccount)"]
+    nbbd8b4c1f09e("Amazon"):::lit
+    n654d5120d57c("Amazon"):::lit
+    nd8d4d029dd33("+15305550188"):::lit
+    ne2c38d81a5e9("dwalker@gmail.com"):::lit
+    nf70a3932094b("Prime-Time-1988"):::lit
+    nb9732c707715("https://www.amazon.com"):::lit
+    n39c56506a329("2025-11-02"):::lit
+    ned5c283582ad[":Dave_Amazon_Logo\n(Image)"]
+    ncbacd6381989("amazon-logo.png"):::lit
+    n988e756f5b35("image/png"):::lit
+    n2f3585f2e2c5("820"):::lit
+    nb7a830c205b2("2026-12-23T19:45:00-08:00"):::lit
+    n69eb7f0cd801("Apple ID"):::lit
+    n3439d940798b("Apple"):::lit
+    nc7fea715a27d("dave.walker@icloud.com"):::lit
+    ncbc85fce96e9("dave.walker@icloud.com"):::lit
+    nd8020d67ee52("Orchard!Paradise7"):::lit
+    n168a6481113f("https://account.apple.com"):::lit
+    nfc2dfe3b680d{"SecurityQuestion"}
+    nba65bb5896b8("In what city did your parents meet?"):::lit
+    n2d9d8693a4a1("Chico"):::lit
+    ne7ea612184b4{"SecurityQuestion"}
+    n01ce6125f052("What was the model of your first car?"):::lit
+    n42784b817800("Corolla"):::lit
+    nbbd7865cd804[":Dave_Apple_Logo\n(Image)"]
+    n3709c4f83333("apple-id-logo.png"):::lit
+    nac2b11c75831("image/png"):::lit
+    n562321ad923a("879"):::lit
+    n4698de6f2202("2026-12-23T19:42:00-08:00"):::lit
+    n2087c9ae1233("Google — Dave"):::lit
+    nf0c8d3531049("Google"):::lit
+    ne5d1735ccf56("dwalker@gmail.com"):::lit
+    ne54398afa189("dwalker@gmail.com"):::lit
+    n2003f23d6688("Trail&Bike-2026"):::lit
+    n59bdb8efffb8("https://myaccount.google.com"):::lit
+    n8d5db4857341[":Dave_Google_Logo\n(Image)"]
+    nc29baa8a6de3("dave-google-logo.png"):::lit
+    nf0553c6ef5ff("image/png"):::lit
+    ned89d7e5565e("1097"):::lit
+    nbae8daad3870("2026-12-23T19:40:00-08:00"):::lit
+    n0559919217f1[":Walker_Passwords\n(PasswordList)"]
+
+    n09f1bbfc1b91 -->|"holdsUserAccount"| n08680f85e96b
+    n09f1bbfc1b91 -->|"holdsUserAccount"| n0b168b3cdee1
+    n09f1bbfc1b91 -->|"holdsUserAccount"| n3d02d0ea3da8
+    n3d02d0ea3da8 -->|"title"| nbbd8b4c1f09e
+    n3d02d0ea3da8 -->|"serviceName"| n654d5120d57c
+    n3d02d0ea3da8 -->|"userHandle"| nd8d4d029dd33
+    n3d02d0ea3da8 -->|"email"| ne2c38d81a5e9
+    n3d02d0ea3da8 -->|"hasPassword"| nf70a3932094b
+    n3d02d0ea3da8 -->|"serviceURI"| nb9732c707715
+    n3d02d0ea3da8 -->|"passwordChanged"| n39c56506a329
+    n3d02d0ea3da8 -->|"logo"| ned5c283582ad
+    ned5c283582ad -->|"fileName"| ncbacd6381989
+    ned5c283582ad -->|"mediaType"| n988e756f5b35
+    ned5c283582ad -->|"byteSize"| n2f3585f2e2c5
+    ned5c283582ad -->|"addedAt"| nb7a830c205b2
+    n0b168b3cdee1 -->|"title"| n69eb7f0cd801
+    n0b168b3cdee1 -->|"serviceName"| n3439d940798b
+    n0b168b3cdee1 -->|"userHandle"| nc7fea715a27d
+    n0b168b3cdee1 -->|"email"| ncbc85fce96e9
+    n0b168b3cdee1 -->|"hasPassword"| nd8020d67ee52
+    n0b168b3cdee1 -->|"serviceURI"| n168a6481113f
+    n0b168b3cdee1 -->|"securityQuestion"| nfc2dfe3b680d
+    nfc2dfe3b680d -->|"question"| nba65bb5896b8
+    nfc2dfe3b680d -->|"answer"| n2d9d8693a4a1
+    n0b168b3cdee1 -->|"securityQuestion"| ne7ea612184b4
+    ne7ea612184b4 -->|"question"| n01ce6125f052
+    ne7ea612184b4 -->|"answer"| n42784b817800
+    n0b168b3cdee1 -->|"logo"| nbbd7865cd804
+    nbbd7865cd804 -->|"fileName"| n3709c4f83333
+    nbbd7865cd804 -->|"mediaType"| nac2b11c75831
+    nbbd7865cd804 -->|"byteSize"| n562321ad923a
+    nbbd7865cd804 -->|"addedAt"| n4698de6f2202
+    n08680f85e96b -->|"title"| n2087c9ae1233
+    n08680f85e96b -->|"serviceName"| nf0c8d3531049
+    n08680f85e96b -->|"userHandle"| ne5d1735ccf56
+    n08680f85e96b -->|"email"| ne54398afa189
+    n08680f85e96b -->|"hasPassword"| n2003f23d6688
+    n08680f85e96b -->|"serviceURI"| n59bdb8efffb8
+    n08680f85e96b -->|"logo"| n8d5db4857341
+    n8d5db4857341 -->|"fileName"| nc29baa8a6de3
+    n8d5db4857341 -->|"mediaType"| nf0553c6ef5ff
+    n8d5db4857341 -->|"byteSize"| ned89d7e5565e
+    n8d5db4857341 -->|"addedAt"| nbae8daad3870
+    n0559919217f1 -->|"includesLogin"| n08680f85e96b
+    n0559919217f1 -->|"includesLogin"| n0b168b3cdee1
+    n0559919217f1 -->|"includesLogin"| n3d02d0ea3da8

@@ -230,6 +230,57 @@ The external ontologies reused above, and one deliberately not used:
 
 `other/shacl/medical-shacl.ttl` runs against individual graphs (the template pass), selected the same `pod:shape`-driven way as every other per-template shape. A graph whose form carries two shapes, as the form on a pod tagged Medical Appointments does, is checked against each. See [Validation](example.md#validation).
 
+## Service Accounts Ontology
+
+The Service Accounts ontology (`other/service-accounts.ttl`) is a small `other/` peer ontology for things a person merely *has* rather than *is*: the online accounts they hold, the codes that open things at places they use, and the list of both a household keeps together. `persona.ttl` adds no link into it, since CCO's *holds user account* (`cco:ent00000045`) already links a `p:Person` to each account they hold.
+
+A login usually appears in two kinds of pod. It is held with a company, so it sits in that company's pod: `podcat:Companies`, `podcat:BankingPayments`, `podcat:HomeProviders` and `podcat:TravelProviders` each declare a form with `sashapes:ServiceAccountShape`. A household's everyday collection of logins sits in one `podcat:Passwords` pod, shared with the people in it, whose form's topic is a `sa:PasswordList`. Each member contributes their own graph about the one list, adding the logins and codes they hold, and the app shows the graphs merged as one list. A login in that list may exist only there, or be a copy of one in the company's pod. A copied value is the copying member's own claim, and it carries `prov:wasDerivedFrom` naming the graph where another party claimed it, unless the member claimed it themselves. A copy into a pod whose other members never received it is made only after the app's warning (see elepod-app's [Copying Content Between Pods](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#copying-content-between-pods)).
+
+A login carries what a good password manager keeps with it. Its logo is fetched once, from the favicon of its first website, and stored as a file of the graph, so that one device contacts the site rather than every member's. A value marked concealed is hidden until asked for, like a password, but every member who holds the login receives it.
+
+Throughout this section, `sa:` is the doc alias for the file's real Turtle prefix `serviceaccounts:` (`http://mee.foundation/ontologies/service-accounts#`).
+
+### Service-Account-Related Classes and Properties
+
+**Classes:**
+
+- `sa:ServiceAccount` — a login for an online account, always multi-typed alongside CCO's Online Service Account (`cco:ent00000033`), whose own properties carry its service name (`cco:ent00000034`), username (`cco:ent00000035`) and websites (`cco:ent00000036`, one per website). An independent template type label class, asserted via `rdf:type` directly on the account individual and targeted directly by its own SHACL shape.
+- `sa:AccessCode` — a code or password that opens something at a place rather than an online account: a door or gate code, an alarm code, a Wi-Fi network's password, a safe's combination. It has no username, email or website.
+- `sa:PasswordList` — the logins and access codes a person or household keeps together, whatever the services or places they belong to: the topic of the form `podcat:Passwords`'s template declares.
+- `sa:CustomField` — an extra labelled value kept with a login or access code: a PIN, an account number, a recovery code.
+- `sa:SecurityQuestion` — a question an online account asks to confirm its holder, with the answer they gave.
+
+**Properties of a login (`sa:ServiceAccount`):**
+
+- `sa:hasPassword` — the password. Required, exactly one.
+- `sa:title` — the holder's own name for the login (e.g. "Google — Dave"), which the app defaults to the service name; it is what tells two logins with one service apart. At most one. Also used on an access code.
+- `sa:email` — the email address the account is registered to, where its notices and recovery messages go. Distinct from the username, since many accounts sign in with a handle or a phone number. At most one.
+- `sa:logo` — the image the login is shown with, a `sources:Image` asserted in the same graph (see [Sources Ontology](#sources-ontology)). At most one.
+- `sa:otpSecret` — the authenticator key from which the app generates the login's time-based one-time codes, as an `otpauth://` URI. At most one.
+- `sa:passwordChanged` — when the password was last changed, an `xsd:date`, from which the app can warn of an old password. At most one.
+- `sa:securityQuestion` — a `sa:SecurityQuestion`, carrying one `sa:question` and one `sa:answer`. Repeat for each.
+- `sa:loyaltyProgramID` — the holder's membership number in the provider's loyalty program (e.g. a Hilton Honors number), distinct from the username. At most one.
+- Notes, as a CCO note (`cco:ent00000048`) the login is described by (`cco:ont00001917`), the same pattern Contact Info's Remarks use. Repeat for each.
+
+**Properties of a login or an access code:**
+
+- `sa:usedAt` — a place where it is used: a home whose Wi-Fi it joins, a building whose door it opens. A Container, Site or Residential Facility named by IRI, picked from existing places or created on the spot (`pshapes:PlaceShape`). Repeat for each place.
+- `sa:customField` — a `sa:CustomField`, carrying one `sa:fieldLabel`, one `sa:fieldValue` and optionally `sa:concealed` (`xsd:boolean`, absent meaning false). Repeat for each.
+
+**Other properties:**
+
+- `sa:code` — an access code's code itself, a string. Required, exactly one.
+- `sa:includesLogin` — links a `sa:PasswordList` to a `sa:ServiceAccount` or `sa:AccessCode` in it. Repeat for each.
+
+### Service Accounts Ontology Files
+
+- **`other/service-accounts.ttl`** — Defines the classes and properties above. Carries no `owl:imports`.
+- **`other/shacl/service-accounts-shacl.ttl`** — `:ServiceAccountShape` requires exactly one username and one password, and caps the title, email (of the form name@domain), service name, logo, one-time code secret (an `otpauth://` URI), password-changed date and loyalty program ID at one each; websites, notes, places, custom fields and security questions repeat. `:AccessCodeShape` requires exactly one code and caps the title at one. Custom fields and security questions are validated through `:CustomFieldShape` (one label, one value) and `:SecurityQuestionShape` (one question, one answer). `:PasswordListShape` requires nothing, since each member's graph about the list is validated on its own, and requires every item in it to be a login or an access code. A logo's and a place's own fields are validated in the pod pass, by `other/shacl/sources-shacl.ttl` and by `pshapes:PlaceShape`.
+
+### Service Accounts Ontology Validation
+
+`other/shacl/service-accounts-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked login in a company's pod, see [example.md](example.md#service-providers); for a household's shared password list, see [example.md](example.md#passwords).
+
 ## Banking Ontology
 
 The Banking ontology (`other/banking.ttl`) is a small `other/` peer ontology for things a person merely *has* rather than *is*: their payment cards, the checking account a debit card draws on, and the list of cards a household keeps together. `persona.ttl` holds only the thin link into it, `p:hasBankAccount`; a person is linked to each card they hold by CCO's *has payment card* (`cco:ent00000073`).

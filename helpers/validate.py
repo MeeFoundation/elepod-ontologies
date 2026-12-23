@@ -163,6 +163,8 @@ SHAPE_TO_FILE = {
     "AppointmentShape":      "other/shacl/medical-shacl.ttl",
     "CareSummaryShape":      "other/shacl/medical-shacl.ttl",
     "ServiceAccountShape":           "other/shacl/service-accounts-shacl.ttl",
+    "AccessCodeShape":               "other/shacl/service-accounts-shacl.ttl",
+    "PasswordListShape":             "other/shacl/service-accounts-shacl.ttl",
     "ResidenceShape":                "other/shacl/residences-shacl.ttl",
     "ItineraryShape":                "other/shacl/itineraries-shacl.ttl",
     "PrimaryCarePhysicianShape":     "shacl/persona-shacl.ttl",
