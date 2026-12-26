@@ -1,10 +1,14 @@
 # Pod Categories
 
-This file details every category in the taxonomy the app ships with, `pod-categories.ttl`. [README.md](README.md#pod-categories) lists the same categories as a tree, one sentence each, and explains what a category is and the rules that keep the taxonomy small; this file is where to drill in.
+This document describes the pod categories that ship with Elepod, a free, open-source application under development at The Mee Foundation. The app holds the user's information in **pods**, places to keep and collaborate on what concerns one thing: a relative, a passport, a bank, a trip. Pods do not nest. To find them again, the member who holds a pod tags it with zero or more categories (`pod:categoryTag`), freely added and removed. Each category is a concept in a SKOS concept scheme, `podcat:PodCategoryScheme`, defined in `pod-categories.ttl`.
+
+Every pod also sits in one **pod space**, the life it belongs to: the user's own, or that of another person, an organization or a pet they keep information for. The scheme has one top concept for each kind of life, `podcat:Person`, `podcat:Organization` and `podcat:Pet`, and a pod's category tags all fall beneath the top concept its space is rooted at. The hierarchy is what makes search broaden: searching for a category also finds every pod tagged with a category beneath it. Two **qualifiers**, Former and Deceased, sit beneath no top concept and apply to a pod whatever else it is tagged with. A pod tagged with no category is shown as Custom.
+
+Each of the four sections below opens with its categories as an outline, one sentence apiece, and then gives each category's details. The design behind the taxonomy is explained in the [Elepod Ontologies README](https://github.com/MeeFoundation/elepod-ontologies/blob/main/README.md#pod-categories).
 
 ## Reading an Entry
 
-Each entry gives the concept's IRI and its place in the tree, then the one-sentence summary README shows, which is the concept's `skos:definition`. Up to four details follow, which together are its `skos:scopeNote`:
+Each entry gives the concept's IRI and its place in the tree, then the one-sentence summary its section's outline shows, which is the concept's `skos:definition`. Up to four details follow, which together are its `skos:scopeNote`:
 
 - **Holds**: the unit one pod holds, and what goes in it.
 - **Not here**: what belongs to another category instead, and which one. Where two categories could take the same pod, each names the other here, and the two agree on which one holds it.
@@ -17,11 +21,11 @@ A shared rule applies to every category it fits, whether or not the entry cites 
 
 ### One pod per unit
 
-An entry's **Holds** names the unit one pod holds — a policy, a loan, a vehicle, a firm. One pod covers however many things that unit covers: one policy pod covers every vehicle or home it insures, and one bank pod every account and card held there. A unit spanning two kinds carries both tags. See [What makes a category](README.md#pod-categories) in README.md.
+An entry's **Holds** names the unit one pod holds — a policy, a loan, a vehicle, a firm. One pod covers however many things that unit covers: one policy pod covers every vehicle or home it insures, and one bank pod every account and card held there. A unit spanning two kinds carries both tags. See [What makes a category](https://github.com/MeeFoundation/elepod-ontologies/blob/main/README.md#pod-categories) in README.md.
 
 ### Firm pod
 
-A firm the organization deals with — a customer, prospect, supplier, partner, analyst firm, media outlet or law firm — has one relationship pod in the organization's space, tagged with what the firm is to the organization and holding what the firm is: its name, size, website and anything else its form records. That pod stays there once the firm has a pod space of its own. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the firm once you keep any such pod, where its people are tagged with what they are to the firm, usually `podcat:Employees`. Until then, its people are members of its relationship pod or are named in its content. A person who works alone, or at a firm the organization keeps no pod for, has a pod of their own in the firm's category. See [Placing Pods in Spaces](README.md#placing-pods-in-spaces) in README.md.
+A firm the organization deals with — a customer, prospect, supplier, partner, analyst firm, media outlet or law firm — has one relationship pod in the organization's space, tagged with what the firm is to the organization and holding what the firm is: its name, size, website and anything else its form records. That pod stays there once the firm has a pod space of its own. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the firm once you keep any such pod, where its people are tagged with what they are to the firm, usually `podcat:Employees`. Until then, its people are members of its relationship pod or are named in its content. A person who works alone, or at a firm the organization keeps no pod for, has a pod of their own in the firm's category. See [Placing Pods in Spaces](https://github.com/MeeFoundation/elepod-ontologies/blob/main/README.md#placing-pods-in-spaces) in README.md.
 
 ### Ended → Former
 
@@ -37,13 +41,89 @@ A relative's pod carries Family tags only, even when the relative is also a frie
 
 ### Whose life
 
-A pod goes in the pod space of the party whose life it is part of, whoever it is about: a child's school in the child's space, a caregiver in the space of the person cared for, a pet's medical care in the pet's space. A pod that serves several parties' lives, such as one policy covering several pets, sits in one of their spaces, chosen by the user. See [Placing Pods in Spaces](README.md#placing-pods-in-spaces) and [The Placement Rules](README.md#the-placement-rules) in README.md.
+A pod goes in the pod space of the party whose life it is part of, whoever it is about: a child's school in the child's space, a caregiver in the space of the person cared for, a pet's medical care in the pet's space. A pod that serves several parties' lives, such as one policy covering several pets, sits in one of their spaces, chosen by the user. See [Placing Pods in Spaces](https://github.com/MeeFoundation/elepod-ontologies/blob/main/README.md#placing-pods-in-spaces) and [The Placement Rules](https://github.com/MeeFoundation/elepod-ontologies/blob/main/README.md#the-placement-rules) in README.md.
 
 ### Known through work
 
-A person known through work is placed by the reach of the working relationship. Someone never met is kept beside the organization that captured them, tagged `podcat:Contacts` or named in a firm's pod; someone met within one organizational setting has a pod in that setting's space, tagged with what they are there; and someone whose working relationship spans more than one setting is a colleague, with a `podcat:Colleagues` pod in your default space. See [Placing Pods in Spaces](README.md#placing-pods-in-spaces) in README.md.
+A person known through work is placed by the reach of the working relationship. Someone never met is kept beside the organization that captured them, tagged `podcat:Contacts` or named in a firm's pod; someone met within one organizational setting has a pod in that setting's space, tagged with what they are there; and someone whose working relationship spans more than one setting is a colleague, with a `podcat:Colleagues` pod in your default space. See [Placing Pods in Spaces](https://github.com/MeeFoundation/elepod-ontologies/blob/main/README.md#placing-pods-in-spaces) in README.md.
 
 ## Personal Categories
+
+`podcat:Person` categories organize the information about one person's life, in a pod space rooted at `podcat:Person` — the user's own default space, and one for each other person whose life the user keeps, such as a child or an aging parent. A pod tagged with the bare top concept holds what concerns the person in general. The categories are grouped into fourteen areas, each a concept directly beneath `podcat:Person`, so that a person choosing a tag scans one short list first. That life includes the person's relationships: the people, groups, organizations and pets in it are tagged from the Family, Community, Work and Companies areas, and every other area covers an aspect of the life itself — health, money, home, identity documents and the like.
+
+1. **[Family](#family)** — your relatives, the pets you count among them, and the people who care for your family.
+    - **[Immediate Family](#immediate-family)** — your closest living relatives — parents, siblings, spouses or partners, and children.
+    - **[Extended Family](#extended-family)** — relatives outside your immediate family — grandparents, aunts, uncles, cousins, nieces and nephews.
+    - **[In-Laws / Step-Family](#in-laws--step-family)** — relatives gained through marriage or legal guardianship — a spouse's parents and siblings, or children from a previous relationship.
+    - **[Pets](#pets)** — a pet in your life, counted as part of your family.
+    - **[Caregivers](#caregivers)** — a person or service that cares for someone in your family.
+1. **[Community](#community)** — the people and groups in your life outside your family.
+    - **[Friends & Others](#friends--others)** — people you know socially who are not family — friends, acquaintances, neighbors and other connections.
+    - **[Colleagues](#colleagues)** — people whose working relationship with you is your own, spanning more than one organizational setting.
+    - **[Groups](#groups)** — a catch-all for clubs, charities, faith groups and other groups no more specific category covers.
+1. **[Health](#health)** — your health across every kind of care, fitness, nutrition and mental health included.
+    - **[Medical](#medical)** — medical care, as opposed to dental or vision care.
+        - **[Medical History](#medical-history)** — past diagnoses, conditions, surgeries and treatments.
+        - **[Medical Insurance](#medical-insurance)** — a medical insurance policy.
+        - **[Medical Providers](#medical-providers)** — medical providers and practices you see for care — a clinic, a hospital, an urgent care center.
+            - **[Primary Care Physicians](#primary-care-physicians)** — your primary care doctor, the physician you see first for checkups, referrals and everyday health concerns.
+            - **[Specialists](#specialists)** — a medical specialist you see for one kind of condition.
+        - **[Medical Appointments](#medical-appointments)** — a medical appointment, with the information the provider needs to arrange it.
+    - **[Dental](#dental)** — dental care.
+    - **[Vision](#vision)** — vision and eye care.
+    - **[Fitness](#fitness)** — general fitness and preventive physical health.
+    - **[Nutrition](#nutrition)** — nutrition care from a nutritionist or dietitian.
+    - **[Mental Health](#mental-health)** — mental and behavioral health care.
+    - **[Physical Therapy](#physical-therapy)** — physical therapy and rehabilitative care.
+1. **[Emergency](#emergency)** — what a household and the people who help it need in an emergency.
+1. **[Money](#money)** — your personal finances — bookkeeping, banking, payment cards, investing, borrowing, insurance, financial advice and taxes.
+    - **[Bookkeeping](#bookkeeping)** — budgeting, expense tracking, income, debts, IOUs and savings goals.
+    - **[Banking & Payments](#banking--payments)** — a bank, credit union or payment service that holds your everyday money or moves it for you.
+    - **[Investing](#investing)** — a firm that holds your investments so your money can grow toward goals like buying a home or retiring.
+    - **[Lending & Credit](#lending--credit)** — a lender you borrow from — credit cards, personal loans and student loans.
+        - **[Auto Loans](#auto-loans)** — a loan taken out to buy a vehicle.
+        - **[Mortgages](#mortgages)** — a loan secured by a home — a purchase mortgage, a refinance or a home equity loan.
+    - **[Payment Cards](#payment-cards)** — the debit and credit cards you and your household carry, gathered in one place.
+    - **[Insurance](#insurance)** — an insurance policy that protects you and your family against financial loss, such as life, disability or umbrella insurance.
+        - **[Auto Insurance](#auto-insurance)** — a vehicle insurance policy.
+        - **[Home Insurance](#home-insurance)** — a homeowners, condo or renters insurance policy.
+    - **[Advisory](#advisory)** — a person or firm who advises you on your money.
+    - **[Taxes](#taxes)** — your tax returns and records.
+1. **[Home & Belongings](#home--belongings)** — where you live and what you own — your homes, the firms that serve them, and your possessions.
+    - **[Homes](#homes)** — a home, apartment or other dwelling you own or rent.
+        - **[Home Providers](#home-providers)** — a firm that serves a home you own or rent.
+    - **[Things](#things)** — your personal possessions, and the cards and documents you carry.
+1. **[Vehicles](#vehicles)** — a vehicle you own and maintain.
+    - **[Vehicle Providers](#vehicle-providers)** — firms and shops that keep a vehicle on the road — roadside assistance, dealerships, accessory vendors and repair shops.
+1. **[Work](#work)** — your professional life — your roles, your employer and your working history.
+    - **[Projects](#projects)** — your involvement in a specific project or initiative at work.
+1. **[Education](#education)** — your educational history and ongoing learning.
+1. **[IDs & Legal](#ids--legal)** — your official identity and legal affairs — government-issued documents and identifiers, benefits and civic matters, and your wills, contracts and lawyers.
+    - **[Social Security Numbers](#social-security-numbers)** — a Social Security number issued by the federal Social Security Administration.
+    - **[Passports](#passports)** — a passport issued by the Department of State.
+    - **[Birth Certificates](#birth-certificates)** — a birth certificate issued by a state agency that issues and holds these records.
+    - **[Driver's Licenses](#drivers-licenses)** — a driver's license issued by a state agency that issues and holds these records.
+    - **[Marriage Licenses](#marriage-licenses)** — a marriage license, and the certificate it becomes once the marriage is solemnized and recorded, issued under state law.
+    - **[Government](#government)** — your dealings with government agencies that no more specific category covers.
+    - **[Legal](#legal)** — legal matters, contracts, agreements, trusts and wills, and the lawyers and law firms you work with.
+1. **[Occasions](#occasions)** — taking part in, or your relationship to, a specific occasion or gathering.
+    - **[Holidays](#holidays)** — a holiday celebrated or observed — New Year's, Christmas, Ramadan, Diwali, Hanukkah, Lunar New Year, Thanksgiving and the like.
+    - **[Birthdays](#birthdays)** — a birthday celebration, your own or someone else's.
+    - **[Anniversaries](#anniversaries)** — a wedding, relationship or other anniversary being marked.
+    - **[Weddings](#weddings)** — a wedding you are part of or attending.
+    - **[Funerals](#funerals)** — a funeral, memorial or wake you are part of or attending.
+1. **[Travel](#travel)** — travel plans, trips and related information.
+    - **[Trips](#trips)** — an individual trip being planned or taken.
+    - **[Travel Providers](#travel-providers)** — travel providers you book with — airlines, hotels, rail and bus lines, car rental companies, cruise lines and travel agencies.
+1. **[Interests](#interests)** — what you enjoy and what you are like — food, sports and entertainment, hobbies and topics, your personality and your life story.
+    - **[Food](#food)** — food preferences, dietary restrictions, favorite restaurants, recipes and shopping lists, and the grocery and meal-delivery services you use.
+    - **[Sports & Entertainment](#sports--entertainment)** — sports, watched or played, and entertainment — movies, plays, jazz clubs.
+    - **[Hobbies & Topics](#hobbies--topics)** — a hobby, pastime or topic that interests or inspires you.
+    - **[Personality](#personality)** — self-assessments of personality, temperament or social style — Myers-Briggs (MBTI), Big Five, DISC, Enneagram and the like.
+    - **[Life Story](#life-story)** — your own story and inner life.
+1. **[Companies](#companies)** — a catch-all for companies that provide you services or products and that no more specific category covers.
+    - **[ID Verification](#id-verification)** — companies that verify who you are, or one fact about you such as your age, and issue you a credential attesting to it.
+    - **[Passwords](#passwords)** — the logins and access codes you and your household share, gathered in one place.
 
 ### Person
 
@@ -670,6 +750,45 @@ The logins and access codes you and your household share, gathered in one place.
 
 ## Organizational Categories
 
+`podcat:Organization` categories organize the information about one organization's life, in a pod space rooted at `podcat:Organization` — one space per organization the user keeps, such as an employer or a firm the employer works with (see [Placing Pods in Spaces](https://github.com/MeeFoundation/elepod-ontologies/blob/main/README.md#placing-pods-in-spaces)). That life includes the user's own role within it: the user appears in the organization's space as one of its people, tagged Employees (or Direct Reports or Managers) like anyone else who works there, and a pod tagged with the bare top concept holds the organization's own profile. A pod about the organization itself, in the user's own space, is tagged from the Person branch instead — Work, Groups or Companies.
+
+1. **[Customers](#customers)** — the organization's customers.
+1. **[Sales & Marketing](#sales--marketing)** — sales and marketing activities, campaigns and related organizations.
+    - **[Prospects & Opportunities](#prospects--opportunities)** — a firm the organization hopes to sell to, or a specific deal it is pursuing.
+    - **[Contacts](#contacts)** — the people the organization's sales and marketing reach — leads, people met at events and trade shows, inbound inquiries and mailing-list subscribers.
+    - **[Analysts](#analysts)** — the industry analysts the organization briefs, and the firms they work for.
+    - **[Journalists](#journalists)** — the journalists and media outlets that cover the organization.
+    - **[Market Research](#market-research)** — the organization's research into its markets, customers and competitors.
+1. **[Products & Services](#products--services)** — a specific product or service the organization offers.
+    - **[Research](#research)** — research behind the organization's products or services.
+    - **[Development](#development)** — development of the organization's products or services.
+1. **[Partners](#partners)** — firms the organization works with as peers rather than buys from.
+1. **[Employees](#employees)** — the organization's employees.
+    - **[Direct Reports](#direct-reports)** — employees who report directly to a specific manager or role within the organization.
+    - **[Managers](#managers)** — the manager or managers a specific employee or role reports to within the organization.
+    - **[Candidates](#candidates)** — job applicants and recruits — résumés, interview notes and offers.
+1. **[Consultants](#consultants)** — consultants the organization engages.
+1. **[Advisors](#advisors)** — individuals who advise the organization in a non-employee capacity.
+1. **[Directors](#directors)** — members of the organization's Board of Directors.
+1. **[KB](#kb)** — the organization's knowledge bases — internal documentation, how-tos, policies and reference material.
+1. **[Projects (org)](#projects-org)** — the organization's time-bound efforts, in any function.
+1. **[Programs](#programs)** — the organization's continuing initiatives, with an ongoing purpose and no planned end.
+1. **[Meetings](#meetings)** — face-to-face or online meetings, internal or with clients and customers.
+1. **[Events](#events)** — external events people travel to, or larger-scale gatherings — conferences, webinars, town halls and the like.
+    - **[Conferences](#conferences)** — a conference or professional gathering.
+1. **[Suppliers](#suppliers)** — companies that supply goods or services to the organization, including its landlords and utilities.
+1. **[Legal (org)](#legal-org)** — the organization's contracts and agreements, intellectual property such as patents and trademarks, and disputes and litigation.
+    - **[Law Firms](#law-firms)** — the law firms and individual lawyers the organization engages as outside counsel.
+1. **[Government (org)](#government-org)** — the organization's dealings with government — business registrations, licenses and permits, and regulatory filings.
+1. **[Finances](#finances)** — corporate finance — banking, investors, fundraising, lending, insurance, financial advice and taxes.
+    - **[Banking & Payments (org)](#banking--payments-org)** — firms that help the organization store, access, move and invest its cash.
+    - **[Investors](#investors)** — the parties that invest in the organization.
+    - **[Fundraising](#fundraising)** — the organization's efforts to raise money.
+    - **[Lending & Credit (org)](#lending--credit-org)** — banks and specialized companies that lend for specific purposes, and card issuers that give employees a card for travel and related expenses.
+    - **[Insurance (org)](#insurance-org)** — firms that protect the organization from risks.
+    - **[Advisory (org)](#advisory-org)** — financial planners, outsourced CFO consultants, accountants, bookkeepers and tax preparers.
+    - **[Taxes (org)](#taxes-org)** — the organization's tax filings and records.
+
 ### Organization
 
 `podcat:Organization` · Organization
@@ -985,6 +1104,32 @@ The organization's tax filings and records.
 
 ## Pet Categories
 
+`podcat:Pet` categories organize the information about one pet's life, in a pod space rooted at `podcat:Pet` — one space per pet. That life is the pet's alone: its health, care, providers, records, belongings and travel, and a pod tagged with the bare top concept holds the pet's own profile. A pod about the pet itself, in the user's own space, is tagged `podcat:Pets` from the Person branch instead.
+
+1. **[Pet Health](#pet-health)** — a pet's health — its medical care and the insurance that pays for it.
+    - **[Pet Medical](#pet-medical)** — a pet's medical care.
+        - **[Veterinarians](#veterinarians)** — veterinary practices and providers a pet sees for care.
+        - **[Vet Visits](#vet-visits)** — appointments with a veterinarian, and the record of each visit — reason, findings and follow-up.
+        - **[Medications](#medications)** — medicines a pet takes, with dosage, schedule and refill details.
+        - **[Vaccinations](#vaccinations)** — a pet's vaccination history and certificates, such as a rabies certificate, and when each booster is due.
+        - **[Devices](#devices)** — medical devices and supplies used in a pet's care — syringes, nebulizers, injection solutions.
+    - **[Pet Insurance](#pet-insurance)** — a pet health insurance policy.
+1. **[Care & Feeding](#care--feeding)** — day-to-day instructions for someone else to take care of a pet, summarized in one place.
+    - **[Diet](#diet)** — what a pet eats — food brands and where to buy them, portions, feeding schedule, treats and dietary restrictions.
+    - **[Grooming](#grooming)** — grooming routines — bathing, brushing, nail trimming and dental care.
+    - **[Exercise](#exercise)** — walks, play and other exercise a pet needs, and when.
+1. **[Care Providers](#care-providers)** — people and businesses who look after a pet, other than for medical care.
+    - **[Sitters & Walkers](#sitters--walkers)** — pet sitters and dog walkers.
+    - **[Boarding](#boarding)** — kennels and other boarding facilities that keep a pet while its owner is away.
+    - **[Groomers](#groomers)** — groomers and grooming salons.
+    - **[Trainers](#trainers)** — trainers and behaviorists, and the classes a pet attends.
+1. **[Records](#records)** — official and identifying records about a pet.
+    - **[Registrations](#registrations)** — a pet's license or registration with a city or county, and its license tag.
+    - **[Microchips](#microchips)** — a pet's microchip number and the registry it is enrolled with.
+    - **[Adoption & Pedigree](#adoption--pedigree)** — where a pet came from — adoption papers, breeder, purchase records and pedigree.
+1. **[Pet Things](#pet-things)** — a pet's belongings and supplies — crate, carrier, bed, collar and toys.
+1. **[Pet Travel](#pet-travel)** — traveling with a pet — pet passport, health certificates for travel, and airline or hotel pet rules.
+
 ### Pet
 
 `podcat:Pet` · Pet
@@ -1166,6 +1311,11 @@ Traveling with a pet — pet passport, health certificates for travel, and airli
 - **Not here:** the vaccination certificates travel requires → [`podcat:PetVaccinations`](#vaccinations); where a pet stays when it does not travel → [`podcat:PetBoarding`](#boarding).
 
 ## Qualifier Categories
+
+A **qualifier** is a category that sits under no other concept and applies to a pod whatever else it is tagged with. Some distinctions cut across the whole taxonomy rather than through one branch of it: anything a user keeps a pod about can stop being current, and any person or pet in their life can die. Giving each category its own narrower concept for that would mint one identical concept, with one identical empty template, beneath every category that needs it. A qualifier is the one concept instead. Every qualifier is a `skos:Concept` in `podcat:PodCategoryScheme` with no `skos:broader`, and a member of the `podcat:Qualifiers` collection (a `skos:Collection`), which is what marks it as one.
+
+1. **[Former](#former)** — a pod about a relationship or a standing thing that has ended.
+1. **[Deceased](#deceased)** — a pod about a person or pet who has died.
 
 ### Former
 

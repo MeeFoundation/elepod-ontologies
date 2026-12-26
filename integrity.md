@@ -1335,11 +1335,12 @@ sys.exit(1 if errors else 0)
 
 If a violation is found: for **13a**, the position belongs in the map graph its own subject claims; if that party is not a member, or has no `pod:Location` connector of their own, the position has no place in the pod at all. For **13b**, keep the latest fix and drop the rest. For **13c**, move the position into the claimant's map graph on the pod's map.
 
-**TTL-14 — every category is described by `skos:definition` and `skos:scopeNote`, and the docs say the same**: A category concept carries its one-sentence summary as `skos:definition` and its details (what one pod holds, which category takes what it does not, the rules it follows) as `skos:scopeNote`, and never an `rdfs:comment`. README.md's category trees show each summary and [categories.md](categories.md) shows each summary with its details, so the three must agree. The docs are authoritative: the `sync-category-docs` skill rewrites the `.ttl` to match them. This is not expressible in SHACL, since it reads Markdown alongside the triples. It verifies:
+**TTL-14 — every category is described by `skos:definition` and `skos:scopeNote`, and the docs say the same**: A category concept carries its one-sentence summary as `skos:definition` and its details (what one pod holds, which category takes what it does not, the rules it follows) as `skos:scopeNote`, and never an `rdfs:comment`. README.md's category trees show each summary, and [categories.md](categories.md) carries a copy of each tree as the outline opening its section and then shows each summary with its details, so all of them must agree. categories.md is meant to be shared on its own, so its links into README.md are absolute GitHub URLs. The docs are authoritative: the `sync-category-docs` skill rewrites the `.ttl` to match them. This is not expressible in SHACL, since it reads Markdown alongside the triples. It verifies:
 
 - **14a** — every `skos:Concept` in `pod-categories.ttl` and in every `pod-category-ext/` bundle has exactly one `skos:definition`@en, at most one `skos:scopeNote`@en, and no `rdfs:comment`;
 - **14b** — `categories.md` has exactly one entry per concept in `podcat:PodCategoryScheme`, headed by its `skos:prefLabel`. The entry's summary equals the concept's `skos:definition`, and its Holds / Not here / Rules / Notes lines, with links and backticks removed, equal its `skos:scopeNote` line for line. Every `#` link in the file resolves to a heading;
 - **14c** — README.md's category trees list every concept except the three top concepts, each linked to its `categories.md` entry, with a summary equal to its `skos:definition`.
+- **14d** — each of `categories.md`'s four outlines (Personal, Organizational, Pet, Qualifier) equals README.md's tree of the same name line for line, once README's `categories.md#` links are reduced to `#`; and every link to README.md in `categories.md` is an absolute `https://github.com/MeeFoundation/elepod-ontologies/blob/main/README.md#…` URL.
 
 Run:
 
@@ -1409,6 +1410,21 @@ for m in re.finditer(r'^\s*(?:1\.|-) \*\*\[([^\]]+)\]\(categories\.md#([^)]+)\)\
         fail.append(f'14c README {label}: summary differs from skos:definition')
 for k in sorted(concepts - seen - {'Person', 'Organization', 'Pet'}):
     fail.append(f'14c README: podcat:{k} missing from the category trees')
+
+# 14d: categories.md's outlines copy README's trees; its README links are absolute
+def outline(text, name, end):
+    sec = text[text.index(name):]
+    sec = sec[:sec.index(end, len(name))]
+    return [l for l in sec.split('\n') if re.match(r'\s*(?:1\.|-) \*\*\[', l)]
+for n in ['Personal', 'Organizational', 'Pet', 'Qualifier']:
+    r = [l.replace('](categories.md#', '](#') for l in outline(readme, f'### {n} Categories\n', '\n### ')]
+    c = outline(md, f'## {n} Categories\n', '\n### ')
+    if r != c:
+        diff = next((f'{a!r} != {b!r}' for a, b in zip(r, c) if a != b), f'{len(r)} README lines, {len(c)} categories.md lines')
+        fail.append(f'14d categories.md {n} outline differs from README: {diff}')
+for l in re.findall(r'\]\(([^)]*README\.md[^)]*)\)', md):
+    if not l.startswith('https://github.com/MeeFoundation/elepod-ontologies/blob/main/README.md'):
+        fail.append(f'14d categories.md: relative README link {l}')
 
 for f in fail: print(f)
 print(f'{len(fail)} failure(s)' if fail else 'TTL-14 PASS: every category is described by skos:definition and skos:scopeNote, matching README and categories.md.')

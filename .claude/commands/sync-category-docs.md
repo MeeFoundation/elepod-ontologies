@@ -2,13 +2,13 @@
 description: Reconcile pod-categories.ttl's skos:definition/skos:scopeNote for every category against README.md's category trees and categories.md (the docs are authoritative)
 ---
 
-Reconcile `pod-categories.ttl` with the category documentation. Every category concept is described in three places, which must agree:
+Reconcile `pod-categories.ttl` with the category documentation. Every category concept is described in the following places, which must agree:
 
 - **README.md**'s Personal, Organizational, Pet and Qualifier Categories trees give each concept's one-sentence summary, its name linked to its entry in `categories.md`. The three top concepts appear only as section introductions.
-- **categories.md** gives, for every concept including the top concepts, the same summary, followed by up to four detail lines: **Holds**, **Not here**, **Rules**, **Notes**.
+- **categories.md** opens each of its Personal, Organizational, Pet and Qualifier sections with a copy of README's tree of the same name, its links pointing within categories.md instead, so that the file stands alone. It then gives, for every concept including the top concepts, the same summary, followed by up to four detail lines: **Holds**, **Not here**, **Rules**, **Notes**.
 - **pod-categories.ttl** carries the summary as `skos:definition` and the detail lines as `skos:scopeNote`, one `Label: text` line per field in the same order, with Markdown links reduced to their text and backticks removed. A concept carries no `rdfs:comment`.
 
-**The docs are authoritative.** This is a one-directional sync, from the docs to `pod-categories.ttl`. When README's summary and categories.md's summary disagree, stop and report it rather than choosing one.
+**The docs are authoritative.** This is a one-directional sync, from the docs to `pod-categories.ttl`. When README's summary and categories.md's summary disagree, stop and report it rather than choosing one. When a summary changes, it changes in README's tree, categories.md's outline and categories.md's entry together; TTL-14's 14d fails if the two outlines drift apart.
 
 ## Scope
 
