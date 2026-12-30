@@ -1,0 +1,75 @@
+flowchart TD
+    classDef person fill:#fffacd,stroke:#aaa,color:#333
+    classDef org    fill:#cce5ff,stroke:#aaa,color:#333
+    classDef service fill:#e6e6e6,stroke:#aaa,color:#333
+    classDef lit    fill:none,stroke:none,font-style:italic,color:#2a7a2a
+    classDef meta   fill:#f5f5ff,stroke:#9999cc,color:#333
+    classDef origin fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#555
+
+    subgraph ctx["Graph"]
+        direction LR
+        ctx_meta["claimant: :Self\nformTopic: :Alice_Travel_Plans\nshape: ['itineraryshapes:TravelPlansShape', 'itineraryshapes:TravelSegmentShape']"]:::meta
+    end
+
+    nd0fe03d41dd2[":Alice_Boston_Flight_Home\n(TravelSegment)"]
+    n1dcc86a7e4ce("flight"):::lit
+    n3372a261b847("2027-02-11T17:30:00-05:00"):::lit
+    n1cb601ff40be("2027-02-11T21:05:00-08:00"):::lit
+    n6165fa2534f8("BOS"):::lit
+    nd48f5322bbb6("SMF"):::lit
+    nfc1275515c9e{"OrganizationMention"}
+    nb938a24d822d("JetBlue"):::lit
+    n6df62d12c93a("B6 489"):::lit
+    n97490251defe("QKZT4M"):::lit
+    n097941a8cf73[":Alice_Boston_Flight_Out\n(TravelSegment)"]
+    n53de4c668fc1("flight"):::lit
+    n6bad643c0249("2027-02-08T07:15:00-08:00"):::lit
+    n322936ce64bb("2027-02-08T15:52:00-05:00"):::lit
+    nac0800dde7e8("SMF"):::lit
+    n5c3bd15f6ce1("BOS"):::lit
+    n27e87dc5c756{"OrganizationMention"}
+    n533995b4b6d9("JetBlue"):::lit
+    n76c8e2690ca9("B6 488"):::lit
+    n0f0cf4c6649c("QKZT4M"):::lit
+    nb49f379642dc[":Alice_Boston_Hotel\n(TravelSegment)"]
+    n74acba7e0074("lodging"):::lit
+    n351e3956a660("2027-02-08T16:00:00-05:00"):::lit
+    nf36f17d283f2("2027-02-11T11:00:00-05:00"):::lit
+    nbf84bf18a940("Hilton Boston Back Bay, 40 Dalton St, Boston, MA"):::lit
+    nc6122f12ea2e{"OrganizationMention"}
+    n5608461c667e("Hilton"):::lit
+    n4a98c045e321("3184402917"):::lit
+    nc456f244db8f[":Alice_Travel_Plans\n(TravelPlans)"]
+    n8ca8daf09588[":Self\n(Person)"]:::person
+    n76788a7207cf[":Kyoto_Trip_2027\n(Itinerary)"]
+
+    nd0fe03d41dd2 -->|"segmentKind"| n1dcc86a7e4ce
+    nd0fe03d41dd2 -->|"startsAt"| n3372a261b847
+    nd0fe03d41dd2 -->|"endsAt"| n1cb601ff40be
+    nd0fe03d41dd2 -->|"origin"| n6165fa2534f8
+    nd0fe03d41dd2 -->|"destination"| nd48f5322bbb6
+    nd0fe03d41dd2 -->|"provider"| nfc1275515c9e
+    nfc1275515c9e -->|"nameAsWritten"| nb938a24d822d
+    nd0fe03d41dd2 -->|"serviceNumber"| n6df62d12c93a
+    nd0fe03d41dd2 -->|"confirmationCode"| n97490251defe
+    n097941a8cf73 -->|"segmentKind"| n53de4c668fc1
+    n097941a8cf73 -->|"startsAt"| n6bad643c0249
+    n097941a8cf73 -->|"endsAt"| n322936ce64bb
+    n097941a8cf73 -->|"origin"| nac0800dde7e8
+    n097941a8cf73 -->|"destination"| n5c3bd15f6ce1
+    n097941a8cf73 -->|"provider"| n27e87dc5c756
+    n27e87dc5c756 -->|"nameAsWritten"| n533995b4b6d9
+    n097941a8cf73 -->|"serviceNumber"| n76c8e2690ca9
+    n097941a8cf73 -->|"confirmationCode"| n0f0cf4c6649c
+    nb49f379642dc -->|"segmentKind"| n74acba7e0074
+    nb49f379642dc -->|"startsAt"| n351e3956a660
+    nb49f379642dc -->|"endsAt"| nf36f17d283f2
+    nb49f379642dc -->|"destination"| nbf84bf18a940
+    nb49f379642dc -->|"provider"| nc6122f12ea2e
+    nc6122f12ea2e -->|"nameAsWritten"| n5608461c667e
+    nb49f379642dc -->|"confirmationCode"| n4a98c045e321
+    nc456f244db8f -->|"traveler"| n8ca8daf09588
+    nc456f244db8f -->|"includesTrip"| n76788a7207cf
+    nc456f244db8f -->|"includesSegment"| n097941a8cf73
+    nc456f244db8f -->|"includesSegment"| nb49f379642dc
+    nc456f244db8f -->|"includesSegment"| nd0fe03d41dd2

@@ -60,7 +60,7 @@ A person known through work is placed by the reach of the working relationship. 
 1. **[Community](#community)** — the people and groups in your life outside your family.
     - **[Friends & Others](#friends--others)** — people you know socially who are not family — friends, acquaintances, neighbors and other connections.
     - **[Colleagues](#colleagues)** — people whose working relationship with you is your own, spanning more than one organizational setting.
-    - **[Groups](#groups)** — a catch-all for clubs, charities, faith groups and other groups no more specific category covers.
+    - **[Groups](#groups)** — a catch-all for clubs, charities, faith groups, support groups and other groups no more specific category covers.
 1. **[Health](#health)** — your health across every kind of care, fitness, nutrition and mental health included.
     - **[Medical](#medical)** — medical care, as opposed to dental or vision care.
         - **[Medical History](#medical-history)** — past diagnoses, conditions, surgeries and treatments.
@@ -73,7 +73,7 @@ A person known through work is placed by the reach of the working relationship. 
     - **[Vision](#vision)** — vision and eye care.
     - **[Fitness](#fitness)** — general fitness and preventive physical health.
     - **[Nutrition](#nutrition)** — nutrition care from a nutritionist or dietitian.
-    - **[Mental Health](#mental-health)** — mental and behavioral health care.
+    - **[Mental Health](#mental-health)** — care from a therapist, counselor, psychiatrist or treatment program.
     - **[Physical Therapy](#physical-therapy)** — physical therapy and rehabilitative care.
 1. **[Emergency](#emergency)** — what a household and the people who help it need in an emergency.
 1. **[Money](#money)** — your personal finances — bookkeeping, banking, payment cards, investing, borrowing, insurance, financial advice and taxes.
@@ -113,6 +113,7 @@ A person known through work is placed by the reach of the working relationship. 
     - **[Weddings](#weddings)** — a wedding you are part of or attending.
     - **[Funerals](#funerals)** — a funeral, memorial or wake you are part of or attending.
 1. **[Travel](#travel)** — travel plans, trips and related information.
+    - **[Travel Plans](#travel-plans)** — a person's running travel schedule — every trip they are planning or taking, in one place.
     - **[Trips](#trips)** — an individual trip being planned or taken.
     - **[Travel Providers](#travel-providers)** — travel providers you book with — airlines, hotels, rail and bus lines, car rental companies, cruise lines and travel agencies.
 1. **[Interests](#interests)** — what you enjoy and what you are like — food, sports and entertainment, hobbies and topics, your personality and your life story.
@@ -190,7 +191,7 @@ A person or service that cares for someone in your family.
 
 The people and groups in your life outside your family.
 
-- **Holds:** Friends, neighbors and acquaintances, colleagues whose working relationship with you is your own, and the clubs, charities, faith groups and other groups you belong to.
+- **Holds:** Friends, neighbors and acquaintances, colleagues whose working relationship with you is your own, and the clubs, charities, faith groups, support groups and other groups you belong to.
 - **Not here:** relatives → [`podcat:Family`](#family); your employer and your own working life → [`podcat:Work`](#work).
 
 ### Friends & Others
@@ -216,9 +217,10 @@ People whose working relationship with you is your own, spanning more than one o
 
 `podcat:Groups` · Person › Community › Groups
 
-A catch-all for clubs, charities, faith groups and other groups no more specific category covers.
+A catch-all for clubs, charities, faith groups, support groups and other groups no more specific category covers.
 
-- **Not here:** groups a more specific category covers, such as [`podcat:SportsEntertainment`](#sports--entertainment) or [`podcat:Food`](#food).
+- **Holds:** One pod per group. A support group is a peer-led or mutual-help group or program, such as one for recovery from addiction, for grief, for living with an illness, or for the family and friends of someone affected.
+- **Not here:** groups a more specific category covers, such as [`podcat:SportsEntertainment`](#sports--entertainment) or [`podcat:Food`](#food); care from a therapist, counselor, psychiatrist or treatment program → [`podcat:MentalHealth`](#mental-health).
 
 ### Health
 
@@ -324,10 +326,10 @@ Nutrition care from a nutritionist or dietitian.
 
 `podcat:MentalHealth` · Person › Health › Mental Health
 
-Mental and behavioral health care.
+Care from a therapist, counselor, psychiatrist or treatment program.
 
-- **Holds:** One pod per therapist, counselor, psychiatrist or practice — their contact information, your history and treatment, and your appointments.
-- **Not here:** mental health coverage that is part of a medical plan → [`podcat:MedicalInsurance`](#medical-insurance).
+- **Holds:** One pod per therapist, counselor, psychiatrist, practice or treatment program — their contact information, your history and treatment, and your appointments.
+- **Not here:** mental health coverage that is part of a medical plan → [`podcat:MedicalInsurance`](#medical-insurance); peer-led support groups → [`podcat:Groups`](#groups).
 
 ### Physical Therapy
 
@@ -648,7 +650,18 @@ A funeral, memorial or wake you are part of or attending.
 
 Travel plans, trips and related information.
 
-- **Holds:** Loyalty programs, airlines, bus lines and trains.
+- **Holds:** General travel information that no narrower category covers — packing lists, travel checklists, the eSIM service you use abroad.
+
+### Travel Plans
+
+`podcat:TravelPlans` · Person › Travel › Travel Plans
+
+A person's running travel schedule — every trip they are planning or taking, in one place.
+
+- **Holds:** One pod per person, listing every trip they are planning or taking, whatever its size: each trip that has a pod of its own, by reference, and each leg or stay of any other trip — a flight, a train, a drive, a hotel stay — with its times, places, provider and confirmation code. Shared with whoever should know where the traveler will be, such as a partner, even on trips they do not take together.
+- **Not here:** a trip planned with the people taking it, or big enough to plan, book and document on its own → [`podcat:Trips`](#trips), which the plans list by reference; the airlines, hotels and rail lines you book with, and your loyalty accounts there → [`podcat:TravelProviders`](#travel-providers); a passport → [`podcat:Passports`](#passports); the cards you pay with → [`podcat:PaymentCards`](#payment-cards).
+- **Rules:** [Whose life](#whose-life): the pod sits in the pod space of the person whose travel it is. People who travel together each keep their own Travel Plans pod, and each lists the trip's one shared pod.
+- **Notes:** The plans link to a passport, a card or a trip rather than copying it, so sharing them with a partner shares the schedule and nothing more.
 
 ### Trips
 
@@ -657,7 +670,8 @@ Travel plans, trips and related information.
 An individual trip being planned or taken.
 
 - **Holds:** Its own itinerary, dates and destination-specific details.
-- **Not here:** loyalty programs, airlines and general travel information → [`podcat:Travel`](#travel).
+- **Not here:** a person's running schedule across all their trips → [`podcat:TravelPlans`](#travel-plans); the airlines, hotels and rail lines you book with, and your loyalty accounts there → [`podcat:TravelProviders`](#travel-providers); general travel information → [`podcat:Travel`](#travel).
+- **Notes:** Each traveler's [`podcat:TravelPlans`](#travel-plans) pod lists the trip by reference; its legs, bookings and documents stay here.
 
 ### Travel Providers
 
@@ -666,7 +680,7 @@ An individual trip being planned or taken.
 Travel providers you book with — airlines, hotels, rail and bus lines, car rental companies, cruise lines and travel agencies.
 
 - **Holds:** Including the loyalty program accounts and preferences held with each.
-- **Not here:** the logins you and your household share, gathered in one place → [`podcat:Passwords`](#passwords).
+- **Not here:** the logins you and your household share, gathered in one place → [`podcat:Passwords`](#passwords); a booking for one trip → that trip's own pod, [`podcat:Trips`](#trips), or the traveler's [`podcat:TravelPlans`](#travel-plans).
 - **Notes:** The account held with a firm stays here; a copy of its login can sit in a [`podcat:Passwords`](#passwords) pod.
 
 ### Interests

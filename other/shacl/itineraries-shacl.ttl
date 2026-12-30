@@ -6,19 +6,26 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix itineraries: <http://mee.foundation/ontologies/itineraries#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <http://mee.foundation/ontologies/itineraries/shapes> rdf:type owl:Ontology ;
     owl:imports <http://mee.foundation/ontologies/itineraries> ;
-    owl:versionIRI <http://mee.foundation/ontologies/itineraries/shapes/1.5.0> ;
-    dc:date "2026-12-17"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/itineraries/shapes/1.6.0> ;
+    dc:date "2026-12-26"^^xsd:date ;
     rdfs:label "Itineraries Template SHACL Shapes"@en ;
-    rdfs:comment """SHACL shapes for validating graph files carrying pod:shape itineraryshapes:ItineraryShape.
-                    Apply in addition to shacl/persona-shacl.ttl when validating a trip itinerary graph
-                    file. Targets itineraries:Itinerary individuals directly — no existing CCO/domain
-                    class to multi-type alongside, so this shape requires only a name or a note, or
-                    both, rather than any structured trip-planning fields. Paired with
-                    other/itineraries.ttl, the ontology it validates."""@en .
+    rdfs:comment """SHACL shapes for validating graph files carrying pod:shape
+                    itineraryshapes:ItineraryShape, itineraryshapes:TravelPlansShape or
+                    itineraryshapes:TravelSegmentShape. Apply in addition to shacl/persona-shacl.ttl
+                    when validating a trip itinerary or travel plans graph file. :ItineraryShape
+                    targets itineraries:Itinerary individuals directly — no existing CCO/domain class
+                    to multi-type alongside, so it requires only a name or a note, or both, rather
+                    than any structured trip-planning fields. A travel segment's provider is an
+                    organization mention, validated through mentionshapes:OrganizationMentionShape in
+                    other/shacl/mentions-shacl.ttl, which a validator loads beside this file. Paired
+                    with other/itineraries.ttl, the ontology it validates."""@en .
 
 
 #################################################################
@@ -61,3 +68,113 @@
                         sh:qualifiedMinCount 1 ] ]
         [ sh:property [ sh:path <https://w3id.org/cco-domains/cco/ont00001917> ; sh:minCount 1 ] ]
     ) .
+
+
+#################################################################
+#  Travel Plans Shape
+#  Targets itineraries:TravelPlans individuals.
+#  Required: exactly one traveler.
+#################################################################
+
+:TravelPlansShape
+    a sh:NodeShape ;
+    sh:targetClass itineraries:TravelPlans ;
+    sh:message "Travel plans must name exactly one traveler, and list only trips and travel segments."@en ;
+    sh:property [
+        sh:path itineraries:traveler ;
+        sh:class persona:Person ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Traveler"@en ;
+        sh:message "Travel plans must name exactly one traveler, a persona:Person."@en
+    ] ;
+    sh:property [
+        sh:path itineraries:includesTrip ;
+        dash:editor dash:InstancesSelectEditor ;  # pick a trip from a podcat:Trips pod
+        sh:class itineraries:Itinerary ;
+        sh:name "Trips"@en ;
+        sh:message "itineraries:includesTrip values must be an itineraries:Itinerary."@en
+    ] ;
+    sh:property [
+        sh:path itineraries:includesSegment ;
+        dash:editor dash:DetailsEditor ;
+        sh:class itineraries:TravelSegment ;
+        sh:node :TravelSegmentShape ;
+        sh:name "Segments"@en ;
+        sh:message "itineraries:includesSegment values must be an itineraries:TravelSegment."@en
+    ] .
+
+
+#################################################################
+#  Travel Segment Shape
+#  Targets itineraries:TravelSegment individuals.
+#  Required: exactly one kind, start time and destination.
+#################################################################
+
+:TravelSegmentShape
+    a sh:NodeShape ;
+    sh:targetClass itineraries:TravelSegment ;
+    sh:message "A TravelSegment must have exactly one kind, start time and destination."@en ;
+    sh:property [
+        sh:path itineraries:segmentKind ;
+        sh:datatype xsd:string ;
+        sh:in ( "flight" "train" "bus" "car" "ferry" "cruise" "lodging" "other" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Kind"@en ;
+        sh:message "A TravelSegment's kind must be exactly one of flight, train, bus, car, ferry, cruise, lodging or other."@en
+    ] ;
+    sh:property [
+        sh:path itineraries:startsAt ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Starts"@en ;
+        sh:message "A TravelSegment must have exactly one start time, an xsd:dateTime."@en
+    ] ;
+    sh:property [
+        sh:path itineraries:endsAt ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1 ;
+        sh:name "Ends"@en ;
+        sh:message "A TravelSegment may have at most one end time, an xsd:dateTime."@en
+    ] ;
+    sh:property [
+        sh:path itineraries:origin ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "From"@en ;
+        sh:message "A TravelSegment may have at most one origin."@en
+    ] ;
+    sh:property [
+        sh:path itineraries:destination ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "To"@en ;
+        sh:message "A TravelSegment must have exactly one destination."@en
+    ] ;
+    sh:property [
+        sh:path itineraries:provider ;
+        dash:editor dash:DetailsEditor ;
+        sh:class mention:OrganizationMention ;
+        sh:node mentionshapes:OrganizationMentionShape ;
+        sh:maxCount 1 ;
+        sh:name "Provider"@en ;
+        sh:message "A TravelSegment may have at most one provider, a mention:OrganizationMention."@en
+    ] ;
+    sh:property [
+        sh:path itineraries:serviceNumber ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "Flight or train number"@en ;
+        sh:message "A TravelSegment may have at most one service number."@en
+    ] ;
+    sh:property [
+        sh:path itineraries:confirmationCode ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "Confirmation code"@en ;
+        sh:message "A TravelSegment may have at most one confirmation code."@en
+    ] .

@@ -1,5 +1,6 @@
 @prefix itineraries: <http://mee.foundation/ontologies/itineraries#> .
 @prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -8,24 +9,24 @@
 @base <http://mee.foundation/ontologies/itineraries> .
 
 <http://mee.foundation/ontologies/itineraries> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/itineraries/1.6.0> ;
-    dc:date "2026-12-13"^^xsd:date ;
-    owl:versionInfo "Version 1.6.0 - an itinerary's name and note are a CCO Designative Name and a CCO note, not rdfs:label and rdfs:comment"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/itineraries/1.7.0> ;
+    dc:date "2026-12-26"^^xsd:date ;
+    owl:versionInfo "Version 1.7.0 - added TravelPlans, a person's running travel schedule, and TravelSegment, one leg or stay in it"@en ;
     rdfs:label "Itineraries Ontology"@en ;
     rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
-                    general pattern) for a domain a person merely *has* — a specific trip itinerary
-                    being planned or taken — rather than *is*, kept out of persona.ttl the same way
-                    pet/vehicle/identity-document domain-modeling already are. persona.ttl carries no
-                    thin hasX-link property of its own pointing at itineraries:Itinerary — an
-                    itinerary is always held by a pod:Form on its own Trips-category pod
-                    (see podcat:Trips's template pod, pod-category-templates.ttl), so no explicit Person-level
-                    link is needed.
+                    general pattern) for records a person merely *has* about their travel, rather
+                    than *is*: a specific trip's itinerary (itineraries:Itinerary), the topic of the
+                    form podcat:Trips declares, and a person's running travel plans
+                    (itineraries:TravelPlans), the topic of the form podcat:TravelPlans declares.
+                    persona.ttl carries no thin hasX-link property into either: each is the topic of
+                    its own pod's form tool, and a travel plans list names its traveler itself.
 
-                    itineraries:Itinerary is an independent template type label class, asserted via
-                    rdf:type directly on the graph's own content individual and targeted directly by
-                    its own SHACL shape (other/shacl/itineraries-shacl.ttl) — independent of pod.ttl's
+                    Each class is an independent template type label class, asserted via rdf:type
+                    directly on the graph's own content individual and targeted directly by its own
+                    SHACL shape (other/shacl/itineraries-shacl.ttl) — independent of pod.ttl's
                     pod:shape property, whose own range is sh:NodeShape (the validating shape, not
-                    the content's own class)."""@en .
+                    the content's own class). mention:OrganizationMention (other/mentions.ttl) is
+                    referenced by name, with no owl:imports."""@en .
 
 
 #################################################################
@@ -36,7 +37,8 @@ itineraries:Itinerary rdf:type owl:Class ;
     rdfs:label "Itinerary"@en ;
     rdfs:comment """Label for a graph whose purpose is to carry one of a person's
                     trip itineraries — a specific journey being planned or taken, as distinct
-                    from podcat:Travel's broader loyalty-program/airline information. Unlike
+                    from a person's running travel plans (itineraries:TravelPlans), which list it
+                    whole by itineraries:includesTrip. Unlike
                     serviceaccounts:ServiceAccount/banking:DebitCard/residences:Residence, it is not
                     multi-typed alongside any existing CCO/domain class, since no domain
                     ontology models trip-planning data yet — it carries no structured properties
@@ -47,3 +49,104 @@ itineraries:Itinerary rdf:type owl:Class ;
                     SHACL shape :ItineraryShape in other/shacl/itineraries-shacl.ttl, linked from
                     podcat:Trips's own class-level pod (pod-category-templates.ttl) via
                     pod:formShape. Not an identitydocuments:IdentityDocument."""@en .
+
+
+#################################################################
+#    Travel Plans
+#################################################################
+
+itineraries:TravelPlans rdf:type owl:Class ;
+    rdfs:label "Travel Plans"@en ;
+    rdfs:comment """One person's running travel schedule: every trip they are planning or taking,
+                    whatever its size, in one place. The topic of the form tool
+                    podcat:TravelPlans declares. A trip with a pod of its own (podcat:Trips) is
+                    listed whole, by itineraries:includesTrip, and its legs stay in that pod; any
+                    other trip is listed leg by leg, by itineraries:includesSegment. Names its
+                    traveler itself (itineraries:traveler), since the members who hold the pod
+                    each place it in a pod space of their own choosing. Validated by
+                    :TravelPlansShape (other/shacl/itineraries-shacl.ttl)."""@en .
+
+itineraries:traveler rdf:type owl:ObjectProperty ;
+    rdfs:domain itineraries:TravelPlans ;
+    rdfs:range persona:Person ;
+    rdfs:label "traveler"@en ;
+    rdfs:comment "The person whose travel plans these are. Exactly one."@en .
+
+itineraries:includesTrip rdf:type owl:ObjectProperty ;
+    rdfs:domain itineraries:TravelPlans ;
+    rdfs:range itineraries:Itinerary ;
+    rdfs:label "includes trip"@en ;
+    rdfs:comment """A trip in the plans that has a pod of its own, named by the itinerary that pod's
+                    form is about. The plans name it only: its dates, legs and bookings are claimed
+                    in the trip's own pod, so the two never disagree."""@en .
+
+itineraries:includesSegment rdf:type owl:ObjectProperty ;
+    rdfs:domain itineraries:TravelPlans ;
+    rdfs:range itineraries:TravelSegment ;
+    rdfs:label "includes segment"@en ;
+    rdfs:comment "A leg or a stay in the plans, belonging to a trip that has no pod of its own."@en .
+
+#################################################################
+#    Travel Segment
+#################################################################
+
+itineraries:TravelSegment rdf:type owl:Class ;
+    rdfs:label "Travel Segment"@en ;
+    rdfs:comment """One leg of travel, or one stay, in a person's travel plans: a flight, a train, a
+                    drive, a hotel night or several. A part of the plans that list it. Validated by
+                    :TravelSegmentShape (other/shacl/itineraries-shacl.ttl)."""@en .
+
+itineraries:segmentKind rdf:type owl:DatatypeProperty ;
+    rdfs:domain itineraries:TravelSegment ;
+    rdfs:range xsd:string ;
+    rdfs:label "segment kind"@en ;
+    rdfs:comment """What kind of segment it is. Its permitted values are fixed by
+                    :TravelSegmentShape, not here."""@en .
+
+itineraries:startsAt rdf:type owl:DatatypeProperty ;
+    rdfs:domain itineraries:TravelSegment ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "starts at"@en ;
+    rdfs:comment """When the segment starts — a departure, or a check-in — in local time at its
+                    origin, carrying that place's UTC offset."""@en .
+
+itineraries:endsAt rdf:type owl:DatatypeProperty ;
+    rdfs:domain itineraries:TravelSegment ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "ends at"@en ;
+    rdfs:comment """When the segment ends — an arrival, or a check-out — in local time at its
+                    destination, carrying that place's UTC offset."""@en .
+
+itineraries:origin rdf:type owl:DatatypeProperty ;
+    rdfs:domain itineraries:TravelSegment ;
+    rdfs:range xsd:string ;
+    rdfs:label "origin"@en ;
+    rdfs:comment """Where a leg departs from, as written: an airport code, a station, a city. A stay
+                    has none."""@en .
+
+itineraries:destination rdf:type owl:DatatypeProperty ;
+    rdfs:domain itineraries:TravelSegment ;
+    rdfs:range xsd:string ;
+    rdfs:label "destination"@en ;
+    rdfs:comment """Where a leg arrives, or where a stay is, as written: an airport code, a station,
+                    a city, a hotel's address."""@en .
+
+itineraries:provider rdf:type owl:ObjectProperty ;
+    rdfs:domain itineraries:TravelSegment ;
+    rdfs:range mention:OrganizationMention ;
+    rdfs:label "provider"@en ;
+    rdfs:comment """The airline, rail line, car rental company or hotel that provides the segment,
+                    as a mention: the name as written, and the organization it refers to once the
+                    claimant has confirmed the match."""@en .
+
+itineraries:serviceNumber rdf:type owl:DatatypeProperty ;
+    rdfs:domain itineraries:TravelSegment ;
+    rdfs:range xsd:string ;
+    rdfs:label "service number"@en ;
+    rdfs:comment "The flight or train number, as the provider gives it (e.g. \"AA 2634\")."@en .
+
+itineraries:confirmationCode rdf:type owl:DatatypeProperty ;
+    rdfs:domain itineraries:TravelSegment ;
+    rdfs:range xsd:string ;
+    rdfs:label "confirmation code"@en ;
+    rdfs:comment "The provider's booking reference for the segment."@en .

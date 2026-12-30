@@ -314,6 +314,50 @@ Throughout this section, `banking:` is both the file's real Turtle prefix and it
 
 `other/shacl/banking-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked bank record, see [example.md](example.md#checking-account-and-debit-card); for a household's shared card list, see [example.md](example.md#payment-cards).
 
+## Itineraries Ontology
+
+The Itineraries ontology (`other/itineraries.ttl`) is a small `other/` peer ontology for two records a person merely *has* about their travel. An `itineraries:Itinerary` is one trip, the topic of the form `podcat:Trips` declares. An `itineraries:TravelPlans` is one person's running travel schedule, the topic of the form `podcat:TravelPlans` declares. Both are the topic of their own pod's form, so `persona.ttl` carries no link into either.
+
+The two divide a person's travel without overlapping. A trip big enough to plan, book and document on its own, or one planned with the people taking it, gets a pod of its own, and every traveler's plans name it by `itineraries:includesTrip`: its legs and bookings stay in the trip's pod and are never copied into the plans. Every other trip is listed in the plans leg by leg, each leg or stay an `itineraries:TravelSegment`. So people who travel together each keep their own plans pod, each naming the trip's one shared pod, and a traveler who goes alone can share their plans pod with a partner. The plans name a passport, a card or a trip by link rather than copying it, so that sharing them shares the schedule and nothing more.
+
+The plans name their traveler (`itineraries:traveler`) rather than leaving it to the pod space, because every member who holds the pod places it in a space of their own choosing: the traveler's partner may keep it in their own default space.
+
+Throughout this section, `itineraries:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/itineraries#`).
+
+### Itinerary-Related Classes and Properties
+
+**Classes:**
+
+- `itineraries:Itinerary` — one trip being planned or taken. An independent template type label class with no structured properties of its own: a name (a CCO Designative Name), a note (a CCO note), or both, the itinerary being drafted and revised in prose.
+- `itineraries:TravelPlans` — one person's running travel schedule: every trip they are planning or taking, in one place. An independent template type label class, asserted via `rdf:type` directly on the record individual and targeted directly by its own SHACL shape.
+- `itineraries:TravelSegment` — one leg of travel or one stay in the plans: a flight, a train, a drive, a hotel stay. A part of the plans that list it.
+
+**Properties of `itineraries:TravelPlans`:**
+
+- `itineraries:traveler` — the `p:Person` whose plans these are. Required, exactly one.
+- `itineraries:includesTrip` — an `itineraries:Itinerary`, a trip with a pod of its own. Repeat for each.
+- `itineraries:includesSegment` — an `itineraries:TravelSegment`, a leg or stay of a trip with no pod of its own. Repeat for each.
+
+**Properties of `itineraries:TravelSegment`:**
+
+- `itineraries:segmentKind` — what kind of segment it is: `"flight"`, `"train"`, `"bus"`, `"car"`, `"ferry"`, `"cruise"`, `"lodging"` or `"other"`. The ontology declares the property bare; the shape fixes the list. Required, exactly one.
+- `itineraries:startsAt` — when it starts, a departure or a check-in, an `xsd:dateTime` in local time at the origin, carrying that place's UTC offset. Required, exactly one.
+- `itineraries:endsAt` — when it ends, an arrival or a check-out, in local time at the destination. At most one.
+- `itineraries:origin` — where a leg departs from, as written: an airport code, a station, a city. A stay has none. At most one.
+- `itineraries:destination` — where a leg arrives, or where a stay is, as written. Required, exactly one.
+- `itineraries:provider` — the airline, rail line, car rental company or hotel, as a [`mention:OrganizationMention`](#mentions-ontology): the name as written, and the `o:Organization` once the claimant confirms the match. At most one.
+- `itineraries:serviceNumber` — the flight or train number, as the provider gives it. At most one.
+- `itineraries:confirmationCode` — the provider's booking reference. At most one.
+
+### Itineraries Ontology Files
+
+- **`other/itineraries.ttl`** — Defines the classes and properties above. Carries no `owl:imports`.
+- **`other/shacl/itineraries-shacl.ttl`** — `:ItineraryShape` requires a name, a note, or both. `:TravelPlansShape` requires exactly one traveler, a `p:Person`, and validates each segment through `:TravelSegmentShape`, which requires exactly one kind from the list above, one start time and one destination, caps every other field at one value, and validates the provider through `mentionshapes:OrganizationMentionShape`, so `other/shacl/mentions-shacl.ttl` is loaded beside it.
+
+### Itineraries Ontology Validation
+
+`other/shacl/itineraries-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked trip, see [example.md](example.md#planning-a-trip-with-an-agent); for worked travel plans, see [example.md](example.md#keeping-travel-plans).
+
 ## Education Ontology
 
 The Education ontology (`other/education.ttl`) is a small `other/` peer ontology for a domain a person merely *has* — a record of one stage of their schooling — rather than *is*. It is the exact parallel of `other/medical.ttl`'s record classes, such as `med:MedicationList`: a reified record individual, not a property of the person. `p:hasEducation` (`persona.ttl`) is the thin link into it.
@@ -479,7 +523,7 @@ An offer is not graph content, so `other/shacl/offers-shacl.ttl` runs in the pod
 
 The Mentions ontology (`other/mentions.ttl`) is a small `other/` peer ontology for one thing every record or document ontology needs: a person or organization the document names. A record states a name — a witness, a parent, a school, an insurer — exactly as it was written, and that name may or may not be someone or something the user already keeps track of. A `mention:Mention` keeps the two apart. The name as written is always recorded. The link to the party it names is added only once the claimant has confirmed the match, never because two names happen to be spelled the same.
 
-A mention is a part of the record that carries it, not the party, which is what puts the file in `other/` rather than `persona-ext/`: none of its properties has the `p:Person` or the `o:Organization` as subject. Both are referenced by name with no `owl:imports`. An ontology uses it by declaring an object property whose range is one of the two kinds of mention, one property per role the document gives a party (`marriages:witness`, `education:school` or `med:hasPrimaryCarePhysician` or `med:covers` on a record, `dp:spousePartner` on a directory entry, `p:namedMember` on a social network), and reaching the matching shape through `sh:node` from its own shape. Where the party's role carries fields of its own, the mention is subclassed instead: a `marriages:MarriageParty` is a person mention carrying the license's details about one spouse, and a `p:RelativeMention` one carrying a relative's relationship to the person who holds it (see [Social Classes and Properties](README.md#social-classes-and-properties) in README.md). A node per mention, rather than a string property beside a link property, keeps each name tied to its own party when a record names several in the same role.
+A mention is a part of the record that carries it, not the party, which is what puts the file in `other/` rather than `persona-ext/`: none of its properties has the `p:Person` or the `o:Organization` as subject. Both are referenced by name with no `owl:imports`. An ontology uses it by declaring an object property whose range is one of the two kinds of mention, one property per role the document gives a party (`marriages:witness`, `education:school` or `med:hasPrimaryCarePhysician` or `med:covers` or `itineraries:provider` on a record, `dp:spousePartner` on a directory entry, `p:namedMember` on a social network), and reaching the matching shape through `sh:node` from its own shape. Where the party's role carries fields of its own, the mention is subclassed instead: a `marriages:MarriageParty` is a person mention carrying the license's details about one spouse, and a `p:RelativeMention` one carrying a relative's relationship to the person who holds it (see [Social Classes and Properties](README.md#social-classes-and-properties) in README.md). A node per mention, rather than a string property beside a link property, keeps each name tied to its own party when a record names several in the same role.
 
 Throughout this section, `mention:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/mention#`).
 

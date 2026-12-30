@@ -8,8 +8,8 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.59.0> ;
-    dc:date "2026-12-23"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.61.0> ;
+    dc:date "2026-12-30"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
 
@@ -96,7 +96,7 @@ podcat:Community rdf:type skos:Concept ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "The people and groups in your life outside your family."@en ;
-    skos:scopeNote """Holds: Friends, neighbors and acquaintances, colleagues whose working relationship with you is your own, and the clubs, charities, faith groups and other groups you belong to.
+    skos:scopeNote """Holds: Friends, neighbors and acquaintances, colleagues whose working relationship with you is your own, and the clubs, charities, faith groups, support groups and other groups you belong to.
 Not here: relatives → podcat:Family; your employer and your own working life → podcat:Work."""@en .
 
 
@@ -145,8 +145,9 @@ podcat:Groups rdf:type skos:Concept ;
     skos:prefLabel "Groups"@en ;
     skos:broader podcat:Community ;
     skos:inScheme podcat:PodCategoryScheme ;
-    skos:definition "A catch-all for clubs, charities, faith groups and other groups no more specific category covers."@en ;
-    skos:scopeNote """Not here: groups a more specific category covers, such as podcat:SportsEntertainment or podcat:Food."""@en .
+    skos:definition "A catch-all for clubs, charities, faith groups, support groups and other groups no more specific category covers."@en ;
+    skos:scopeNote """Holds: One pod per group. A support group is a peer-led or mutual-help group or program, such as one for recovery from addiction, for grief, for living with an illness, or for the family and friends of someone affected.
+Not here: groups a more specific category covers, such as podcat:SportsEntertainment or podcat:Food; care from a therapist, counselor, psychiatrist or treatment program → podcat:MentalHealth."""@en .
 
 
 #################################################################
@@ -486,9 +487,9 @@ podcat:MentalHealth rdf:type skos:Concept ;
     skos:prefLabel "Mental Health"@en ;
     skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
-    skos:definition "Mental and behavioral health care."@en ;
-    skos:scopeNote """Holds: One pod per therapist, counselor, psychiatrist or practice — their contact information, your history and treatment, and your appointments.
-Not here: mental health coverage that is part of a medical plan → podcat:MedicalInsurance."""@en .
+    skos:definition "Care from a therapist, counselor, psychiatrist or treatment program."@en ;
+    skos:scopeNote """Holds: One pod per therapist, counselor, psychiatrist, practice or treatment program — their contact information, your history and treatment, and your appointments.
+Not here: mental health coverage that is part of a medical plan → podcat:MedicalInsurance; peer-led support groups → podcat:Groups."""@en .
 
 podcat:PhysicalTherapy rdf:type skos:Concept ;
     skos:prefLabel "Physical Therapy"@en ;
@@ -694,7 +695,21 @@ podcat:Travel rdf:type skos:Concept ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Travel plans, trips and related information."@en ;
-    skos:scopeNote """Holds: Loyalty programs, airlines, bus lines and trains."""@en .
+    skos:scopeNote """Holds: General travel information that no narrower category covers — packing lists, travel checklists, the eSIM service you use abroad."""@en .
+
+#################################################################
+#    podcat:TravelPlans
+#################################################################
+
+podcat:TravelPlans rdf:type skos:Concept ;
+    skos:prefLabel "Travel Plans"@en ;
+    skos:broader podcat:Travel ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    skos:definition "A person's running travel schedule — every trip they are planning or taking, in one place."@en ;
+    skos:scopeNote """Holds: One pod per person, listing every trip they are planning or taking, whatever its size: each trip that has a pod of its own, by reference, and each leg or stay of any other trip — a flight, a train, a drive, a hotel stay — with its times, places, provider and confirmation code. Shared with whoever should know where the traveler will be, such as a partner, even on trips they do not take together.
+Not here: a trip planned with the people taking it, or big enough to plan, book and document on its own → podcat:Trips, which the plans list by reference; the airlines, hotels and rail lines you book with, and your loyalty accounts there → podcat:TravelProviders; a passport → podcat:Passports; the cards you pay with → podcat:PaymentCards.
+Rules: Whose life: the pod sits in the pod space of the person whose travel it is. People who travel together each keep their own Travel Plans pod, and each lists the trip's one shared pod.
+Notes: The plans link to a passport, a card or a trip rather than copying it, so sharing them with a partner shares the schedule and nothing more."""@en .
 
 #################################################################
 #    podcat:Trips
@@ -706,7 +721,8 @@ podcat:Trips rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "An individual trip being planned or taken."@en ;
     skos:scopeNote """Holds: Its own itinerary, dates and destination-specific details.
-Not here: loyalty programs, airlines and general travel information → podcat:Travel."""@en .
+Not here: a person's running schedule across all their trips → podcat:TravelPlans; the airlines, hotels and rail lines you book with, and your loyalty accounts there → podcat:TravelProviders; general travel information → podcat:Travel.
+Notes: Each traveler's podcat:TravelPlans pod lists the trip by reference; its legs, bookings and documents stay here."""@en .
 
 #################################################################
 #    podcat:TravelProviders
@@ -718,7 +734,7 @@ podcat:TravelProviders rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Travel providers you book with — airlines, hotels, rail and bus lines, car rental companies, cruise lines and travel agencies."@en ;
     skos:scopeNote """Holds: Including the loyalty program accounts and preferences held with each.
-Not here: the logins you and your household share, gathered in one place → podcat:Passwords.
+Not here: the logins you and your household share, gathered in one place → podcat:Passwords; a booking for one trip → that trip's own pod, podcat:Trips, or the traveler's podcat:TravelPlans.
 Notes: The account held with a firm stays here; a copy of its login can sit in a podcat:Passwords pod."""@en .
 
 #################################################################

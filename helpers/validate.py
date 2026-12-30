@@ -167,6 +167,8 @@ SHAPE_TO_FILE = {
     "PasswordListShape":             "other/shacl/service-accounts-shacl.ttl",
     "ResidenceShape":                "other/shacl/residences-shacl.ttl",
     "ItineraryShape":                "other/shacl/itineraries-shacl.ttl",
+    "TravelPlansShape":              "other/shacl/itineraries-shacl.ttl",
+    "TravelSegmentShape":            "other/shacl/itineraries-shacl.ttl",
     "PrimaryCarePhysicianShape":     "shacl/persona-shacl.ttl",
     "SpecialistShape":               "shacl/persona-shacl.ttl",
     "CheckingAccountShape":          "other/shacl/banking-shacl.ttl",
@@ -205,6 +207,7 @@ SHAPE_DEPENDENCIES = {
     "other/shacl/education-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
     "other/shacl/medical-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
     "other/shacl/banking-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
+    "other/shacl/itineraries-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
     "shacl/contactinfo-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
 }
 

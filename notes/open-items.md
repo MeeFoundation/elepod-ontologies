@@ -26,7 +26,7 @@ To decide, for each of these, which classes and properties are suggested and whe
 - the chat: its group-stream messages;
 - a member's meta note, which projects into that member's own copy alone;
 - `pod:Calendar`, `pod:Canvas` and `pod:Map`, once their data formats exist.
-  For the map, its live positions and calendar-based sharing windows are settled (`pod:MapGraph`, `pod:livePosition`, `pod:windowCalendar`); still open are a place a member puts on the map, a window over a fixed span of time rather than calendar entries, and how a window names only some of a calendar's entries rather than all of them. For the calendar, what an entry is, recurring entries included.
+  For the map, its live positions and calendar-based sharing windows are settled (`pod:MapGraph`, `pod:livePosition`, `pod:windowCalendar`); still open are a place a member puts on the map, a window over a fixed span of time rather than calendar entries, and how a window names only some of a calendar's entries rather than all of them. For the calendar, what an entry is, recurring entries included. Once a calendar entry is defined, decide whether a `podcat:TravelPlans` pod should also show its `itineraries:TravelSegment`s as a calendar, and whether a segment and an entry are then one thing or two.
 
 ### 2. Example triples in the scaffolding
 
