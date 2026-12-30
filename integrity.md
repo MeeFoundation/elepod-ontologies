@@ -410,7 +410,7 @@ DIAGRAM = {
     'pets':        ['Ginger', 'Medical', 'Untitled-1'],
     'vehicles':    ['Honda', 'RAV4'],
     'medical':     ['Jane Starostina', 'Marcus Bell', 'Ruth Alvarez'],
-    'travel':      ['Hilton', 'Kyoto Trip 2027'],
+    'travel':      ['Hilton', 'Kyoto Trip 2027', 'Travel Plans'],
     'work':        ['Acme', 'Alice Walker', 'Paula Arnold', 'Priya Shah', 'Raj Patel', 'Lena Ortiz', 'ScooterZone'],
     'scooterzone': ['RocketScooter', 'Sam Rivera'],
     'friends-others': ['Bob Johnson', 'Fred Flintstone', 'Pebbles Flintstone'],
