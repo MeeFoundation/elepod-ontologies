@@ -504,8 +504,8 @@ Where you live and what you own — your homes, your vehicles, the firms that se
 
 A home, apartment or other dwelling you own or rent.
 
-- **Holds:** The residence itself, its address and dates, leases and deeds, and the renovations and improvements made to it.
-- **Not here:** the landlords, utilities and other firms that serve it → [`podcat:HomeProviders`](#home-providers).
+- **Holds:** The residence itself, its address and dates, leases and deeds, the renovations and improvements made to it, and its maintenance and repair history and upkeep schedule — air filter sizes and replacement dates, furnace and water heater service, gutter cleaning, smoke detector batteries.
+- **Not here:** the landlords, utilities and other firms that serve it → [`podcat:HomeProviders`](#home-providers); an appliance's own receipt, manual and warranty → [`podcat:Things`](#things).
 - **Rules:** [Ended → Former](#ended--former): a home you have left.
 
 ### Home Providers
@@ -515,7 +515,7 @@ A home, apartment or other dwelling you own or rent.
 A firm that serves a home you own or rent.
 
 - **Holds:** One pod per firm, however many homes it serves, including the account held for each — landlords, property managers and rental companies; real estate brokers; electricity, gas, heating oil and propane suppliers; water and sewer; trash, recycling and sanitation; homeowners associations; and the people and firms who maintain it — contractors, plumbers and electricians, cleaners, lawn care and snow removal, pest control, and home warranty companies.
-- **Not here:** homeowners or renters insurance → [`podcat:HomeInsurance`](#home-insurance); a mortgage → [`podcat:Mortgages`](#mortgages); the logins you and your household share, gathered in one place → [`podcat:Passwords`](#passwords).
+- **Not here:** the home's own maintenance and repair history, whoever did the work → [`podcat:Homes`](#homes); homeowners or renters insurance → [`podcat:HomeInsurance`](#home-insurance); a mortgage → [`podcat:Mortgages`](#mortgages); the logins you and your household share, gathered in one place → [`podcat:Passwords`](#passwords).
 - **Notes:** The account held with a firm stays here; a copy of its login can sit in a [`podcat:Passwords`](#passwords) pod.
 
 ### Vehicles
@@ -542,7 +542,7 @@ Firms and shops that keep a vehicle on the road — roadside assistance, dealers
 Your personal possessions, and the cards and documents you carry.
 
 - **Holds:** Valuables, electronics, appliances, furniture, collections, and the cards and documents you carry, with their receipts, manuals and warranties.
-- **Not here:** the home itself → [`podcat:Homes`](#homes); cars and other vehicles → [`podcat:Vehicles`](#vehicles); a home warranty company that covers a home's systems → [`podcat:HomeProviders`](#home-providers); a payment card's number, expiration date and CVV → [`podcat:PaymentCards`](#payment-cards).
+- **Not here:** the home itself, and the upkeep of its built-in systems → [`podcat:Homes`](#homes); cars and other vehicles → [`podcat:Vehicles`](#vehicles); a home warranty company that covers a home's systems → [`podcat:HomeProviders`](#home-providers); a payment card's number, expiration date and CVV → [`podcat:PaymentCards`](#payment-cards).
 
 ### Work
 

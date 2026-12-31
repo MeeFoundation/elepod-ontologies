@@ -631,7 +631,7 @@ podcat:Things rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Your personal possessions, and the cards and documents you carry."@en ;
     skos:scopeNote """Holds: Valuables, electronics, appliances, furniture, collections, and the cards and documents you carry, with their receipts, manuals and warranties.
-Not here: the home itself → podcat:Homes; cars and other vehicles → podcat:Vehicles; a home warranty company that covers a home's systems → podcat:HomeProviders; a payment card's number, expiration date and CVV → podcat:PaymentCards."""@en .
+Not here: the home itself, and the upkeep of its built-in systems → podcat:Homes; cars and other vehicles → podcat:Vehicles; a home warranty company that covers a home's systems → podcat:HomeProviders; a payment card's number, expiration date and CVV → podcat:PaymentCards."""@en .
 
 #################################################################
 #    podcat:Vehicles and narrower concepts
@@ -657,8 +657,8 @@ podcat:Homes rdf:type skos:Concept ;
     skos:broader podcat:HomeBelongings ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "A home, apartment or other dwelling you own or rent."@en ;
-    skos:scopeNote """Holds: The residence itself, its address and dates, leases and deeds, and the renovations and improvements made to it.
-Not here: the landlords, utilities and other firms that serve it → podcat:HomeProviders.
+    skos:scopeNote """Holds: The residence itself, its address and dates, leases and deeds, the renovations and improvements made to it, and its maintenance and repair history and upkeep schedule — air filter sizes and replacement dates, furnace and water heater service, gutter cleaning, smoke detector batteries.
+Not here: the landlords, utilities and other firms that serve it → podcat:HomeProviders; an appliance's own receipt, manual and warranty → podcat:Things.
 Rules: Ended → Former: a home you have left."""@en .
 
 podcat:HomeProviders rdf:type skos:Concept ;
@@ -667,7 +667,7 @@ podcat:HomeProviders rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "A firm that serves a home you own or rent."@en ;
     skos:scopeNote """Holds: One pod per firm, however many homes it serves, including the account held for each — landlords, property managers and rental companies; real estate brokers; electricity, gas, heating oil and propane suppliers; water and sewer; trash, recycling and sanitation; homeowners associations; and the people and firms who maintain it — contractors, plumbers and electricians, cleaners, lawn care and snow removal, pest control, and home warranty companies.
-Not here: homeowners or renters insurance → podcat:HomeInsurance; a mortgage → podcat:Mortgages; the logins you and your household share, gathered in one place → podcat:Passwords.
+Not here: the home's own maintenance and repair history, whoever did the work → podcat:Homes; homeowners or renters insurance → podcat:HomeInsurance; a mortgage → podcat:Mortgages; the logins you and your household share, gathered in one place → podcat:Passwords.
 Notes: The account held with a firm stays here; a copy of its login can sit in a podcat:Passwords pod."""@en .
 
 #################################################################
