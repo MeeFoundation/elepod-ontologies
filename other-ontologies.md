@@ -17,6 +17,7 @@ Throughout this document we use these short-hands, in addition to those [README.
 - `education:` for the `other/education.ttl` namespace (`http://mee.foundation/ontologies/education#`) — see [Education Ontology](#education-ontology)
 - `marriages:` for the `other/marriages.ttl` namespace (`http://mee.foundation/ontologies/marriages#`) — see [Marriages Ontology](#marriages-ontology)
 - `emergency:` for the `other/emergency.ttl` namespace (`http://mee.foundation/ontologies/emergency#`) — see [Emergency Ontology](#emergency-ontology)
+- `legacy:` for the `other/legacy.ttl` namespace (`http://mee.foundation/ontologies/legacy#`) — see [Legacy Ontology](#legacy-ontology)
 - `mention:` for the `other/mentions.ttl` namespace (`http://mee.foundation/ontologies/mention#`) — see [Mentions Ontology](#mentions-ontology)
 - `offers:` for the `other/offers.ttl` namespace (`http://mee.foundation/ontologies/offers#`) — see [Offers Ontology](#offers-ontology)
 - `sources:` for the `other/sources.ttl` namespace (`http://mee.foundation/ontologies/sources#`) — see [Sources Ontology](#sources-ontology)
@@ -314,6 +315,29 @@ Throughout this section, `banking:` is both the file's real Turtle prefix and it
 
 `other/shacl/banking-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked bank record, see [example.md](example.md#checking-account-and-debit-card); for a household's shared card list, see [example.md](example.md#payment-cards).
 
+## Residences Ontology
+
+The Residences ontology (`other/residences.ttl`) is a small `other/` peer ontology for a domain a person merely *has* — a place they have lived, current or past — rather than *is*. `persona.ttl` carries no thin `hasX` link into it: a residence is the topic of the form `podcat:Homes`'s template declares, and its resident is already recorded by the `has participant` property of the AddressDesignation it is multi-typed as.
+
+Throughout this section, `residences:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/residences#`).
+
+### Residence-Related Classes and Properties
+
+**Classes:**
+
+- `residences:Residence` — template label for a graph carrying one of a person's residences, and the actual `rdf:type` of the residence individual. Always multi-typed `cco:ent00000016` (AddressDesignation) as well, so its address (`has address`), resident (`has participant`), and date range (`occupies temporal region` → `TemporalInterval`) reuse that class's own property pattern directly. An open-ended interval (no end date) means the current residence — see [Modeling Details](README.md#modeling-details).
+
+**Properties:** none of its own.
+
+### Residences Ontology Files
+
+- **`other/residences.ttl`** — Defines the class above. Carries no `owl:imports`.
+- **`other/shacl/residences-shacl.ttl`** — `:ResidenceShape` requires exactly one address, one temporal interval and one participant, the resident. The resident is the shape's `pod:topicProperty`: the app writes it from the form's topic and shows no field for it. Linked from the form `podcat:Homes`'s template declares, via its `pod:formShape`.
+
+### Residences Ontology Validation
+
+`other/shacl/residences-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a current and a former home, see [example.md](example.md#current-and-former-homes).
+
 ## Itineraries Ontology
 
 The Itineraries ontology (`other/itineraries.ttl`) is a small `other/` peer ontology for two records a person merely *has* about their travel. An `itineraries:Itinerary` is one trip, the topic of the form `podcat:Trips` declares. An `itineraries:TravelPlans` is one person's running travel schedule, the topic of the form `podcat:TravelPlans` declares. Both are the topic of their own pod's form, so `persona.ttl` carries no link into either.
@@ -486,6 +510,62 @@ Throughout this section, `emergency:` is both the file's real Turtle prefix and 
 ### Emergency Ontology Validation
 
 `other/shacl/emergency-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation). For a worked household plan, see [example.md](example.md#emergency-plan).
+
+## Legacy Ontology
+
+The Legacy ontology (`other/legacy.ttl`) is a small `other/` peer ontology for a record a person merely *has* rather than *is*: their legacy plan, everything the people they leave behind will need when they die, gathered in one place. The plan is the topic of its own form, the one `podcat:LegacyPlans`'s template declares, so `legacyshapes:LegacyPlanShape` names no `pod:topicProperty` and `persona.ttl` carries no link into it. Unlike a household's emergency plan it belongs to one person, whom it names itself (`legacy:person`), as travel plans name their traveler.
+
+Like an emergency plan, a password list or a payment card list, a legacy plan gathers what other pods already hold, and holds its own copies: the file of a will, an account's login, the code of a safe. The pods they came from keep theirs. This lets the plan be used, or printed, on its own, by people who may not be members of those other pods. A copy is the copying member's own claim, and the app offers to update every copy when they change one of the values. A copy made from another party's claim carries `prov:wasDerivedFrom`, and the app warns before writing it where other members never received it (see elepod-app's [Copying Content Between Pods](https://github.com/MeeFoundation/elepod-app/blob/main/app-behavior.md#copying-content-between-pods)).
+
+Throughout this section, `legacy:` is both the file's real Turtle prefix and its doc alias (`http://mee.foundation/ontologies/legacy#`).
+
+### Legacy-Related Classes and Properties
+
+**Classes:**
+
+- `legacy:LegacyPlan` — one person's legacy plan. A CCO Descriptive Information Content Entity (`cco:ont00000853`), and an independent template type label class, asserted via `rdf:type` directly on the record individual and targeted directly by its own SHACL shape.
+- `legacy:PersonToNotify` — someone to tell when the person dies, as the plan names them. A `mention:PersonMention`, so they need not have a pod of their own.
+- `legacy:ImportantDocument` — a document those left behind will need: a will, a trust, an insurance policy, a deed, or a letter to someone loved. It carries a copy, where the original is kept, or both.
+- `legacy:AccountToSettle` — an account those left behind will need to deal with, and what to do with it. A part of the plan, not the organization's own record of the account.
+
+**Properties of `legacy:LegacyPlan`:**
+
+- `legacy:person` — the `p:Person` whose plan it is. Required, exactly one.
+- `legacy:personInCharge` — someone who takes charge, such as the executor the will names, as a `mention:PersonMention`. Repeat for each.
+- `legacy:notify` — a `legacy:PersonToNotify`. Repeat for each.
+- `legacy:document` — a `legacy:ImportantDocument`. Repeat for each.
+- `legacy:account` — a `legacy:AccountToSettle`. Repeat for each.
+- `legacy:accessCode` — an `sa:AccessCode` for a phone, a computer, a safe, a door or an alarm, from the [Service Accounts Ontology](#service-accounts-ontology). Repeat for each.
+- `legacy:funeralWishes` — what the person would like for their funeral and burial or cremation, as free text. At most one.
+- `legacy:dependentsCare` — who is to look after their children, other dependents and pets, as free text. At most one. A guardian is appointed by a will, not by this.
+- `legacy:otherInstructions` — anything else those left behind should know, as free text. At most one.
+
+**Properties of `legacy:PersonToNotify`:**
+
+- `legacy:relationship` — how they are related to the person, in the user's own words (e.g. `"Sister"`, `"Lawyer"`). At most one.
+- `legacy:contactPhone` and `legacy:contactEmail` — how to reach them. Repeat for each.
+
+**Properties of `legacy:ImportantDocument`:**
+
+- `legacy:documentName` — what the document is (e.g. `"Will"`, `"Letter to my children"`). Required, exactly one.
+- `legacy:whereKept` — where the original is kept, as free text. At most one; required when there is no copy.
+- `legacy:copy` — a copy of the document, a `sources:SourceItem` kept as a file of the graph (see [Sources Ontology](#sources-ontology)). Repeat for a document in several files.
+
+**Properties of `legacy:AccountToSettle`:**
+
+- `legacy:heldWith` — the organization the account is held with, as a `mention:OrganizationMention`. Required, exactly one.
+- `legacy:accountNumber` — the account, policy or membership number. At most one.
+- `legacy:instruction` — what to do with the account, as free text (e.g. `"Close it"`, `"Memorialize the profile"`). At most one.
+- `legacy:login` — the account's online login, an `sa:ServiceAccount`, its username and password included. At most one.
+
+### Legacy Ontology Files
+
+- **`other/legacy.ttl`** — Defines the classes and properties above. Carries no `owl:imports`.
+- **`other/shacl/legacy-shacl.ttl`** — `:LegacyPlanShape` requires only the person, and validates each part through `:PersonToNotifyShape`, `:ImportantDocumentShape` and `:AccountToSettleShape`. It reaches `mentionshapes:PersonMentionShape`, `mentionshapes:OrganizationMentionShape`, `sashapes:ServiceAccountShape` and `sashapes:AccessCodeShape`, so `other/shacl/mentions-shacl.ttl` and `other/shacl/service-accounts-shacl.ttl` load beside it.
+
+### Legacy Ontology Validation
+
+`other/shacl/legacy-shacl.ttl` runs against individual graphs (the template pass). See [Validation](example.md#validation).
 
 ## Offers Ontology
 

@@ -1,0 +1,250 @@
+@prefix : <http://mee.foundation/ontologies/legacy/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix legacy: <http://mee.foundation/ontologies/legacy#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix mentionshapes: <http://mee.foundation/ontologies/mention/shapes#> .
+@prefix serviceaccounts: <http://mee.foundation/ontologies/service-accounts#> .
+@prefix sashapes: <http://mee.foundation/ontologies/service-accounts/shapes#> .
+@prefix sources: <http://mee.foundation/ontologies/sources#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<http://mee.foundation/ontologies/legacy/shapes> rdf:type owl:Ontology ;
+    owl:imports <http://mee.foundation/ontologies/legacy> ;
+    owl:versionIRI <http://mee.foundation/ontologies/legacy/shapes/1.0.0> ;
+    dc:date "2026-12-31"^^xsd:date ;
+    rdfs:label "Legacy Template SHACL Shapes"@en ;
+    rdfs:comment """SHACL shapes for validating graphs carrying pod:shape
+                    legacyshapes:LegacyPlanShape. Targets legacy:LegacyPlan individuals directly,
+                    and validates each part of the plan through its own component shape: people
+                    through mentionshapes:PersonMentionShape, a login through
+                    sashapes:ServiceAccountShape and an access code through
+                    sashapes:AccessCodeShape. A document's files are validated by
+                    other/shacl/sources-shacl.ttl, as any graph's files are. The plan is its form's
+                    topic, so :LegacyPlanShape names no pod:topicProperty. Paired with
+                    other/legacy.ttl, the ontology it validates."""@en .
+
+
+#################################################################
+#  Legacy Plan Shape
+#  Targets legacy:LegacyPlan individuals, the form's topic.
+#  Required: person (1..1)
+#  Optional: personInCharge, notify, document, account, accessCode (0..n each),
+#            funeralWishes, dependentsCare, otherInstructions (0..1 each)
+#################################################################
+
+:LegacyPlanShape
+    a sh:NodeShape ;
+    sh:targetClass legacy:LegacyPlan ;
+    sh:message "A Legacy Plan must name the one person whose plan it is."@en ;
+
+    sh:property [
+        sh:path legacy:person ;
+        sh:class persona:Person ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Person"@en ;
+        sh:message "A Legacy Plan must name exactly one persona:Person, via legacy:person."@en
+    ] ;
+
+    sh:property [
+        sh:path legacy:personInCharge ;
+        sh:class mention:PersonMention ;
+        dash:editor dash:DetailsEditor ;
+        sh:node mentionshapes:PersonMentionShape ;
+        sh:name "Who is in charge"@en ;
+        sh:message "Each person in charge must be a mention:PersonMention."@en
+    ] ;
+
+    sh:property [
+        sh:path legacy:notify ;
+        sh:class legacy:PersonToNotify ;
+        dash:editor dash:DetailsEditor ;
+        sh:node :PersonToNotifyShape ;
+        sh:name "People to notify"@en ;
+        sh:message "Each person to notify must be a legacy:PersonToNotify."@en
+    ] ;
+
+    sh:property [
+        sh:path legacy:document ;
+        sh:class legacy:ImportantDocument ;
+        dash:editor dash:DetailsEditor ;
+        sh:node :ImportantDocumentShape ;
+        sh:name "Important documents"@en ;
+        sh:message "Each important document must be a legacy:ImportantDocument."@en
+    ] ;
+
+    sh:property [
+        sh:path legacy:account ;
+        sh:class legacy:AccountToSettle ;
+        dash:editor dash:DetailsEditor ;
+        sh:node :AccountToSettleShape ;
+        sh:name "Accounts"@en ;
+        sh:message "Each account must be a legacy:AccountToSettle."@en
+    ] ;
+
+    sh:property [
+        sh:path legacy:accessCode ;
+        sh:class serviceaccounts:AccessCode ;
+        dash:editor dash:DetailsEditor ;
+        sh:node sashapes:AccessCodeShape ;
+        sh:name "Access codes"@en ;
+        sh:message "Each access code must be a serviceaccounts:AccessCode."@en
+    ] ;
+
+    sh:property [
+        sh:path legacy:funeralWishes ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "Funeral wishes"@en ;
+        sh:message "A Legacy Plan may have at most one funeral wishes text, a string."@en
+    ] ;
+
+    sh:property [
+        sh:path legacy:dependentsCare ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "Care of dependents and pets"@en ;
+        sh:message "A Legacy Plan may have at most one care of dependents text, a string."@en
+    ] ;
+
+    sh:property [
+        sh:path legacy:otherInstructions ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "Other instructions"@en ;
+        sh:message "A Legacy Plan may have at most one other instructions text, a string."@en
+    ] .
+
+
+#################################################################
+#  Person to Notify Shape
+#  Reached from :LegacyPlanShape. A person mention (exactly one name as
+#  written, at most one confirmed person).
+#  Optional: relationship (0..1), contactPhone (0..n), contactEmail (0..n)
+#################################################################
+
+:PersonToNotifyShape
+    a sh:NodeShape ;
+    sh:targetClass legacy:PersonToNotify ;
+    sh:node mentionshapes:PersonMentionShape ;
+    sh:message "A Person to Notify is a person mention: the name as entered, and the person once confirmed."@en ;
+
+    sh:property [
+        sh:path legacy:relationship ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "Relationship"@en ;
+        sh:message "A Person to Notify may have at most one relationship, a string."@en
+    ] ;
+
+    sh:property [
+        sh:path legacy:contactPhone ;
+        sh:datatype xsd:string ;
+        sh:name "Phone"@en ;
+        sh:message "Each contact phone is a string."@en
+    ] ;
+
+    sh:property [
+        sh:path legacy:contactEmail ;
+        sh:datatype xsd:string ;
+        sh:name "Email"@en ;
+        sh:message "Each contact email is a string."@en
+    ] .
+
+
+#################################################################
+#  Important Document Shape
+#  Reached from :LegacyPlanShape.
+#  Required: documentName (1..1), and whereKept or copy
+#  Optional: whereKept (0..1), copy (0..n, a sources:SourceItem)
+#################################################################
+
+:ImportantDocumentShape
+    a sh:NodeShape ;
+    sh:targetClass legacy:ImportantDocument ;
+    sh:message "An Important Document must have one name, and carry a copy, where the original is kept, or both."@en ;
+
+    sh:property [
+        sh:path legacy:documentName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Document"@en ;
+        sh:message "An Important Document must have exactly one document name, a string."@en
+    ] ;
+
+    sh:property [
+        sh:path legacy:whereKept ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "Where the original is kept"@en ;
+        sh:message "An Important Document may say where the original is kept at most once, as a string."@en
+    ] ;
+
+    sh:property [
+        sh:path legacy:copy ;
+        sh:class sources:SourceItem ;
+        dash:editor dash:DetailsEditor ;
+        sh:name "Copy"@en ;
+        sh:message "Each copy must be a sources:SourceItem, a file of the graph."@en
+    ] ;
+
+    sh:or ( [ sh:property [ sh:path legacy:whereKept ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path legacy:copy ; sh:minCount 1 ] ] ) .
+
+
+#################################################################
+#  Account to Settle Shape
+#  Reached from :LegacyPlanShape.
+#  Required: heldWith (1..1, a mention:OrganizationMention)
+#  Optional: accountNumber, instruction, login (0..1 each)
+#################################################################
+
+:AccountToSettleShape
+    a sh:NodeShape ;
+    sh:targetClass legacy:AccountToSettle ;
+    sh:message "An Account to Settle must name the one organization it is held with."@en ;
+
+    sh:property [
+        sh:path legacy:heldWith ;
+        sh:class mention:OrganizationMention ;
+        dash:editor dash:DetailsEditor ;
+        sh:node mentionshapes:OrganizationMentionShape ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Held with"@en ;
+        sh:message "An Account to Settle must name exactly one organization, a mention:OrganizationMention, via legacy:heldWith."@en
+    ] ;
+
+    sh:property [
+        sh:path legacy:accountNumber ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "Account number"@en ;
+        sh:message "An Account to Settle may have at most one account number, a string."@en
+    ] ;
+
+    sh:property [
+        sh:path legacy:instruction ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "What to do"@en ;
+        sh:message "An Account to Settle may have at most one instruction, a string."@en
+    ] ;
+
+    sh:property [
+        sh:path legacy:login ;
+        sh:class serviceaccounts:ServiceAccount ;
+        dash:editor dash:DetailsEditor ;
+        sh:node sashapes:ServiceAccountShape ;
+        sh:maxCount 1 ;
+        sh:name "Login"@en ;
+        sh:message "An Account to Settle may have at most one login, a serviceaccounts:ServiceAccount."@en
+    ] .

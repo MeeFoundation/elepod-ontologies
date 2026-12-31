@@ -8,8 +8,8 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.61.0> ;
-    dc:date "2026-12-30"^^xsd:date ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.62.0> ;
+    dc:date "2026-12-31"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
 
@@ -20,12 +20,12 @@
 
 podcat:PodCategoryScheme rdf:type skos:ConceptScheme ;
     rdfs:label "Category Scheme"@en ;
-    rdfs:comment """The SKOS concept scheme holding every category of information a user tracks about a person, an organization or a pet. Every podcat: concept in this file carries skos:inScheme podcat:PodCategoryScheme — this is what identifies a concept as one of this app's own category concepts, skos:Concept being the sole rdf:type every concept carries. Rooted at three top concepts, podcat:Person, podcat:Organization and podcat:Pet (skos:hasTopConcept), with every other concept reachable from one of the three by following skos:broader (asserted child → parent, at most one step at a time) — except a qualifier, a member of the podcat:Qualifiers collection, which sits under no concept and qualifies whatever other category tags a pod carries. skos:broader is a topical/thesaurus relation, not OWL subsumption: podcat:Vehicles skos:broader podcat:Person does not mean a vehicle is a kind of person, only that Vehicles is a narrower topic within the Person-rooted branch of information about one person's life — the same is true of every other skos:broader edge in this scheme. This scheme is the only hierarchy in the model, and it is what makes a tag search broaden. A pod carries zero or more of these concepts as its pod:categoryTag values (pod.ttl), each member's own, all beneath the one top concept its pod:PodSpace is rooted at (pod:spaceRoot) — podcat:Person for a space holding a person's life, podcat:Organization for an organization's, podcat:Pet for a pet's; searching for a concept matches every pod tagged with it or with any concept beneath it by skos:broader, transitively — and, for a category extension's concept, by its skos:broadMatch into this scheme. A pod tagged podcat:ImmediateFamily is therefore found by a search for podcat:Family and for podcat:Person, those broader tags being implied and never stored. pod:category (pod.ttl) is used only by a pod:TemplatePod, naming the one concept it is a template for."""@en ;
+    rdfs:comment """The SKOS concept scheme holding every category of information a user tracks about a person, an organization or a pet. Every podcat: concept in this file carries skos:inScheme podcat:PodCategoryScheme — this is what identifies a concept as one of this app's own category concepts, skos:Concept being the sole rdf:type every concept carries. Rooted at three top concepts, podcat:Person, podcat:Organization and podcat:Pet (skos:hasTopConcept), with every other concept reachable from one of the three by following skos:broader (asserted child → parent, at most one step at a time) — except a qualifier, a member of the podcat:Qualifiers collection, which sits under no concept and qualifies whatever other category tags a pod carries. skos:broader is a topical/thesaurus relation, not OWL subsumption: podcat:Vehicles skos:broader podcat:Person does not mean a vehicle is a kind of person, only that Vehicles is a narrower topic within the Person-rooted branch of information about one person's life — the same is true of every other skos:broader edge in this scheme. This scheme is the only hierarchy in the model, and it is what makes a tag search broaden. A pod carries zero or more of these concepts as its pod:categoryTag values (pod.ttl), each member's own, all beneath the one top concept its pod:PodSpace is rooted at (pod:spaceRoot) — podcat:Person for a space holding a person's life, podcat:Organization for an organization's, podcat:Pet for a pet's; searching for a concept matches every pod tagged with it or with any concept beneath it by skos:broader, transitively — and, for a category extension's concept, by its skos:broadMatch into this scheme. A pod tagged podcat:ImmediateFamily is therefore found by a search for podcat:FamilyHousehold and for podcat:Person, those broader tags being implied and never stored. pod:category (pod.ttl) is used only by a pod:TemplatePod, naming the one concept it is a template for."""@en ;
     skos:scopeNote """Shared rules, which a concept's skos:scopeNote cites by name (categories.md states each in full):
 One pod per unit: An entry's Holds names the unit one pod holds — a policy, a loan, a vehicle, a firm. One pod covers however many things that unit covers: one policy pod covers every vehicle or home it insures, and one bank pod every account and card held there. A unit spanning two kinds carries both tags.
 Firm pod: A firm the organization deals with — a customer, prospect, supplier, partner, analyst firm, media outlet or law firm — has one relationship pod in the organization's space, tagged with what the firm is to the organization and holding what the firm is: its name, size, website and anything else its form records. That pod stays there once the firm has a pod space of its own. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the firm once you keep any such pod, where its people are tagged with what they are to the firm, usually podcat:Employees. Until then, its people are members of its relationship pod or are named in its content. A person who works alone, or at a firm the organization keeps no pod for, has a pod of their own in the firm's category.
 Ended → Former: A pod about a relationship or a standing thing that has ended carries podcat:Former, and keeps its other tags. There are three exceptions: Retag rather than mark. When a role or status changes but the relationship goes on, the tag changes instead: a prospect that becomes a customer is retagged Customers, a candidate who is hired Employees, and a reporting line or a working relationship that ends while the person stays (Direct Reports, Managers, Colleagues) loses its tag. Former marks the whole pod, so it is added only when the whole relationship has ended. Dated things need nothing. A pod whose own dates make it past — an expired document, a medication course run to its planned end, a tax year, a project, a meeting, an event — needs no qualifier. A document surrendered or replaced before it expires does carry Former. Relatives are never Former. When a marriage ends, the former spouse's pod is retagged; a relative or pet who has died carries podcat:Deceased. A pet given away or rehomed is the exception, and carries Former.
-Family first: A relative's pod carries Family tags only, even when the relative is also a friend, a colleague or a caregiver: family takes precedence over Friends & Others and Work. Someone else's relative, such as a friend's child, is not your family, and is tagged with what they are to you.
+Family first: A relative's pod carries only the relative categories — Immediate Family, Extended Family and In-Laws / Step-Family — even when the relative is also a friend, a colleague or a caregiver: family takes precedence over Friends & Others and Work. Someone else's relative, such as a friend's child, is not your family, and is tagged with what they are to you.
 Whose life: A pod goes in the pod space of the party whose life it is part of, whoever it is about: a child's school in the child's space, a caregiver in the space of the person cared for, a pet's medical care in the pet's space. A pod that serves several parties' lives, such as one policy covering several pets, sits in one of their spaces, chosen by the user.
 Known through work: A person known through work is placed by the reach of the working relationship. Someone never met is kept beside the organization that captured them, tagged podcat:Contacts or named in a firm's pod; someone met within one organizational setting has a pod in that setting's space, tagged with what they are there; and someone whose working relationship spans more than one setting is a colleague, with a podcat:Colleagues pod in your default space."""@en ;
     skos:hasTopConcept podcat:Person, podcat:Organization, podcat:Pet .
@@ -81,7 +81,7 @@ podcat:Deceased rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "A pod about a person or pet who has died."@en ;
     skos:scopeNote """Holds: The pod about the one who died — a relative, a friend, a pet — not every pod about their life, and never a pod about yourself.
-Rules: It qualifies the pod's other category tags, and the pod keeps them: a parent who has died is still tagged Immediate Family, so a search for Family finds the pod and a search for Deceased finds every such pod. A pod carries Deceased or podcat:Former, never both; an organization that has closed is Former."""@en .
+Rules: It qualifies the pod's other category tags, and the pod keeps them: a parent who has died is still tagged Immediate Family, so a search for Family & Household finds the pod and a search for Deceased finds every such pod. A pod carries Deceased or podcat:Former, never both; an organization that has closed is Former."""@en .
 
 #################################################################
 #    Personal concepts
@@ -97,7 +97,7 @@ podcat:Community rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "The people and groups in your life outside your family."@en ;
     skos:scopeNote """Holds: Friends, neighbors and acquaintances, colleagues whose working relationship with you is your own, and the clubs, charities, faith groups, support groups and other groups you belong to.
-Not here: relatives → podcat:Family; your employer and your own working life → podcat:Work."""@en .
+Not here: relatives, and the household you live in → podcat:FamilyHousehold; your employer and your own working life → podcat:Work."""@en .
 
 
 #################################################################
@@ -109,7 +109,7 @@ podcat:HomeBelongings rdf:type skos:Concept ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Where you live and what you own — your homes, the firms that serve them, and your possessions."@en ;
-    skos:scopeNote """Not here: cars and other vehicles → podcat:Vehicles; a home's loan → podcat:Mortgages; its insurance → podcat:HomeInsurance."""@en .
+    skos:scopeNote """Not here: the people you live with, and what the household keeps together → podcat:FamilyHousehold; cars and other vehicles → podcat:Vehicles; a home's loan → podcat:Mortgages; its insurance → podcat:HomeInsurance."""@en .
 
 
 #################################################################
@@ -151,22 +151,22 @@ Not here: groups a more specific category covers, such as podcat:SportsEntertain
 
 
 #################################################################
-#    podcat:Family and narrower concepts
+#    podcat:FamilyHousehold and narrower concepts
 #################################################################
 
-podcat:Family rdf:type skos:Concept ;
-    skos:prefLabel "Family"@en ;
+podcat:FamilyHousehold rdf:type skos:Concept ;
+    skos:prefLabel "Family & Household"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    skos:definition "Your relatives, the pets you count among them, and the people who care for your family."@en ;
-    skos:scopeNote """Holds: A pod tagged Family itself holds your ancestry and family history — family trees, genealogy research, and ancestors whose connection to you is unconfirmed.
-Not here: genealogy pursued as a hobby → podcat:HobbiesTopics; your own life story → podcat:LifeStory.
-Rules: Family first: a relative's pod carries only Family tags, even when the relative is also a friend or a colleague. Relatives are never Former: when a marriage ends, the former spouse's pod is retagged — Immediate Family removed, and Friends & Others or In-Laws / Step-Family added as fits — and the pod of a relative or pet who has died carries podcat:Deceased. A pet given away or rehomed is the exception, and its pod carries podcat:Former. An ancestor whose connection is confirmed may have a pod of their own under Extended Family, with podcat:Deceased.
-Notes: A search for Family finds every relative's, pet's and caregiver's pod. skos:broader is topical, so placing Pets here says a pet is part of your family, not that it is a person."""@en .
+    skos:definition "The people and pets you count as family, the household you live in, and what it keeps together."@en ;
+    skos:scopeNote """Holds: A pod tagged Family & Household itself holds a matter of the whole household that no narrower category covers — chores, house rules, who does what — or your ancestry and family history: family trees, genealogy research, and ancestors whose connection to you is unconfirmed.
+Not here: the home itself, the firms that serve it and the things in it → podcat:HomeBelongings; a housemate who is neither a relative nor your partner → podcat:FriendsOthers; the payment cards a household shares → podcat:PaymentCards; genealogy pursued as a hobby → podcat:HobbiesTopics; your own life story → podcat:LifeStory.
+Rules: Family first: a relative's pod carries only the relative categories, even when the relative is also a friend or a colleague. Relatives are never Former: when a marriage ends, the former spouse's pod is retagged — Immediate Family removed, and Friends & Others or In-Laws / Step-Family added as fits — and the pod of a relative or pet who has died carries podcat:Deceased. A pet given away or rehomed is the exception, and its pod carries podcat:Former. An ancestor whose connection is confirmed may have a pod of their own under Extended Family, with podcat:Deceased.
+Notes: This area is the people and what they run together; podcat:HomeBelongings is the place and the possessions. A search for Family & Household finds every relative's, pet's and caregiver's pod, and the household's emergency plan, passwords and legacy plans. skos:broader is topical, so placing Pets here says a pet is part of your family, not that it is a person."""@en .
 
 podcat:ImmediateFamily rdf:type skos:Concept ;
     skos:prefLabel "Immediate Family"@en ;
-    skos:broader podcat:Family ;
+    skos:broader podcat:FamilyHousehold ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Your closest living relatives — parents, siblings, spouses or partners, and children."@en ;
     skos:scopeNote """Not here: prenatal care → podcat:Medical, in the expecting parent's space.
@@ -174,19 +174,19 @@ Rules: A child on the way is tagged here before birth, in a pod space of their o
 
 podcat:ExtendedFamily rdf:type skos:Concept ;
     skos:prefLabel "Extended Family"@en ;
-    skos:broader podcat:Family ;
+    skos:broader podcat:FamilyHousehold ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Relatives outside your immediate family — grandparents, aunts, uncles, cousins, nieces and nephews."@en .
 
 podcat:InLawsStepFamily rdf:type skos:Concept ;
     skos:prefLabel "In-Laws / Step-Family"@en ;
-    skos:broader podcat:Family ;
+    skos:broader podcat:FamilyHousehold ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Relatives gained through marriage or legal guardianship — a spouse's parents and siblings, or children from a previous relationship."@en .
 
 podcat:Pets rdf:type skos:Concept ;
     skos:prefLabel "Pets"@en ;
-    skos:broader podcat:Family ;
+    skos:broader podcat:FamilyHousehold ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "A pet in your life, counted as part of your family."@en ;
     skos:scopeNote """Holds: The pod about the pet itself, as a pod about a relative is about that person.
@@ -194,12 +194,41 @@ Rules: Whose life: everything about the pet's own life — its medical care, fee
 
 podcat:Caregivers rdf:type skos:Concept ;
     skos:prefLabel "Caregivers"@en ;
-    skos:broader podcat:Family ;
+    skos:broader podcat:FamilyHousehold ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "A person or service that cares for someone in your family."@en ;
     skos:scopeNote """Holds: One pod per caregiver or provider — a babysitter, nanny or au pair; a daycare center or after-school program; or a home aide or companion who helps an aging parent with daily living.
 Not here: clinical care at home, such as home nursing → podcat:MedicalProviders; a child's school → podcat:Education; a pet's sitter or walker → podcat:PetSitters.
 Rules: Whose life: the pod sits in the pod space of the person being cared for. Family first: a relative who looks after a child is tagged from Family's relative categories alone. Ended → Former: a caregiver who no longer works for you."""@en .
+
+podcat:Emergency rdf:type skos:Concept ;
+    skos:prefLabel "Emergency"@en ;
+    skos:broader podcat:FamilyHousehold ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    skos:definition "What a household and the people who help it need in an emergency."@en ;
+    skos:scopeNote """Holds: One pod per household, shared with the people in it, or one per person living alone — whom to call and in what order; the household's plan: where to meet, how to leave, and where the water, gas and electric shutoffs are; and, for each person the plan covers, what responders need to know, such as allergies and medical history, which each member states for themselves.
+Not here: the medical records themselves → podcat:Medical; the health care proxy agreement → podcat:Legal; what those you leave behind will need when you die → podcat:LegacyPlans.
+Rules: A person living alone keeps the pod in their own pod space.
+Notes: Much of it also lives in other pods — a doctor in podcat:PrimaryCarePhysicians, a health care proxy in podcat:Legal — and the app offers to update every copy when the user changes one."""@en .
+
+podcat:Passwords rdf:type skos:Concept ;
+    skos:prefLabel "Passwords"@en ;
+    skos:broader podcat:FamilyHousehold ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    skos:definition "The logins and access codes you and your household share, gathered in one place."@en ;
+    skos:scopeNote """Holds: One pod per household, shared with the people in it, or one per person — the logins for any company's online account, and the codes for doors, alarms, Wi-Fi networks and safes.
+Not here: the company itself, and its own record of your account → that company's pod, such as podcat:Companies, podcat:BankingPayments, podcat:HomeProviders, podcat:TravelProviders or podcat:SportsEntertainment; payment cards → podcat:PaymentCards.
+Notes: A login often also lives in its company's pod; a member copies it here as their own claim, and the app offers to update every copy when the user changes one. A copy can also sit in a podcat:LegacyPlans pod, for those who will need it when you die."""@en .
+
+podcat:LegacyPlans rdf:type skos:Concept ;
+    skos:prefLabel "Legacy Plans"@en ;
+    skos:broader podcat:FamilyHousehold ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    skos:definition "Everything the people you leave behind will need when you die, gathered in one place."@en ;
+    skos:scopeNote """Holds: One pod per person, complete enough to be used, or printed, on its own — whom to notify, and who is in charge; the will, any trust, insurance policies and other important documents, each as a copy, where the original is kept, or both; your accounts, with their logins and what to do with each; the codes for phones, safes and doors; your funeral wishes; the care of dependents and pets; and letters to those you love.
+Not here: the funeral itself → podcat:Funerals; memoirs and written memories → podcat:LifeStory; what a household does in an emergency → podcat:Emergency; hospice and other care at the end of life → podcat:Medical.
+Rules: Whose life: the pod sits in the pod space of the person whose plans they are, so an aging parent's sits in the parent's space. It never carries podcat:Deceased, which belongs on the pod about the person.
+Notes: Much of it also lives in other pods, and stays there — a will in podcat:Legal, a policy in podcat:Insurance, an account in podcat:BankingPayments, a login in podcat:Passwords. A member copies it here as their own claim, and the app offers to update every copy when the user changes one. Every member of the pod can read all of it, logins included, and nobody else can, so it is shared before it is needed."""@en .
 
 
 #################################################################
@@ -211,8 +240,9 @@ podcat:FriendsOthers rdf:type skos:Concept ;
     skos:broader podcat:Community ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "People you know socially who are not family — friends, acquaintances, neighbors and other connections."@en ;
-    skos:scopeNote """Not here: anyone a more specific category covers — a bookkeeper you know → podcat:Advisory; your primary care physician → podcat:PrimaryCarePhysicians; your children's babysitter → podcat:Caregivers; a colleague → podcat:Colleagues.
-Rules: A colleague who has become a friend carries both Friends & Others and Colleagues for as long as you work together, and keeps Friends & Others when the work ends: once a friend, always a friend. Family first: a relative is never tagged here, even when also a friend. A friend's relative you know through them is tagged here rather than from Family, since they are the friend's family, not yours; the relationship between them is recorded in the pod's content."""@en .
+    skos:scopeNote """Holds: One pod per person, a housemate who is neither a relative nor your partner included.
+Not here: anyone a more specific category covers — a bookkeeper you know → podcat:Advisory; your primary care physician → podcat:PrimaryCarePhysicians; your children's babysitter → podcat:Caregivers; a colleague → podcat:Colleagues.
+Rules: A colleague who has become a friend carries both Friends & Others and Colleagues for as long as you work together, and keeps Friends & Others when the work ends: once a friend, always a friend. Family first: a relative is never tagged here, even when also a friend. A friend's relative you know through them is tagged here rather than as a relative, since they are the friend's family, not yours; the relationship between them is recorded in the pod's content."""@en .
 
 #################################################################
 #    podcat:Work and narrower concepts
@@ -233,7 +263,7 @@ podcat:Colleagues rdf:type skos:Concept ;
     skos:definition "People whose working relationship with you is your own, spanning more than one organizational setting."@en ;
     skos:scopeNote """Holds: One pod per person you have met at least once, online or in person, and had an exchange with, in more than one organizational setting — coworkers who have moved with you or on from you, people at a firm who have moved to another, people who work with several firms you deal with, and people you kept working with after the dealing that introduced you ended. You may also tag someone here sooner, when you expect the relationship to outlast the dealing.
 Not here: your employer itself → podcat:Work; someone you know only within one setting → a pod in the space you keep for it, tagged podcat:Employees, podcat:Consultants, podcat:Candidates, podcat:Advisors, podcat:Directors, podcat:Contacts, podcat:Analysts or podcat:Journalists, or a name in a customer's, supplier's or partner's pod there; someone you have never met → beside the organization that captured them (see podcat:Contacts).
-Rules: Known through work: someone known within one setting is tagged here only when you keep no space for that setting. A pod between you and a colleague is about your relationship and stays in your default space; a pod about their place in an organization's life may sit in that organization's space beside it. A colleague who is also a friend carries podcat:FriendsOthers as well; a friend you know through work within one setting has a pod in your default space tagged podcat:FriendsOthers alone. Retag rather than mark: when you no longer work together the Colleagues tag is removed, since podcat:Former would mark the whole pod, friendship included; a friend keeps Friends & Others. Family first: a relative you work with is tagged from podcat:Family only."""@en .
+Rules: Known through work: someone known within one setting is tagged here only when you keep no space for that setting. A pod between you and a colleague is about your relationship and stays in your default space; a pod about their place in an organization's life may sit in that organization's space beside it. A colleague who is also a friend carries podcat:FriendsOthers as well; a friend you know through work within one setting has a pod in your default space tagged podcat:FriendsOthers alone. Retag rather than mark: when you no longer work together the Colleagues tag is removed, since podcat:Former would mark the whole pod, friendship included; a friend keeps Friends & Others. Family first: a relative you work with is tagged from the relative categories under podcat:FamilyHousehold only."""@en .
 
 
 #################################################################
@@ -255,30 +285,6 @@ podcat:IdVerification rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Companies that verify who you are, or one fact about you such as your age, and issue you a credential attesting to it."@en ;
     skos:scopeNote """Holds: Age-verification providers, identity-proofing services and other credential issuers. The pod holds the credentials a provider issued you, as files, alongside that provider as an s:WebsiteService member."""@en .
-
-podcat:Passwords rdf:type skos:Concept ;
-    skos:prefLabel "Passwords"@en ;
-    skos:broader podcat:Companies ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    skos:definition "The logins and access codes you and your household share, gathered in one place."@en ;
-    skos:scopeNote """Holds: One pod per household, shared with the people in it, or one per person — the logins for any company's online account, and the codes for doors, alarms, Wi-Fi networks and safes.
-Not here: the company itself, and its own record of your account → that company's pod, such as podcat:Companies, podcat:BankingPayments, podcat:HomeProviders, podcat:TravelProviders or podcat:SportsEntertainment; payment cards → podcat:PaymentCards.
-Notes: A login often also lives in its company's pod; a member copies it here as their own claim, and the app offers to update every copy when the user changes one."""@en .
-
-
-#################################################################
-#    podcat:Emergency (area)
-#################################################################
-
-podcat:Emergency rdf:type skos:Concept ;
-    skos:prefLabel "Emergency"@en ;
-    skos:broader podcat:Person ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    skos:definition "What a household and the people who help it need in an emergency."@en ;
-    skos:scopeNote """Holds: One pod per household, shared with the people in it, or one per person living alone — whom to call and in what order; the household's plan: where to meet, how to leave, and where the water, gas and electric shutoffs are; and, for each person the plan covers, what responders need to know, such as allergies and medical history, which each member states for themselves.
-Not here: the medical records themselves → podcat:Medical; the health care proxy agreement → podcat:Legal.
-Rules: A person living alone keeps the pod in their own pod space.
-Notes: Much of it also lives in other pods — a doctor in podcat:PrimaryCarePhysicians, a health care proxy in podcat:Legal — and the app offers to update every copy when the user changes one."""@en .
 
 
 #################################################################
@@ -304,7 +310,7 @@ podcat:BankingPayments rdf:type skos:Concept ;
     skos:definition "A bank, credit union or payment service that holds your everyday money or moves it for you."@en ;
     skos:scopeNote """Holds: One pod per firm — checking and savings accounts, debit cards, and the payment and money-transfer services you use to pay for things or send money to family and friends.
 Not here: a credit card → podcat:LendingCredit; the cards you and your household carry, gathered in one place → podcat:PaymentCards; the logins you and your household share, gathered in one place → podcat:Passwords.
-Notes: The bank's own record of a debit card stays here; a copy of it can sit in a podcat:PaymentCards pod. Its online account stays here too; a copy of its login can sit in a podcat:Passwords pod."""@en .
+Notes: The bank's own record of a debit card stays here; a copy of it can sit in a podcat:PaymentCards pod. Its online account stays here too; a copy of its login can sit in a podcat:Passwords pod. A copy of the account and its login can also sit in a podcat:LegacyPlans pod."""@en .
 
 podcat:Investing rdf:type skos:Concept ;
     skos:prefLabel "Investing"@en ;
@@ -354,7 +360,8 @@ podcat:Insurance rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "An insurance policy that protects you and your family against financial loss, such as life, disability or umbrella insurance."@en ;
     skos:scopeNote """Holds: One pod per policy — its insurer, coverage and claims.
-Not here: a vehicle policy → podcat:AutoInsurance; a homeowners or renters policy → podcat:HomeInsurance; health coverage → podcat:MedicalInsurance, podcat:Dental and podcat:Vision; a pet's coverage → podcat:PetInsurance, in that pet's own space."""@en .
+Not here: a vehicle policy → podcat:AutoInsurance; a homeowners or renters policy → podcat:HomeInsurance; health coverage → podcat:MedicalInsurance, podcat:Dental and podcat:Vision; a pet's coverage → podcat:PetInsurance, in that pet's own space.
+Notes: The policy stays here; a copy of it can sit in a podcat:LegacyPlans pod."""@en .
 
 podcat:AutoInsurance rdf:type skos:Concept ;
     skos:prefLabel "Auto Insurance"@en ;
@@ -380,7 +387,8 @@ podcat:Advisory rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "A person or firm who advises you on your money."@en ;
     skos:scopeNote """Holds: One pod per advisor — a financial planner who helps you plan for retirement, budgeting and taxes; an estate planner who helps you write a will and decide what passes to your children; and an accountant or bookkeeper who tracks your income and expenses or prepares your taxes.
-Not here: the will or trust itself → podcat:Legal; your returns → podcat:Taxes."""@en .
+Not here: the will or trust itself → podcat:Legal; your returns → podcat:Taxes.
+Notes: The advisor stays here; whom to call can be copied into a podcat:LegacyPlans pod."""@en .
 
 podcat:Taxes rdf:type skos:Concept ;
     skos:prefLabel "Taxes"@en ;
@@ -407,8 +415,8 @@ podcat:Medical rdf:type skos:Concept ;
     skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Medical care, as opposed to dental or vision care."@en ;
-    skos:scopeNote """Holds: Diagnoses, treatments, providers, insurance, and the pharmacies that fill your prescriptions.
-Not here: the summary of it that responders need → podcat:Emergency."""@en .
+    skos:scopeNote """Holds: Diagnoses, treatments, providers, insurance, the pharmacies that fill your prescriptions, and hospice and other care at the end of life.
+Not here: the summary of it that responders need → podcat:Emergency; what those you leave behind will need when you die → podcat:LegacyPlans."""@en .
 
 podcat:MedicalHistory rdf:type skos:Concept ;
     skos:prefLabel "Medical History"@en ;
@@ -515,7 +523,7 @@ podcat:LifeStory rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Your own story and inner life."@en ;
     skos:scopeNote """Holds: Journals and diaries, including a log of what you did each day, week, month or year, which some people keep as a calendar; an autobiography or life timeline, memoirs and written memories, personal reflections such as values, resolutions and gratitude, and biographies of you written for personal rather than professional use.
-Not here: your resume/CV and professional bios → podcat:Work; personality self-assessments → podcat:Personality; the favorites and interests themselves, including those from your childhood → podcat:SportsEntertainment and podcat:HobbiesTopics."""@en .
+Not here: your resume/CV and professional bios → podcat:Work; personality self-assessments → podcat:Personality; the favorites and interests themselves, including those from your childhood → podcat:SportsEntertainment and podcat:HobbiesTopics; letters to be read when you die → podcat:LegacyPlans."""@en .
 
 #################################################################
 #    podcat:Occasions and narrower concepts
@@ -557,7 +565,8 @@ podcat:Funerals rdf:type skos:Concept ;
     skos:prefLabel "Funerals"@en ;
     skos:broader podcat:Occasions ;
     skos:inScheme podcat:PodCategoryScheme ;
-    skos:definition "A funeral, memorial or wake you are part of or attending."@en .
+    skos:definition "A funeral, memorial or wake you are part of or attending."@en ;
+    skos:scopeNote """Not here: the wishes someone leaves for their own funeral → podcat:LegacyPlans."""@en .
 
 
 #################################################################
@@ -684,7 +693,8 @@ podcat:Legal rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Legal matters, contracts, agreements, trusts and wills, and the lawyers and law firms you work with."@en ;
     skos:scopeNote """Holds: Includes durable power of attorney and health care proxy agreements.
-Not here: the household's emergency plan → podcat:Emergency."""@en .
+Not here: the household's emergency plan → podcat:Emergency.
+Notes: A will, trust or power of attorney stays here; a copy of it, or a note of where the original is kept, can sit in a podcat:LegacyPlans pod."""@en .
 
 #################################################################
 #    podcat:Travel

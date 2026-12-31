@@ -65,6 +65,10 @@
          uri="file:/Users/paul/GitHub/elepod-ontologies/other/emergency.ttl"/>
     <uri id="emergency-shacl"             name="http://mee.foundation/ontologies/emergency/shapes"
          uri="file:/Users/paul/GitHub/elepod-ontologies/other/shacl/emergency-shacl.ttl"/>
+    <uri id="legacy"                      name="http://mee.foundation/ontologies/legacy"
+         uri="file:/Users/paul/GitHub/elepod-ontologies/other/legacy.ttl"/>
+    <uri id="legacy-shacl"                name="http://mee.foundation/ontologies/legacy/shapes"
+         uri="file:/Users/paul/GitHub/elepod-ontologies/other/shacl/legacy-shacl.ttl"/>
     <uri id="mentions"                    name="http://mee.foundation/ontologies/mention"
          uri="file:/Users/paul/GitHub/elepod-ontologies/other/mentions.ttl"/>
     <uri id="mentions-shacl"              name="http://mee.foundation/ontologies/mention/shapes"

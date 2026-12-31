@@ -89,6 +89,7 @@ ALIAS = {
     "education": "http://mee.foundation/ontologies/education#",
     "marriages": "http://mee.foundation/ontologies/marriages#",
     "emergency": "http://mee.foundation/ontologies/emergency#",
+    "legacy": "http://mee.foundation/ontologies/legacy#",
     "mention": "http://mee.foundation/ontologies/mention#",
     "offers": "http://mee.foundation/ontologies/offers#",
     "sources": "http://mee.foundation/ontologies/sources#",

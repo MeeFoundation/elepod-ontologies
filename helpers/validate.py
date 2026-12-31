@@ -118,6 +118,7 @@ SHAPE_NS = {
     "other/shacl/education-shacl.ttl":    "http://mee.foundation/ontologies/education/shapes#",
     "other/shacl/marriages-shacl.ttl":    "http://mee.foundation/ontologies/marriages/shapes#",
     "other/shacl/emergency-shacl.ttl":    "http://mee.foundation/ontologies/emergency/shapes#",
+    "other/shacl/legacy-shacl.ttl":       "http://mee.foundation/ontologies/legacy/shapes#",
     "other/shacl/mentions-shacl.ttl":     "http://mee.foundation/ontologies/mention/shapes#",
     "persona-ext/shacl/directory-profile-shacl.ttl": "http://mee.foundation/ontologies/directory-profile/shapes#",
     "pod-category-ext/shacl/boston-hub-society-shacl.ttl": "http://mee.foundation/ontologies/pod-category-ext/boston-hub-society/shapes#",
@@ -142,6 +143,7 @@ PREFIX_TO_FILES = {
     "educationshapes": ["other/shacl/education-shacl.ttl"],
     "marriageshapes": ["other/shacl/marriages-shacl.ttl"],
     "emergencyshapes": ["other/shacl/emergency-shacl.ttl"],
+    "legacyshapes": ["other/shacl/legacy-shacl.ttl"],
     "dpshapes": ["persona-ext/shacl/directory-profile-shacl.ttl"],
     "bhsshapes": ["pod-category-ext/shacl/boston-hub-society-shacl.ttl"],
 }
@@ -187,6 +189,7 @@ SHAPE_TO_FILE = {
     "EducationRecordShape":          "other/shacl/education-shacl.ttl",
     "MarriageRecordShape":           "other/shacl/marriages-shacl.ttl",
     "EmergencyPlanShape":            "other/shacl/emergency-shacl.ttl",
+    "LegacyPlanShape":               "other/shacl/legacy-shacl.ttl",
     "DirectoryProfileShape":         "persona-ext/shacl/directory-profile-shacl.ttl",
     "MemberShape":                   "pod-category-ext/shacl/boston-hub-society-shacl.ttl",
 }
@@ -199,6 +202,9 @@ SHAPE_TO_FILE = {
 SHAPE_DEPENDENCIES = {
     "other/shacl/marriages-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
     "other/shacl/emergency-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
+    "other/shacl/legacy-shacl.ttl": [
+        "other/shacl/mentions-shacl.ttl", "other/shacl/service-accounts-shacl.ttl",
+    ],
     "persona-ext/shacl/directory-profile-shacl.ttl": ["other/shacl/mentions-shacl.ttl"],
     "pod-category-ext/shacl/boston-hub-society-shacl.ttl": [
         "other/shacl/mentions-shacl.ttl", "other/shacl/education-shacl.ttl",
@@ -245,7 +251,8 @@ BASE_ONTOLOGY_FILES = [
     "other/pets.ttl", "other/vehicles.ttl", "other/identity-documents.ttl",
     "other/medical.ttl", "other/service-accounts.ttl",
     "other/banking.ttl", "other/residences.ttl", "other/itineraries.ttl",
-    "other/education.ttl", "other/marriages.ttl", "other/emergency.ttl", "other/mentions.ttl",
+    "other/education.ttl", "other/marriages.ttl", "other/emergency.ttl", "other/legacy.ttl",
+    "other/mentions.ttl",
     "other/sources.ttl", "other/offers.ttl",
     "persona-ext/directory-profile.ttl", "persona-ext/acquaintance.ttl",
     "organization.ttl", "service.ttl",

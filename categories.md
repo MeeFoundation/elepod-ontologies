@@ -37,7 +37,7 @@ A pod about a relationship or a standing thing that has ended carries `podcat:Fo
 
 ### Family first
 
-A relative's pod carries Family tags only, even when the relative is also a friend, a colleague or a caregiver: family takes precedence over Friends & Others and Work. Someone else's relative, such as a friend's child, is not your family, and is tagged with what they are to you.
+A relative's pod carries only the relative categories — Immediate Family, Extended Family and In-Laws / Step-Family — even when the relative is also a friend, a colleague or a caregiver: family takes precedence over Friends & Others and Work. Someone else's relative, such as a friend's child, is not your family, and is tagged with what they are to you.
 
 ### Whose life
 
@@ -49,14 +49,17 @@ A person known through work is placed by the reach of the working relationship. 
 
 ## Personal Categories
 
-`podcat:Person` categories organize the information about one person's life, in a pod space rooted at `podcat:Person` — the user's own default space, and one for each other person whose life the user keeps, such as a child or an aging parent. A pod tagged with the bare top concept holds what concerns the person in general. The categories are grouped into fourteen areas, each a concept directly beneath `podcat:Person`, so that a person choosing a tag scans one short list first. That life includes the person's relationships: the people, groups, organizations and pets in it are tagged from the Family, Community, Work and Companies areas, and every other area covers an aspect of the life itself — health, money, home, identity documents and the like.
+`podcat:Person` categories organize the information about one person's life, in a pod space rooted at `podcat:Person` — the user's own default space, and one for each other person whose life the user keeps, such as a child or an aging parent. A pod tagged with the bare top concept holds what concerns the person in general. The categories are grouped into thirteen areas, each a concept directly beneath `podcat:Person`, so that a person choosing a tag scans one short list first. That life includes the person's relationships: the people, groups, organizations and pets in it are tagged from the Family & Household, Community, Work and Companies areas. Family & Household also holds what the household keeps together, and every other area covers an aspect of the life itself — health, money, home, identity documents and the like.
 
-1. **[Family](#family)** — your relatives, the pets you count among them, and the people who care for your family.
+1. **[Family & Household](#family--household)** — the people and pets you count as family, the household you live in, and what it keeps together.
     - **[Immediate Family](#immediate-family)** — your closest living relatives — parents, siblings, spouses or partners, and children.
     - **[Extended Family](#extended-family)** — relatives outside your immediate family — grandparents, aunts, uncles, cousins, nieces and nephews.
     - **[In-Laws / Step-Family](#in-laws--step-family)** — relatives gained through marriage or legal guardianship — a spouse's parents and siblings, or children from a previous relationship.
     - **[Pets](#pets)** — a pet in your life, counted as part of your family.
     - **[Caregivers](#caregivers)** — a person or service that cares for someone in your family.
+    - **[Emergency](#emergency)** — what a household and the people who help it need in an emergency.
+    - **[Passwords](#passwords)** — the logins and access codes you and your household share, gathered in one place.
+    - **[Legacy Plans](#legacy-plans)** — everything the people you leave behind will need when you die, gathered in one place.
 1. **[Community](#community)** — the people and groups in your life outside your family.
     - **[Friends & Others](#friends--others)** — people you know socially who are not family — friends, acquaintances, neighbors and other connections.
     - **[Colleagues](#colleagues)** — people whose working relationship with you is your own, spanning more than one organizational setting.
@@ -75,7 +78,6 @@ A person known through work is placed by the reach of the working relationship. 
     - **[Nutrition](#nutrition)** — nutrition care from a nutritionist or dietitian.
     - **[Mental Health](#mental-health)** — care from a therapist, counselor, psychiatrist or treatment program.
     - **[Physical Therapy](#physical-therapy)** — physical therapy and rehabilitative care.
-1. **[Emergency](#emergency)** — what a household and the people who help it need in an emergency.
 1. **[Money](#money)** — your personal finances — bookkeeping, banking, payment cards, investing, borrowing, insurance, financial advice and taxes.
     - **[Bookkeeping](#bookkeeping)** — budgeting, expense tracking, income, debts, IOUs and savings goals.
     - **[Banking & Payments](#banking--payments)** — a bank, credit union or payment service that holds your everyday money or moves it for you.
@@ -124,7 +126,6 @@ A person known through work is placed by the reach of the working relationship. 
     - **[Life Story](#life-story)** — your own story and inner life.
 1. **[Companies](#companies)** — a catch-all for companies that provide you services or products and that no more specific category covers.
     - **[ID Verification](#id-verification)** — companies that verify who you are, or one fact about you such as your age, and issue you a credential attesting to it.
-    - **[Passwords](#passwords)** — the logins and access codes you and your household share, gathered in one place.
 
 ### Person
 
@@ -134,20 +135,20 @@ The root of one person's life, in a pod space rooted at it.
 
 - **Holds:** A pod tagged with the bare top concept holds what concerns the person in general.
 
-### Family
+### Family & Household
 
-`podcat:Family` · Person › Family
+`podcat:FamilyHousehold` · Person › Family & Household
 
-Your relatives, the pets you count among them, and the people who care for your family.
+The people and pets you count as family, the household you live in, and what it keeps together.
 
-- **Holds:** A pod tagged Family itself holds your ancestry and family history — family trees, genealogy research, and ancestors whose connection to you is unconfirmed.
-- **Not here:** genealogy pursued as a hobby → [`podcat:HobbiesTopics`](#hobbies--topics); your own life story → [`podcat:LifeStory`](#life-story).
-- **Rules:** [Family first](#family-first): a relative's pod carries only Family tags, even when the relative is also a friend or a colleague. Relatives are never [Former](#ended--former): when a marriage ends, the former spouse's pod is retagged — Immediate Family removed, and Friends & Others or In-Laws / Step-Family added as fits — and the pod of a relative or pet who has died carries [`podcat:Deceased`](#deceased). A pet given away or rehomed is the exception, and its pod carries [`podcat:Former`](#former). An ancestor whose connection is confirmed may have a pod of their own under Extended Family, with [`podcat:Deceased`](#deceased).
-- **Notes:** A search for Family finds every relative's, pet's and caregiver's pod. `skos:broader` is topical, so placing Pets here says a pet is part of your family, not that it is a person.
+- **Holds:** A pod tagged Family & Household itself holds a matter of the whole household that no narrower category covers — chores, house rules, who does what — or your ancestry and family history: family trees, genealogy research, and ancestors whose connection to you is unconfirmed.
+- **Not here:** the home itself, the firms that serve it and the things in it → [`podcat:HomeBelongings`](#home--belongings); a housemate who is neither a relative nor your partner → [`podcat:FriendsOthers`](#friends--others); the payment cards a household shares → [`podcat:PaymentCards`](#payment-cards); genealogy pursued as a hobby → [`podcat:HobbiesTopics`](#hobbies--topics); your own life story → [`podcat:LifeStory`](#life-story).
+- **Rules:** [Family first](#family-first): a relative's pod carries only the relative categories, even when the relative is also a friend or a colleague. Relatives are never [Former](#ended--former): when a marriage ends, the former spouse's pod is retagged — Immediate Family removed, and Friends & Others or In-Laws / Step-Family added as fits — and the pod of a relative or pet who has died carries [`podcat:Deceased`](#deceased). A pet given away or rehomed is the exception, and its pod carries [`podcat:Former`](#former). An ancestor whose connection is confirmed may have a pod of their own under Extended Family, with [`podcat:Deceased`](#deceased).
+- **Notes:** This area is the people and what they run together; [`podcat:HomeBelongings`](#home--belongings) is the place and the possessions. A search for Family & Household finds every relative's, pet's and caregiver's pod, and the household's emergency plan, passwords and legacy plans. `skos:broader` is topical, so placing Pets here says a pet is part of your family, not that it is a person.
 
 ### Immediate Family
 
-`podcat:ImmediateFamily` · Person › Family › Immediate Family
+`podcat:ImmediateFamily` · Person › Family & Household › Immediate Family
 
 Your closest living relatives — parents, siblings, spouses or partners, and children.
 
@@ -156,19 +157,19 @@ Your closest living relatives — parents, siblings, spouses or partners, and ch
 
 ### Extended Family
 
-`podcat:ExtendedFamily` · Person › Family › Extended Family
+`podcat:ExtendedFamily` · Person › Family & Household › Extended Family
 
 Relatives outside your immediate family — grandparents, aunts, uncles, cousins, nieces and nephews.
 
 ### In-Laws / Step-Family
 
-`podcat:InLawsStepFamily` · Person › Family › In-Laws / Step-Family
+`podcat:InLawsStepFamily` · Person › Family & Household › In-Laws / Step-Family
 
 Relatives gained through marriage or legal guardianship — a spouse's parents and siblings, or children from a previous relationship.
 
 ### Pets
 
-`podcat:Pets` · Person › Family › Pets
+`podcat:Pets` · Person › Family & Household › Pets
 
 A pet in your life, counted as part of your family.
 
@@ -177,13 +178,45 @@ A pet in your life, counted as part of your family.
 
 ### Caregivers
 
-`podcat:Caregivers` · Person › Family › Caregivers
+`podcat:Caregivers` · Person › Family & Household › Caregivers
 
 A person or service that cares for someone in your family.
 
 - **Holds:** One pod per caregiver or provider — a babysitter, nanny or au pair; a daycare center or after-school program; or a home aide or companion who helps an aging parent with daily living.
 - **Not here:** clinical care at home, such as home nursing → [`podcat:MedicalProviders`](#medical-providers); a child's school → [`podcat:Education`](#education); a pet's sitter or walker → [`podcat:PetSitters`](#sitters--walkers).
 - **Rules:** [Whose life](#whose-life): the pod sits in the pod space of the person being cared for. [Family first](#family-first): a relative who looks after a child is tagged from Family's relative categories alone. [Ended → Former](#ended--former): a caregiver who no longer works for you.
+
+### Emergency
+
+`podcat:Emergency` · Person › Family & Household › Emergency
+
+What a household and the people who help it need in an emergency.
+
+- **Holds:** One pod per household, shared with the people in it, or one per person living alone — whom to call and in what order; the household's plan: where to meet, how to leave, and where the water, gas and electric shutoffs are; and, for each person the plan covers, what responders need to know, such as allergies and medical history, which each member states for themselves.
+- **Not here:** the medical records themselves → [`podcat:Medical`](#medical); the health care proxy agreement → [`podcat:Legal`](#legal); what those you leave behind will need when you die → [`podcat:LegacyPlans`](#legacy-plans).
+- **Rules:** A person living alone keeps the pod in their own pod space.
+- **Notes:** Much of it also lives in other pods — a doctor in [`podcat:PrimaryCarePhysicians`](#primary-care-physicians), a health care proxy in [`podcat:Legal`](#legal) — and the app offers to update every copy when the user changes one.
+
+### Passwords
+
+`podcat:Passwords` · Person › Family & Household › Passwords
+
+The logins and access codes you and your household share, gathered in one place.
+
+- **Holds:** One pod per household, shared with the people in it, or one per person — the logins for any company's online account, and the codes for doors, alarms, Wi-Fi networks and safes.
+- **Not here:** the company itself, and its own record of your account → that company's pod, such as [`podcat:Companies`](#companies), [`podcat:BankingPayments`](#banking--payments), [`podcat:HomeProviders`](#home-providers), [`podcat:TravelProviders`](#travel-providers) or [`podcat:SportsEntertainment`](#sports--entertainment); payment cards → [`podcat:PaymentCards`](#payment-cards).
+- **Notes:** A login often also lives in its company's pod; a member copies it here as their own claim, and the app offers to update every copy when the user changes one. A copy can also sit in a [`podcat:LegacyPlans`](#legacy-plans) pod, for those who will need it when you die.
+
+### Legacy Plans
+
+`podcat:LegacyPlans` · Person › Family & Household › Legacy Plans
+
+Everything the people you leave behind will need when you die, gathered in one place.
+
+- **Holds:** One pod per person, complete enough to be used, or printed, on its own — whom to notify, and who is in charge; the will, any trust, insurance policies and other important documents, each as a copy, where the original is kept, or both; your accounts, with their logins and what to do with each; the codes for phones, safes and doors; your funeral wishes; the care of dependents and pets; and letters to those you love.
+- **Not here:** the funeral itself → [`podcat:Funerals`](#funerals); memoirs and written memories → [`podcat:LifeStory`](#life-story); what a household does in an emergency → [`podcat:Emergency`](#emergency); hospice and other care at the end of life → [`podcat:Medical`](#medical).
+- **Rules:** [Whose life](#whose-life): the pod sits in the pod space of the person whose plans they are, so an aging parent's sits in the parent's space. It never carries [`podcat:Deceased`](#deceased), which belongs on the pod about the person.
+- **Notes:** Much of it also lives in other pods, and stays there — a will in [`podcat:Legal`](#legal), a policy in [`podcat:Insurance`](#insurance), an account in [`podcat:BankingPayments`](#banking--payments), a login in [`podcat:Passwords`](#passwords). A member copies it here as their own claim, and the app offers to update every copy when the user changes one. Every member of the pod can read all of it, logins included, and nobody else can, so it is shared before it is needed.
 
 ### Community
 
@@ -192,7 +225,7 @@ A person or service that cares for someone in your family.
 The people and groups in your life outside your family.
 
 - **Holds:** Friends, neighbors and acquaintances, colleagues whose working relationship with you is your own, and the clubs, charities, faith groups, support groups and other groups you belong to.
-- **Not here:** relatives → [`podcat:Family`](#family); your employer and your own working life → [`podcat:Work`](#work).
+- **Not here:** relatives, and the household you live in → [`podcat:FamilyHousehold`](#family--household); your employer and your own working life → [`podcat:Work`](#work).
 
 ### Friends & Others
 
@@ -200,8 +233,9 @@ The people and groups in your life outside your family.
 
 People you know socially who are not family — friends, acquaintances, neighbors and other connections.
 
+- **Holds:** One pod per person, a housemate who is neither a relative nor your partner included.
 - **Not here:** anyone a more specific category covers — a bookkeeper you know → [`podcat:Advisory`](#advisory); your primary care physician → [`podcat:PrimaryCarePhysicians`](#primary-care-physicians); your children's babysitter → [`podcat:Caregivers`](#caregivers); a colleague → [`podcat:Colleagues`](#colleagues).
-- **Rules:** A colleague who has become a friend carries both Friends & Others and Colleagues for as long as you work together, and keeps Friends & Others when the work ends: once a friend, always a friend. [Family first](#family-first): a relative is never tagged here, even when also a friend. A friend's relative you know through them is tagged here rather than from Family, since they are the friend's family, not yours; the relationship between them is recorded in the pod's content.
+- **Rules:** A colleague who has become a friend carries both Friends & Others and Colleagues for as long as you work together, and keeps Friends & Others when the work ends: once a friend, always a friend. [Family first](#family-first): a relative is never tagged here, even when also a friend. A friend's relative you know through them is tagged here rather than as a relative, since they are the friend's family, not yours; the relationship between them is recorded in the pod's content.
 
 ### Colleagues
 
@@ -211,7 +245,7 @@ People whose working relationship with you is your own, spanning more than one o
 
 - **Holds:** One pod per person you have met at least once, online or in person, and had an exchange with, in more than one organizational setting — coworkers who have moved with you or on from you, people at a firm who have moved to another, people who work with several firms you deal with, and people you kept working with after the dealing that introduced you ended. You may also tag someone here sooner, when you expect the relationship to outlast the dealing.
 - **Not here:** your employer itself → [`podcat:Work`](#work); someone you know only within one setting → a pod in the space you keep for it, tagged [`podcat:Employees`](#employees), [`podcat:Consultants`](#consultants), [`podcat:Candidates`](#candidates), [`podcat:Advisors`](#advisors), [`podcat:Directors`](#directors), [`podcat:Contacts`](#contacts), [`podcat:Analysts`](#analysts) or [`podcat:Journalists`](#journalists), or a name in a customer's, supplier's or partner's pod there; someone you have never met → beside the organization that captured them (see [`podcat:Contacts`](#contacts)).
-- **Rules:** [Known through work](#known-through-work): someone known within one setting is tagged here only when you keep no space for that setting. A pod between you and a colleague is about your relationship and stays in your default space; a pod about their place in an organization's life may sit in that organization's space beside it. A colleague who is also a friend carries [`podcat:FriendsOthers`](#friends--others) as well; a friend you know through work within one setting has a pod in your default space tagged [`podcat:FriendsOthers`](#friends--others) alone. [Retag rather than mark](#ended--former): when you no longer work together the Colleagues tag is removed, since [`podcat:Former`](#former) would mark the whole pod, friendship included; a friend keeps Friends & Others. [Family first](#family-first): a relative you work with is tagged from [`podcat:Family`](#family) only.
+- **Rules:** [Known through work](#known-through-work): someone known within one setting is tagged here only when you keep no space for that setting. A pod between you and a colleague is about your relationship and stays in your default space; a pod about their place in an organization's life may sit in that organization's space beside it. A colleague who is also a friend carries [`podcat:FriendsOthers`](#friends--others) as well; a friend you know through work within one setting has a pod in your default space tagged [`podcat:FriendsOthers`](#friends--others) alone. [Retag rather than mark](#ended--former): when you no longer work together the Colleagues tag is removed, since [`podcat:Former`](#former) would mark the whole pod, friendship included; a friend keeps Friends & Others. [Family first](#family-first): a relative you work with is tagged from the relative categories under [`podcat:FamilyHousehold`](#family--household) only.
 
 ### Groups
 
@@ -237,8 +271,8 @@ Your health across every kind of care, fitness, nutrition and mental health incl
 
 Medical care, as opposed to dental or vision care.
 
-- **Holds:** Diagnoses, treatments, providers, insurance, and the pharmacies that fill your prescriptions.
-- **Not here:** the summary of it that responders need → [`podcat:Emergency`](#emergency).
+- **Holds:** Diagnoses, treatments, providers, insurance, the pharmacies that fill your prescriptions, and hospice and other care at the end of life.
+- **Not here:** the summary of it that responders need → [`podcat:Emergency`](#emergency); what those you leave behind will need when you die → [`podcat:LegacyPlans`](#legacy-plans).
 
 ### Medical History
 
@@ -339,17 +373,6 @@ Physical therapy and rehabilitative care.
 
 - **Holds:** One pod per therapist or practice — their contact information, your injuries, treatments and rehabilitation plans, and your appointments.
 
-### Emergency
-
-`podcat:Emergency` · Person › Emergency
-
-What a household and the people who help it need in an emergency.
-
-- **Holds:** One pod per household, shared with the people in it, or one per person living alone — whom to call and in what order; the household's plan: where to meet, how to leave, and where the water, gas and electric shutoffs are; and, for each person the plan covers, what responders need to know, such as allergies and medical history, which each member states for themselves.
-- **Not here:** the medical records themselves → [`podcat:Medical`](#medical); the health care proxy agreement → [`podcat:Legal`](#legal).
-- **Rules:** A person living alone keeps the pod in their own pod space.
-- **Notes:** Much of it also lives in other pods — a doctor in [`podcat:PrimaryCarePhysicians`](#primary-care-physicians), a health care proxy in [`podcat:Legal`](#legal) — and the app offers to update every copy when the user changes one.
-
 ### Money
 
 `podcat:Money` · Person › Money
@@ -370,7 +393,7 @@ A bank, credit union or payment service that holds your everyday money or moves 
 
 - **Holds:** One pod per firm — checking and savings accounts, debit cards, and the payment and money-transfer services you use to pay for things or send money to family and friends.
 - **Not here:** a credit card → [`podcat:LendingCredit`](#lending--credit); the cards you and your household carry, gathered in one place → [`podcat:PaymentCards`](#payment-cards); the logins you and your household share, gathered in one place → [`podcat:Passwords`](#passwords).
-- **Notes:** The bank's own record of a debit card stays here; a copy of it can sit in a [`podcat:PaymentCards`](#payment-cards) pod. Its online account stays here too; a copy of its login can sit in a [`podcat:Passwords`](#passwords) pod.
+- **Notes:** The bank's own record of a debit card stays here; a copy of it can sit in a [`podcat:PaymentCards`](#payment-cards) pod. Its online account stays here too; a copy of its login can sit in a [`podcat:Passwords`](#passwords) pod. A copy of the account and its login can also sit in a [`podcat:LegacyPlans`](#legacy-plans) pod.
 
 ### Investing
 
@@ -427,6 +450,7 @@ An insurance policy that protects you and your family against financial loss, su
 
 - **Holds:** One pod per policy — its insurer, coverage and claims.
 - **Not here:** a vehicle policy → [`podcat:AutoInsurance`](#auto-insurance); a homeowners or renters policy → [`podcat:HomeInsurance`](#home-insurance); health coverage → [`podcat:MedicalInsurance`](#medical-insurance), [`podcat:Dental`](#dental) and [`podcat:Vision`](#vision); a pet's coverage → [`podcat:PetInsurance`](#pet-insurance), in that pet's own space.
+- **Notes:** The policy stays here; a copy of it can sit in a [`podcat:LegacyPlans`](#legacy-plans) pod.
 
 ### Auto Insurance
 
@@ -456,6 +480,7 @@ A person or firm who advises you on your money.
 
 - **Holds:** One pod per advisor — a financial planner who helps you plan for retirement, budgeting and taxes; an estate planner who helps you write a will and decide what passes to your children; and an accountant or bookkeeper who tracks your income and expenses or prepares your taxes.
 - **Not here:** the will or trust itself → [`podcat:Legal`](#legal); your returns → [`podcat:Taxes`](#taxes).
+- **Notes:** The advisor stays here; whom to call can be copied into a [`podcat:LegacyPlans`](#legacy-plans) pod.
 
 ### Taxes
 
@@ -472,7 +497,7 @@ Your tax returns and records.
 
 Where you live and what you own — your homes, the firms that serve them, and your possessions.
 
-- **Not here:** cars and other vehicles → [`podcat:Vehicles`](#vehicles); a home's loan → [`podcat:Mortgages`](#mortgages); its insurance → [`podcat:HomeInsurance`](#home-insurance).
+- **Not here:** the people you live with, and what the household keeps together → [`podcat:FamilyHousehold`](#family--household); cars and other vehicles → [`podcat:Vehicles`](#vehicles); a home's loan → [`podcat:Mortgages`](#mortgages); its insurance → [`podcat:HomeInsurance`](#home-insurance).
 
 ### Homes
 
@@ -603,6 +628,7 @@ Legal matters, contracts, agreements, trusts and wills, and the lawyers and law 
 
 - **Holds:** Includes durable power of attorney and health care proxy agreements.
 - **Not here:** the household's emergency plan → [`podcat:Emergency`](#emergency).
+- **Notes:** A will, trust or power of attorney stays here; a copy of it, or a note of where the original is kept, can sit in a [`podcat:LegacyPlans`](#legacy-plans) pod.
 
 ### Occasions
 
@@ -643,6 +669,8 @@ A wedding you are part of or attending.
 `podcat:Funerals` · Person › Occasions › Funerals
 
 A funeral, memorial or wake you are part of or attending.
+
+- **Not here:** the wishes someone leaves for their own funeral → [`podcat:LegacyPlans`](#legacy-plans).
 
 ### Travel
 
@@ -732,7 +760,7 @@ Self-assessments of personality, temperament or social style — Myers-Briggs (M
 Your own story and inner life.
 
 - **Holds:** Journals and diaries, including a log of what you did each day, week, month or year, which some people keep as a calendar; an autobiography or life timeline, memoirs and written memories, personal reflections such as values, resolutions and gratitude, and biographies of you written for personal rather than professional use.
-- **Not here:** your resume/CV and professional bios → [`podcat:Work`](#work); personality self-assessments → [`podcat:Personality`](#personality); the favorites and interests themselves, including those from your childhood → [`podcat:SportsEntertainment`](#sports--entertainment) and [`podcat:HobbiesTopics`](#hobbies--topics).
+- **Not here:** your resume/CV and professional bios → [`podcat:Work`](#work); personality self-assessments → [`podcat:Personality`](#personality); the favorites and interests themselves, including those from your childhood → [`podcat:SportsEntertainment`](#sports--entertainment) and [`podcat:HobbiesTopics`](#hobbies--topics); letters to be read when you die → [`podcat:LegacyPlans`](#legacy-plans).
 
 ### Companies
 
@@ -751,16 +779,6 @@ A catch-all for companies that provide you services or products and that no more
 Companies that verify who you are, or one fact about you such as your age, and issue you a credential attesting to it.
 
 - **Holds:** Age-verification providers, identity-proofing services and other credential issuers. The pod holds the credentials a provider issued you, as files, alongside that provider as an `s:WebsiteService` member.
-
-### Passwords
-
-`podcat:Passwords` · Person › Companies › Passwords
-
-The logins and access codes you and your household share, gathered in one place.
-
-- **Holds:** One pod per household, shared with the people in it, or one per person — the logins for any company's online account, and the codes for doors, alarms, Wi-Fi networks and safes.
-- **Not here:** the company itself, and its own record of your account → that company's pod, such as [`podcat:Companies`](#companies), [`podcat:BankingPayments`](#banking--payments), [`podcat:HomeProviders`](#home-providers), [`podcat:TravelProviders`](#travel-providers) or [`podcat:SportsEntertainment`](#sports--entertainment); payment cards → [`podcat:PaymentCards`](#payment-cards).
-- **Notes:** A login often also lives in its company's pod; a member copies it here as their own claim, and the app offers to update every copy when the user changes one.
 
 ## Organizational Categories
 
@@ -1348,4 +1366,4 @@ A pod about a relationship or a standing thing that has ended.
 A pod about a person or pet who has died.
 
 - **Holds:** The pod about the one who died — a relative, a friend, a pet — not every pod about their life, and never a pod about yourself.
-- **Rules:** It qualifies the pod's other category tags, and the pod keeps them: a parent who has died is still tagged Immediate Family, so a search for Family finds the pod and a search for Deceased finds every such pod. A pod carries Deceased or [`podcat:Former`](#former), never both; an organization that has closed is Former.
+- **Rules:** It qualifies the pod's other category tags, and the pod keeps them: a parent who has died is still tagged Immediate Family, so a search for Family & Household finds the pod and a search for Deceased finds every such pod. A pod carries Deceased or [`podcat:Former`](#former), never both; an organization that has closed is Former.

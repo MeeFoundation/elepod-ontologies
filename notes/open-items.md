@@ -113,3 +113,19 @@ Form Suggestions watch what the user types. Whether the app should also suggest 
 Every fact a user states is a field of a registered form (TTL-10), so the forms close what can be entered, while OWL and the open shapes leave the data itself open. A term that CCO or another upper ontology defines, but that no shape names, cannot be entered. CCO's Skin Type (`cco:ont00000102`, a quality of a portion of skin, graded on the Fitzpatrick scale) is one: "my skin is fair" lands in the pod's note or in Contact Info's Remarks field as prose that no query can read. Adding a field is a release-time change: profile the term in `persona.ttl` and add a field to the form it belongs to. To decide: whether that is the only route, or whether the app also lets a user or the Assistant state a fact with a term no form names — a generic "other attribute" field taking a profiled term and a value, a user-defined field kept in the member's own copy, or forms published in a `pod-category-ext/` bundle — and how TTL-10 treats a term entered that way.
 
 This item is about a *property* no form offers. A *value* no graph names yet, such as a place the user has never mentioned, is settled: a pick-or-create field creates it (see [2026-12-11-forms-that-create-individuals.md](2026-12-11-forms-that-create-individuals.md)).
+
+## Legacy plans
+
+Raised 2026-12-31 with `podcat:LegacyPlans` ([2026-12-31-family-household-and-legacy-plans.md](2026-12-31-family-household-and-legacy-plans.md)).
+
+### 1. Releasing a pod on death
+
+A member of a pod can read all of it from the moment they join, and nobody else can read any of it. So a legacy plan is either shared while its person is alive, logins included, or out of reach when it is needed. Nothing in the model says "share this with Dave when I die". To decide: whether the app offers it, who or what confirms the death, and what holds the pod until then.
+
+### 2. Offer matchers on Legacy Plans pods
+
+`shacl/pod-shacl.ttl` keeps a `pod:OfferMatcher` off a pod tagged `podcat:Emergency` or holding an emergency-plan form. To decide: whether the same rule covers `podcat:LegacyPlans` and the legacy plan form. The leaning is yes.
+
+### 3. Printing a pod
+
+A legacy plan is something to print and put in a safe, and an emergency plan to put on the refrigerator. Only a pod's note can be exported today, as Markdown. To decide: whether a whole pod can be printed or exported, how its files are included, and what the app warns about when the result holds passwords.

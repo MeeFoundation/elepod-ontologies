@@ -1,0 +1,215 @@
+@prefix legacy: <http://mee.foundation/ontologies/legacy#> .
+@prefix persona: <http://mee.foundation/ontologies/persona#> .
+@prefix mention: <http://mee.foundation/ontologies/mention#> .
+@prefix serviceaccounts: <http://mee.foundation/ontologies/service-accounts#> .
+@prefix sources: <http://mee.foundation/ontologies/sources#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@base <http://mee.foundation/ontologies/legacy> .
+
+<http://mee.foundation/ontologies/legacy> rdf:type owl:Ontology ;
+    owl:versionIRI <http://mee.foundation/ontologies/legacy/1.0.0> ;
+    dc:date "2026-12-31"^^xsd:date ;
+    owl:versionInfo "Version 1.0.0 - a person's legacy plan: people to notify, documents, accounts, access codes and wishes"@en ;
+    rdfs:label "Legacy Ontology"@en ;
+    rdfs:comment """A small other/ peer ontology (see other/pets.ttl's own rdfs:comment for the
+                    general pattern) for a record a person merely *has* rather than *is*: their
+                    legacy plan, everything the people they leave behind will need when they die,
+                    gathered in one place. The plan is the pod:formTopic of the form
+                    podcat:LegacyPlans's template declares (pod-category-templates.ttl), so its
+                    shape names no pod:topicProperty and persona.ttl carries no link into it; it
+                    names its person itself (legacy:person), as travel plans name their traveler.
+
+                    The plan holds its own copies of what other pods hold, so that it can be used,
+                    or printed, on its own: a will's file, an account's login, a safe's code. A copy
+                    is the copying member's own claim, and one made from another party's claim
+                    carries prov:wasDerivedFrom naming the graph it came from.
+
+                    legacy:LegacyPlan is an independent template type label class, asserted via
+                    rdf:type directly on the graph's own content individual and targeted directly by
+                    its own SHACL shape (other/shacl/legacy-shacl.ttl). Carries no owl:imports: the
+                    persona:, mention:, serviceaccounts: and sources: terms are referenced by name."""@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+legacy:LegacyPlan rdf:type owl:Class ;
+    rdfs:subClassOf <https://w3id.org/cco-domains/cco/ont00000853> ;  # Descriptive Information Content Entity
+    rdfs:label "Legacy Plan"@en ;
+    rdfs:comment """One person's legacy plan: whom to notify when they die, who is in charge, their
+                    important documents, their accounts and what to do with each, access codes,
+                    their wishes for a funeral, and the care of dependents and pets. Validated by
+                    :LegacyPlanShape in other/shacl/legacy-shacl.ttl, the pod:formShape of the tool
+                    podcat:LegacyPlans's template declares."""@en .
+
+legacy:PersonToNotify rdf:type owl:Class ;
+    rdfs:subClassOf mention:PersonMention ;
+    rdfs:label "Person to Notify"@en ;
+    rdfs:comment """Someone to tell when the person dies, as the plan names them: a
+                    mention:PersonMention whose mention:nameAsWritten is the name the user entered
+                    and whose mention:person, stated only once the user has confirmed the match, is
+                    the persona:Person it refers to. They need not have a pod of their own, so the
+                    plan can carry their phone number and email itself."""@en .
+
+legacy:ImportantDocument rdf:type owl:Class ;
+    rdfs:label "Important Document"@en ;
+    rdfs:comment """A document those left behind will need: a will, a trust, a power of attorney, an
+                    insurance policy, a deed, or a letter to someone loved. It carries a copy of the
+                    document (legacy:copy), where the original is kept (legacy:whereKept), or both.
+                    A part of the plan, not the document itself."""@en .
+
+legacy:AccountToSettle rdf:type owl:Class ;
+    rdfs:label "Account to Settle"@en ;
+    rdfs:comment """An account those left behind will need to deal with, held with a bank, an
+                    insurer, an employer's pension plan, a utility, an online service or any other
+                    organization: its number, its login, and what to do with it. A part of the plan,
+                    not the organization's own record of the account."""@en .
+
+
+#################################################################
+#    Properties of legacy:LegacyPlan
+#################################################################
+
+legacy:person rdf:type owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain legacy:LegacyPlan ;
+    rdfs:range persona:Person ;
+    rdfs:label "person"@en ;
+    rdfs:comment """The person whose legacy plan it is. Exactly one."""@en .
+
+legacy:personInCharge rdf:type owl:ObjectProperty ;
+    rdfs:domain legacy:LegacyPlan ;
+    rdfs:range mention:PersonMention ;
+    rdfs:label "person in charge"@en ;
+    rdfs:comment """Someone who takes charge when the person dies, such as the executor the will
+                    names. Repeat for each."""@en .
+
+legacy:notify rdf:type owl:ObjectProperty ;
+    rdfs:domain legacy:LegacyPlan ;
+    rdfs:range legacy:PersonToNotify ;
+    rdfs:label "notify"@en ;
+    rdfs:comment """Someone to tell when the person dies. Repeat for each."""@en .
+
+legacy:document rdf:type owl:ObjectProperty ;
+    rdfs:domain legacy:LegacyPlan ;
+    rdfs:range legacy:ImportantDocument ;
+    rdfs:label "important document"@en ;
+    rdfs:comment """A document those left behind will need. Repeat for each."""@en .
+
+legacy:account rdf:type owl:ObjectProperty ;
+    rdfs:domain legacy:LegacyPlan ;
+    rdfs:range legacy:AccountToSettle ;
+    rdfs:label "account to settle"@en ;
+    rdfs:comment """An account those left behind will need to deal with. Repeat for each."""@en .
+
+legacy:accessCode rdf:type owl:ObjectProperty ;
+    rdfs:domain legacy:LegacyPlan ;
+    rdfs:range serviceaccounts:AccessCode ;
+    rdfs:label "access code"@en ;
+    rdfs:comment """A code that opens something those left behind will need to open: a phone, a
+                    computer, a safe, a door, an alarm. Repeat for each."""@en .
+
+legacy:funeralWishes rdf:type owl:DatatypeProperty ;
+    rdfs:domain legacy:LegacyPlan ;
+    rdfs:range xsd:string ;
+    rdfs:label "funeral wishes"@en ;
+    rdfs:comment """What the person would like for their funeral and burial or cremation, as free
+                    text."""@en .
+
+legacy:dependentsCare rdf:type owl:DatatypeProperty ;
+    rdfs:domain legacy:LegacyPlan ;
+    rdfs:range xsd:string ;
+    rdfs:label "care of dependents"@en ;
+    rdfs:comment """Who is to look after the person's children, other dependents and pets, and what
+                    they need to know, as free text. A guardian is appointed by a will, not by this."""@en .
+
+legacy:otherInstructions rdf:type owl:DatatypeProperty ;
+    rdfs:domain legacy:LegacyPlan ;
+    rdfs:range xsd:string ;
+    rdfs:label "other instructions"@en ;
+    rdfs:comment """Anything else those left behind should know, as free text."""@en .
+
+
+#################################################################
+#    Properties of legacy:PersonToNotify
+#################################################################
+
+legacy:relationship rdf:type owl:DatatypeProperty ;
+    rdfs:domain legacy:PersonToNotify ;
+    rdfs:range xsd:string ;
+    rdfs:label "relationship"@en ;
+    rdfs:comment """How they are related to the person whose plan it is, in the user's own words
+                    (e.g. "Sister", "Lawyer"). Free text: they are often not a relative, so
+                    persona:kinship's fixed list does not fit."""@en .
+
+legacy:contactPhone rdf:type owl:DatatypeProperty ;
+    rdfs:domain legacy:PersonToNotify ;
+    rdfs:range xsd:string ;
+    rdfs:label "contact phone"@en ;
+    rdfs:comment """A phone number to reach them on. Repeat for each."""@en .
+
+legacy:contactEmail rdf:type owl:DatatypeProperty ;
+    rdfs:domain legacy:PersonToNotify ;
+    rdfs:range xsd:string ;
+    rdfs:label "contact email"@en ;
+    rdfs:comment """An email address to reach them at. Repeat for each."""@en .
+
+
+#################################################################
+#    Properties of legacy:ImportantDocument
+#################################################################
+
+legacy:documentName rdf:type owl:DatatypeProperty ;
+    rdfs:domain legacy:ImportantDocument ;
+    rdfs:range xsd:string ;
+    rdfs:label "document name"@en ;
+    rdfs:comment """What the document is, in the user's own words (e.g. "Will", "Life insurance
+                    policy", "Letter to my children")."""@en .
+
+legacy:whereKept rdf:type owl:DatatypeProperty ;
+    rdfs:domain legacy:ImportantDocument ;
+    rdfs:range xsd:string ;
+    rdfs:label "where kept"@en ;
+    rdfs:comment """Where the original is kept, as free text (e.g. "the fireproof box in the hall
+                    closet", "with our lawyer")."""@en .
+
+legacy:copy rdf:type owl:ObjectProperty ;
+    rdfs:domain legacy:ImportantDocument ;
+    rdfs:range sources:SourceItem ;
+    rdfs:label "copy"@en ;
+    rdfs:comment """A copy of the document, such as a PDF or a scan, kept as a file of the graph.
+                    Repeat for a document in several files."""@en .
+
+
+#################################################################
+#    Properties of legacy:AccountToSettle
+#################################################################
+
+legacy:heldWith rdf:type owl:ObjectProperty ;
+    rdfs:domain legacy:AccountToSettle ;
+    rdfs:range mention:OrganizationMention ;
+    rdfs:label "held with"@en ;
+    rdfs:comment """The organization the account is held with, as the user names it."""@en .
+
+legacy:accountNumber rdf:type owl:DatatypeProperty ;
+    rdfs:domain legacy:AccountToSettle ;
+    rdfs:range xsd:string ;
+    rdfs:label "account number"@en ;
+    rdfs:comment """The account, policy or membership number."""@en .
+
+legacy:instruction rdf:type owl:DatatypeProperty ;
+    rdfs:domain legacy:AccountToSettle ;
+    rdfs:range xsd:string ;
+    rdfs:label "instruction"@en ;
+    rdfs:comment """What to do with the account, as free text (e.g. "Close it", "Transfer to my spouse",
+                    "Memorialize the profile")."""@en .
+
+legacy:login rdf:type owl:ObjectProperty ;
+    rdfs:domain legacy:AccountToSettle ;
+    rdfs:range serviceaccounts:ServiceAccount ;
+    rdfs:label "login"@en ;
+    rdfs:comment """The account's online login, its username and password included."""@en .
