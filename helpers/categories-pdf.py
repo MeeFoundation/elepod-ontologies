@@ -6,13 +6,16 @@ Reads the outline that opens categories.md's Personal Categories section, and
 writes a one-page US Letter landscape PDF giving every category's name and
 one-sentence summary, verbatim, in four columns. The type is the largest that
 fits, between 6.5 and 8.6 points. A long area may continue in the next column,
-but never in the middle of a category and its narrower categories.
+but never in the middle of a category and its narrower categories. The date in
+the upper right corner, in tiny type, is when these categories last changed: the
+date of the commit that gave the outline its present names, summaries and order,
+or today if that change is not committed yet.
 
 Usage, from anywhere:
     python3 helpers/categories-pdf.py [output.pdf]
 
-The default output is ~/Downloads/personal-categories.pdf, replaced if it
-exists. Needs Google Chrome, which lays out and prints the page; set CHROME to
+The default output is personal-categories.pdf in the repo root, which is kept in
+git; it is replaced if it exists. Needs git, and Google Chrome, which lays out and prints the page; set CHROME to
 its executable if it is not in the usual macOS place.
 
 Exits 1, leaving any existing PDF alone, if an outline line cannot be parsed,
@@ -26,11 +29,13 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
-SOURCE = Path(__file__).resolve().parent.parent / "categories.md"
-DEFAULT_OUT = Path.home() / "Downloads" / "personal-categories.pdf"
+REPO = Path(__file__).resolve().parent.parent
+SOURCE = REPO / "categories.md"
+DEFAULT_OUT = REPO / "personal-categories.pdf"
 CHROME = os.environ.get(
     "CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 NUMBERS = ("zero one two three four five six seven eight nine ten eleven twelve "
@@ -42,7 +47,7 @@ PAGE = r"""<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Personal 
 html{background:#fff}
 body{width:11in;height:8.5in;padding:.4in;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1a1a1a;overflow:hidden}
 header{height:.36in;display:flex;align-items:baseline;gap:.14in}
-h1{font-size:15pt;color:#1f4e79}header span{font-size:8.5pt;color:#444}
+h1{font-size:15pt;color:#1f4e79}header span{font-size:8.5pt;color:#444}header time{margin-left:auto;font-size:5.5pt;color:#666}
 main{display:flex;gap:.2in;height:7.32in;line-height:1.22}
 .c{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
 .c.s{justify-content:space-between}
@@ -51,7 +56,7 @@ h2{font-size:1.24em;color:#1f4e79;border-bottom:.75pt solid #1f4e79;padding-bott
 ul{list-style:none;border-left:.5pt solid #aaa;margin:.2em 0 0 .25em;padding-left:.65em}
 small{font-size:.75em;font-weight:400;color:#444}
 li{margin-top:.22em}
-</style><header><h1>Personal Categories</h1><span>The kinds of pods in one person’s life, in @@COUNT@@ areas</span></header>
+</style><header><h1>Personal Categories</h1><span>The kinds of pods in one person’s life, in @@COUNT@@ areas</span><time>@@DATE@@</time></header>
 <main>@@TREE@@</main><script>
 const M=document.querySelector('main'),S=[...M.children],H=M.clientHeight-3;
 // units: an area heading with its first entry, then each further top-level entry with its subtree
@@ -82,9 +87,9 @@ def fail(msg):
     sys.exit(f"categories-pdf: {msg}")
 
 
-def read_outline():
+def read_outline(text):
     """Return [(depth, name, summary)] from the Personal Categories outline."""
-    parts = SOURCE.read_text(encoding="utf-8").split("\n## Personal Categories\n")
+    parts = text.split("\n## Personal Categories\n")
     if len(parts) != 2:
         fail("categories.md has no single '## Personal Categories' section")
     rows = []
@@ -107,6 +112,28 @@ def read_outline():
     if not rows:
         fail("the outline is empty")
     return rows
+
+
+def git(*args):
+    r = subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, text=True)
+    if r.returncode:
+        fail(f"git {args[0]} failed: {r.stderr.strip()}")
+    return r.stdout
+
+
+def last_changed(text):
+    """Return the ISO date the outline last changed, today if not yet committed."""
+    def outline(t):
+        return re.findall(r"(?m)^ *(?:1\.|-) \*\*\[.*",
+                          re.split(r"\n##+ ", t.partition("\n## Personal Categories\n")[2])[0])
+
+    now, changed = outline(text), date.today().isoformat()
+    for line in git("log", "--format=%H %cs", "--", SOURCE.name).splitlines():
+        commit, day = line.split()
+        if outline(git("show", f"{commit}:{SOURCE.name}")) != now:
+            break
+        changed = day
+    return changed
 
 
 def tree_html(rows):
@@ -168,14 +195,16 @@ def main():
     out = Path(sys.argv[1]).expanduser() if len(sys.argv) == 2 else DEFAULT_OUT
     if not Path(CHROME).exists():
         fail(f"Google Chrome not found at {CHROME}; set CHROME")
-    rows = read_outline()
+    text = SOURCE.read_text(encoding="utf-8")
+    rows, changed = read_outline(text), last_changed(text)
     areas = sum(d == 0 for d, _, _ in rows)
     count = NUMBERS[areas] if areas < len(NUMBERS) else str(areas)
 
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         page, pdf = Path(tmp, "page.html"), Path(tmp, "page.pdf")
         page.write_text(PAGE.replace("@@TREE@@", tree_html(rows))
-                        .replace("@@COUNT@@", count), encoding="utf-8")
+                        .replace("@@COUNT@@", count)
+                        .replace("@@DATE@@", changed), encoding="utf-8")
 
         def chrome(*args):
             return subprocess.run(
@@ -197,8 +226,12 @@ def main():
         pages = len(re.findall(rb"/Type\s*/Page\b", pdf.read_bytes()))
         if pages != 1:
             fail(f"expected one page, got {pages}")
+        # Chrome stamps the time of printing; use the categories' date instead, so
+        # that printing unchanged categories again gives the same file.
+        stamp = f"D:{changed.replace('-', '')}000000".encode()
+        pdf.write_bytes(re.sub(rb"D:\d{14}", stamp, pdf.read_bytes()))
         shutil.copyfile(pdf, out)
-    print(f"{out}: {len(rows)} categories in {areas} areas, one page, {fit[1]}pt")
+    print(f"{out}: {len(rows)} categories in {areas} areas, one page, {fit[1]}pt, dated {changed}")
 
 
 if __name__ == "__main__":
