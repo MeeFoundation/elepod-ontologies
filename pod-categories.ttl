@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.62.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.63.0> ;
     dc:date "2026-12-31"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -20,7 +20,7 @@
 
 podcat:PodCategoryScheme rdf:type skos:ConceptScheme ;
     rdfs:label "Category Scheme"@en ;
-    rdfs:comment """The SKOS concept scheme holding every category of information a user tracks about a person, an organization or a pet. Every podcat: concept in this file carries skos:inScheme podcat:PodCategoryScheme — this is what identifies a concept as one of this app's own category concepts, skos:Concept being the sole rdf:type every concept carries. Rooted at three top concepts, podcat:Person, podcat:Organization and podcat:Pet (skos:hasTopConcept), with every other concept reachable from one of the three by following skos:broader (asserted child → parent, at most one step at a time) — except a qualifier, a member of the podcat:Qualifiers collection, which sits under no concept and qualifies whatever other category tags a pod carries. skos:broader is a topical/thesaurus relation, not OWL subsumption: podcat:Vehicles skos:broader podcat:Person does not mean a vehicle is a kind of person, only that Vehicles is a narrower topic within the Person-rooted branch of information about one person's life — the same is true of every other skos:broader edge in this scheme. This scheme is the only hierarchy in the model, and it is what makes a tag search broaden. A pod carries zero or more of these concepts as its pod:categoryTag values (pod.ttl), each member's own, all beneath the one top concept its pod:PodSpace is rooted at (pod:spaceRoot) — podcat:Person for a space holding a person's life, podcat:Organization for an organization's, podcat:Pet for a pet's; searching for a concept matches every pod tagged with it or with any concept beneath it by skos:broader, transitively — and, for a category extension's concept, by its skos:broadMatch into this scheme. A pod tagged podcat:ImmediateFamily is therefore found by a search for podcat:FamilyHousehold and for podcat:Person, those broader tags being implied and never stored. pod:category (pod.ttl) is used only by a pod:TemplatePod, naming the one concept it is a template for."""@en ;
+    rdfs:comment """The SKOS concept scheme holding every category of information a user tracks about a person, an organization or a pet. Every podcat: concept in this file carries skos:inScheme podcat:PodCategoryScheme — this is what identifies a concept as one of this app's own category concepts, skos:Concept being the sole rdf:type every concept carries. Rooted at three top concepts, podcat:Person, podcat:Organization and podcat:Pet (skos:hasTopConcept), with every other concept reachable from one of the three by following skos:broader (asserted child → parent, at most one step at a time) — except a qualifier, a member of the podcat:Qualifiers collection, which sits under no concept and qualifies whatever other category tags a pod carries. skos:broader is a topical/thesaurus relation, not OWL subsumption: podcat:Occasions skos:broader podcat:Person does not mean an occasion is a kind of person, only that Occasions is a narrower topic within the Person-rooted branch of information about one person's life — the same is true of every other skos:broader edge in this scheme. This scheme is the only hierarchy in the model, and it is what makes a tag search broaden. A pod carries zero or more of these concepts as its pod:categoryTag values (pod.ttl), each member's own, all beneath the one top concept its pod:PodSpace is rooted at (pod:spaceRoot) — podcat:Person for a space holding a person's life, podcat:Organization for an organization's, podcat:Pet for a pet's; searching for a concept matches every pod tagged with it or with any concept beneath it by skos:broader, transitively — and, for a category extension's concept, by its skos:broadMatch into this scheme. A pod tagged podcat:ImmediateFamily is therefore found by a search for podcat:FamilyHousehold and for podcat:Person, those broader tags being implied and never stored. pod:category (pod.ttl) is used only by a pod:TemplatePod, naming the one concept it is a template for."""@en ;
     skos:scopeNote """Shared rules, which a concept's skos:scopeNote cites by name (categories.md states each in full):
 One pod per unit: An entry's Holds names the unit one pod holds — a policy, a loan, a vehicle, a firm. One pod covers however many things that unit covers: one policy pod covers every vehicle or home it insures, and one bank pod every account and card held there. A unit spanning two kinds carries both tags.
 Firm pod: A firm the organization deals with — a customer, prospect, supplier, partner, analyst firm, media outlet or law firm — has one relationship pod in the organization's space, tagged with what the firm is to the organization and holding what the firm is: its name, size, website and anything else its form records. That pod stays there once the firm has a pod space of its own. Its people, and every other pod about the organization's dealings with it (projects, meetings, contracts and the rest), go in a pod space for the firm once you keep any such pod, where its people are tagged with what they are to the firm, usually podcat:Employees. Until then, its people are members of its relationship pod or are named in its content. A person who works alone, or at a firm the organization keeps no pod for, has a pod of their own in the firm's category.
@@ -108,8 +108,8 @@ podcat:HomeBelongings rdf:type skos:Concept ;
     skos:prefLabel "Home & Belongings"@en ;
     skos:broader podcat:Person ;
     skos:inScheme podcat:PodCategoryScheme ;
-    skos:definition "Where you live and what you own — your homes, the firms that serve them, and your possessions."@en ;
-    skos:scopeNote """Not here: the people you live with, and what the household keeps together → podcat:FamilyHousehold; cars and other vehicles → podcat:Vehicles; a home's loan → podcat:Mortgages; its insurance → podcat:HomeInsurance."""@en .
+    skos:definition "Where you live and what you own — your homes, your vehicles, the firms that serve them, and your possessions."@en ;
+    skos:scopeNote """Not here: the people you live with, and what the household keeps together → podcat:FamilyHousehold; a home's loan → podcat:Mortgages; its insurance → podcat:HomeInsurance; a vehicle's loan → podcat:AutoLoans; its insurance → podcat:AutoInsurance."""@en .
 
 
 #################################################################
@@ -641,7 +641,7 @@ Not here: the home itself → podcat:Homes; cars and other vehicles → podcat:V
 
 podcat:Vehicles rdf:type skos:Concept ;
     skos:prefLabel "Vehicles"@en ;
-    skos:broader podcat:Person ;
+    skos:broader podcat:HomeBelongings ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "A vehicle you own and maintain."@en ;
     skos:scopeNote """Holds: One pod per vehicle — its registration, title, and maintenance and repair history. Its paperwork — title and lien applications, odometer disclosure, purchase agreement, arbitration agreement, insurance acknowledgment, powertrain warranty and service agreement — is kept as the pod's attachments or as files in its graphs.

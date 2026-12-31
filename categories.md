@@ -49,7 +49,7 @@ A person known through work is placed by the reach of the working relationship. 
 
 ## Personal Categories
 
-`podcat:Person` categories organize the information about one person's life, in a pod space rooted at `podcat:Person` — the user's own default space, and one for each other person whose life the user keeps, such as a child or an aging parent. A pod tagged with the bare top concept holds what concerns the person in general. The categories are grouped into thirteen areas, each a concept directly beneath `podcat:Person`, so that a person choosing a tag scans one short list first. That life includes the person's relationships: the people, groups, organizations and pets in it are tagged from the Family & Household, Community, Work and Companies areas. Family & Household also holds what the household keeps together, and every other area covers an aspect of the life itself — health, money, home, identity documents and the like.
+`podcat:Person` categories organize the information about one person's life, in a pod space rooted at `podcat:Person` — the user's own default space, and one for each other person whose life the user keeps, such as a child or an aging parent. A pod tagged with the bare top concept holds what concerns the person in general. The categories are grouped into twelve areas, each a concept directly beneath `podcat:Person`, so that a person choosing a tag scans one short list first. That life includes the person's relationships: the people, groups, organizations and pets in it are tagged from the Family & Household, Community, Work and Companies areas. Family & Household also holds what the household keeps together, and every other area covers an aspect of the life itself — health, money, home, identity documents and the like.
 
 1. **[Family & Household](#family--household)** — the people and pets you count as family, the household you live in, and what it keeps together.
     - **[Immediate Family](#immediate-family)** — your closest living relatives — parents, siblings, spouses or partners, and children.
@@ -91,12 +91,12 @@ A person known through work is placed by the reach of the working relationship. 
         - **[Home Insurance](#home-insurance)** — a homeowners, condo or renters insurance policy.
     - **[Advisory](#advisory)** — a person or firm who advises you on your money.
     - **[Taxes](#taxes)** — your tax returns and records.
-1. **[Home & Belongings](#home--belongings)** — where you live and what you own — your homes, the firms that serve them, and your possessions.
+1. **[Home & Belongings](#home--belongings)** — where you live and what you own — your homes, your vehicles, the firms that serve them, and your possessions.
     - **[Homes](#homes)** — a home, apartment or other dwelling you own or rent.
         - **[Home Providers](#home-providers)** — a firm that serves a home you own or rent.
+    - **[Vehicles](#vehicles)** — a vehicle you own and maintain.
+        - **[Vehicle Providers](#vehicle-providers)** — firms and shops that keep a vehicle on the road — roadside assistance, dealerships, accessory vendors and repair shops.
     - **[Things](#things)** — your personal possessions, and the cards and documents you carry.
-1. **[Vehicles](#vehicles)** — a vehicle you own and maintain.
-    - **[Vehicle Providers](#vehicle-providers)** — firms and shops that keep a vehicle on the road — roadside assistance, dealerships, accessory vendors and repair shops.
 1. **[Work](#work)** — your professional life — your roles, your employer and your working history.
     - **[Projects](#projects)** — your involvement in a specific project or initiative at work.
 1. **[Education](#education)** — your educational history and ongoing learning.
@@ -495,9 +495,9 @@ Your tax returns and records.
 
 `podcat:HomeBelongings` · Person › Home & Belongings
 
-Where you live and what you own — your homes, the firms that serve them, and your possessions.
+Where you live and what you own — your homes, your vehicles, the firms that serve them, and your possessions.
 
-- **Not here:** the people you live with, and what the household keeps together → [`podcat:FamilyHousehold`](#family--household); cars and other vehicles → [`podcat:Vehicles`](#vehicles); a home's loan → [`podcat:Mortgages`](#mortgages); its insurance → [`podcat:HomeInsurance`](#home-insurance).
+- **Not here:** the people you live with, and what the household keeps together → [`podcat:FamilyHousehold`](#family--household); a home's loan → [`podcat:Mortgages`](#mortgages); its insurance → [`podcat:HomeInsurance`](#home-insurance); a vehicle's loan → [`podcat:AutoLoans`](#auto-loans); its insurance → [`podcat:AutoInsurance`](#auto-insurance).
 
 ### Homes
 
@@ -519,18 +519,9 @@ A firm that serves a home you own or rent.
 - **Not here:** homeowners or renters insurance → [`podcat:HomeInsurance`](#home-insurance); a mortgage → [`podcat:Mortgages`](#mortgages); the logins you and your household share, gathered in one place → [`podcat:Passwords`](#passwords).
 - **Notes:** The account held with a firm stays here; a copy of its login can sit in a [`podcat:Passwords`](#passwords) pod.
 
-### Things
-
-`podcat:Things` · Person › Home & Belongings › Things
-
-Your personal possessions, and the cards and documents you carry.
-
-- **Holds:** Valuables, electronics, appliances, furniture, collections, and the cards and documents you carry, with their receipts, manuals and warranties.
-- **Not here:** the home itself → [`podcat:Homes`](#homes); cars and other vehicles → [`podcat:Vehicles`](#vehicles); a home warranty company that covers a home's systems → [`podcat:HomeProviders`](#home-providers); a payment card's number, expiration date and CVV → [`podcat:PaymentCards`](#payment-cards).
-
 ### Vehicles
 
-`podcat:Vehicles` · Person › Vehicles
+`podcat:Vehicles` · Person › Home & Belongings › Vehicles
 
 A vehicle you own and maintain.
 
@@ -539,11 +530,20 @@ A vehicle you own and maintain.
 
 ### Vehicle Providers
 
-`podcat:VehicleProviders` · Person › Vehicles › Vehicle Providers
+`podcat:VehicleProviders` · Person › Home & Belongings › Vehicles › Vehicle Providers
 
 Firms and shops that keep a vehicle on the road — roadside assistance, dealerships, accessory vendors and repair shops.
 
 - **Not here:** vehicle insurance → [`podcat:AutoInsurance`](#auto-insurance).
+
+### Things
+
+`podcat:Things` · Person › Home & Belongings › Things
+
+Your personal possessions, and the cards and documents you carry.
+
+- **Holds:** Valuables, electronics, appliances, furniture, collections, and the cards and documents you carry, with their receipts, manuals and warranties.
+- **Not here:** the home itself → [`podcat:Homes`](#homes); cars and other vehicles → [`podcat:Vehicles`](#vehicles); a home warranty company that covers a home's systems → [`podcat:HomeProviders`](#home-providers); a payment card's number, expiration date and CVV → [`podcat:PaymentCards`](#payment-cards).
 
 ### Work
 
