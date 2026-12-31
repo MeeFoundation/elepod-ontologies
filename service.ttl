@@ -11,9 +11,9 @@
 @base <http://mee.foundation/ontologies/service> .
 
 <http://mee.foundation/ontologies/service> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/service/3.1.3> ;
-    dc:date "2026-12-05"^^xsd:date ;
-    owl:versionInfo "Version 3.1.3 - a credential is a file, a source item asserted in the graph that holds it"@en ;
+    owl:versionIRI <http://mee.foundation/ontologies/service/3.1.4> ;
+    dc:date "2026-12-30"^^xsd:date ;
+    owl:versionInfo "Version 3.1.4 - a backup service stores only an encrypted copy of a pod"@en ;
     owl:imports <https://w3id.org/cco-domains/cco/AgentOntology> ,
                 <http://mee.foundation/ontologies/prov-upper-subset> ;
     rdfs:label "Service Ontology"@en ;
@@ -73,7 +73,8 @@ service:Service rdf:type owl:Class ;
                     see pod:claimant's own comment for which of the two a graph names. Whatever it does outside the
                     pod, every service:Service reaches the pod itself through one surface — the Pod Interface, the
                     same read/write surface a human member's own UI uses, which is why an invited
-                    service needs no special-case permission logic. It branches in three on the
+                    service needs no special-case permission logic. A backup service is the exception: it receives
+                    the pod's contents only in encrypted form, and can't read or change them. It branches in three on the
                     question of whom the service acts for: service:AgentService acts on
                     behalf of exactly one p:Person member of the pod (service:actsFor),
                     service:ServiceProvider acts on
@@ -188,7 +189,10 @@ service:ArcaBackup rdf:type owl:Class ;
                     once (1..1, shacl/service-shacl.ttl's :ArcaBackupShape), naming the
                     o:Organization that runs it, since the arrangement genuinely involves Arca
                     as well as the member. It still claims its own graphs under its own IRI
-                    rather than Arca's, unlike a service:ServiceProvider."""@en .
+                    rather than Arca's, unlike a service:ServiceProvider. It is the one member
+                    that can't read the pod: it stores only an encrypted copy, which only the
+                    member it acts for can decrypt. The one graph it claims is its own member
+                    entry."""@en .
 
 
 #################################################################
