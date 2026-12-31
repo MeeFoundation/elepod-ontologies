@@ -37,4 +37,5 @@ Reconcile `pod-categories.ttl` with the category documentation. Every category c
 
 - Bump `pod-categories.ttl`'s `owl:versionIRI` and `dc:date`. It carries no `owl:versionInfo`.
 - Confirm the file parses: `python3 -c "import rdflib; rdflib.Graph().parse('pod-categories.ttl')"`.
+- If a personal category changed, regenerate the one-page PDF with the `categories-pdf` skill.
 - Report briefly which concepts changed, with a line on each change.
