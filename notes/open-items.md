@@ -129,3 +129,15 @@ A member of a pod can read all of it from the moment they join, and nobody else 
 ### 3. Printing a pod
 
 A legacy plan is something to print and put in a safe, and an emergency plan to put on the refrigerator. Only a pod's note can be exported today, as Markdown. To decide: whether a whole pod can be printed or exported, how its files are included, and what the app warns about when the result holds passwords.
+
+## Pod categories
+
+The rule that only kinds of a thing are nested beneath a countable kind (CLAUDE.md's Rules for Category Concepts, rule 6) puts these in question.
+
+### 1. Candidates beneath Employees
+
+A candidate is not an employee yet, so a search for Employees also returns people who were never hired. Should `podcat:Candidates` sit beside `podcat:Employees`?
+
+### 2. Development and Research beneath Products & Services
+
+Products & Services holds one pod per product or service, while Development and Research are work done on them. Should they sit beside it, or is Products & Services better described as a topic?

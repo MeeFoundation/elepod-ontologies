@@ -94,9 +94,9 @@ The whole tree is also on one printable page, [personal-categories.pdf](https://
     - **[Taxes](#taxes)** — your tax returns and records.
 1. **[Home & Belongings](#home--belongings)** — where you live and what you own — your homes, your vehicles, the firms that serve them, and your possessions.
     - **[Homes](#homes)** — a home, apartment or other dwelling you own or rent.
-        - **[Home Providers](#home-providers)** — a firm that serves a home you own or rent.
+    - **[Home Services](#home-services)** — a firm that serves a home you own or rent.
     - **[Vehicles](#vehicles)** — a vehicle you own and maintain.
-        - **[Vehicle Providers](#vehicle-providers)** — firms and shops that keep a vehicle on the road — roadside assistance, dealerships, accessory vendors and repair shops.
+    - **[Vehicle Services](#vehicle-services)** — firms and shops that keep a vehicle on the road — roadside assistance, dealerships, accessory vendors and repair shops.
     - **[Things](#things)** — your personal possessions, and the cards and documents you carry.
 1. **[Work](#work)** — your professional life — your roles, your employer and your working history.
     - **[Projects](#projects)** — your involvement in a specific project or initiative at work.
@@ -118,7 +118,7 @@ The whole tree is also on one printable page, [personal-categories.pdf](https://
 1. **[Travel](#travel)** — travel plans, trips and related information.
     - **[Travel Plans](#travel-plans)** — a person's running travel schedule — every trip they are planning or taking, in one place.
     - **[Trips](#trips)** — an individual trip being planned or taken.
-    - **[Travel Providers](#travel-providers)** — travel providers you book with — airlines, hotels, rail and bus lines, car rental companies, cruise lines and travel agencies.
+    - **[Travel Services](#travel-services)** — travel companies you book with — airlines, hotels, rail and bus lines, car rental companies, cruise lines and travel agencies.
 1. **[Interests](#interests)** — what you enjoy and what you are like — food, sports and entertainment, hobbies and topics, your personality and your life story.
     - **[Food](#food)** — food preferences, dietary restrictions, favorite restaurants, recipes and shopping lists, and the grocery and meal-delivery services you use.
     - **[Sports & Entertainment](#sports--entertainment)** — sports, watched or played, and entertainment — movies, plays, jazz clubs.
@@ -205,7 +205,7 @@ What a household and the people who help it need in an emergency.
 The logins and access codes you and your household share, gathered in one place.
 
 - **Holds:** One pod per household, shared with the people in it, or one per person — the logins for any company's online account, and the codes for doors, alarms, Wi-Fi networks and safes.
-- **Not here:** the company itself, and its own record of your account → that company's pod, such as [`podcat:Companies`](#companies), [`podcat:BankingPayments`](#banking--payments), [`podcat:HomeProviders`](#home-providers), [`podcat:TravelProviders`](#travel-providers) or [`podcat:SportsEntertainment`](#sports--entertainment); payment cards → [`podcat:PaymentCards`](#payment-cards).
+- **Not here:** the company itself, and its own record of your account → that company's pod, such as [`podcat:Companies`](#companies), [`podcat:BankingPayments`](#banking--payments), [`podcat:HomeServices`](#home-services), [`podcat:TravelServices`](#travel-services) or [`podcat:SportsEntertainment`](#sports--entertainment); payment cards → [`podcat:PaymentCards`](#payment-cards).
 - **Notes:** A login often also lives in its company's pod; a member copies it here as their own claim, and the app offers to update every copy when the user changes one. A copy can also sit in a [`podcat:LegacyPlans`](#legacy-plans) pod, for those who will need it when you die.
 
 ### Legacy Plans
@@ -505,12 +505,12 @@ Where you live and what you own — your homes, your vehicles, the firms that se
 A home, apartment or other dwelling you own or rent.
 
 - **Holds:** The residence itself, its address and dates, leases and deeds, the renovations and improvements made to it, and its maintenance and repair history and upkeep schedule — air filter sizes and replacement dates, furnace and water heater service, gutter cleaning, smoke detector batteries.
-- **Not here:** the landlords, utilities and other firms that serve it → [`podcat:HomeProviders`](#home-providers); an appliance's own receipt, manual and warranty → [`podcat:Things`](#things).
+- **Not here:** the landlords, utilities and other firms that serve it → [`podcat:HomeServices`](#home-services); an appliance's own receipt, manual and warranty → [`podcat:Things`](#things).
 - **Rules:** [Ended → Former](#ended--former): a home you have left.
 
-### Home Providers
+### Home Services
 
-`podcat:HomeProviders` · Person › Home & Belongings › Homes › Home Providers
+`podcat:HomeServices` · Person › Home & Belongings › Home Services
 
 A firm that serves a home you own or rent.
 
@@ -525,11 +525,11 @@ A firm that serves a home you own or rent.
 A vehicle you own and maintain.
 
 - **Holds:** One pod per vehicle — its registration, title, and maintenance and repair history. Its paperwork — title and lien applications, odometer disclosure, purchase agreement, arbitration agreement, insurance acknowledgment, powertrain warranty and service agreement — is kept as the pod's attachments or as files in its graphs.
-- **Not here:** the firms and shops that service it → [`podcat:VehicleProviders`](#vehicle-providers); its financing → [`podcat:AutoLoans`](#auto-loans); its insurance → [`podcat:AutoInsurance`](#auto-insurance).
+- **Not here:** the firms and shops that service it → [`podcat:VehicleServices`](#vehicle-services); its financing → [`podcat:AutoLoans`](#auto-loans); its insurance → [`podcat:AutoInsurance`](#auto-insurance).
 
-### Vehicle Providers
+### Vehicle Services
 
-`podcat:VehicleProviders` · Person › Home & Belongings › Vehicles › Vehicle Providers
+`podcat:VehicleServices` · Person › Home & Belongings › Vehicle Services
 
 Firms and shops that keep a vehicle on the road — roadside assistance, dealerships, accessory vendors and repair shops.
 
@@ -542,7 +542,7 @@ Firms and shops that keep a vehicle on the road — roadside assistance, dealers
 Your personal possessions, and the cards and documents you carry.
 
 - **Holds:** Valuables, electronics, appliances, furniture, collections, and the cards and documents you carry, with their receipts, manuals and warranties.
-- **Not here:** the home itself, and the upkeep of its built-in systems → [`podcat:Homes`](#homes); cars and other vehicles → [`podcat:Vehicles`](#vehicles); a home warranty company that covers a home's systems → [`podcat:HomeProviders`](#home-providers); a payment card's number, expiration date and CVV → [`podcat:PaymentCards`](#payment-cards).
+- **Not here:** the home itself, and the upkeep of its built-in systems → [`podcat:Homes`](#homes); cars and other vehicles → [`podcat:Vehicles`](#vehicles); a home warranty company that covers a home's systems → [`podcat:HomeServices`](#home-services); a payment card's number, expiration date and CVV → [`podcat:PaymentCards`](#payment-cards).
 
 ### Work
 
@@ -686,7 +686,7 @@ Travel plans, trips and related information.
 A person's running travel schedule — every trip they are planning or taking, in one place.
 
 - **Holds:** One pod per person, listing every trip they are planning or taking, whatever its size: each trip that has a pod of its own, by reference, and each leg or stay of any other trip — a flight, a train, a drive, a hotel stay — with its times, places, provider and confirmation code. Shared with whoever should know where the traveler will be, such as a partner, even on trips they do not take together.
-- **Not here:** a trip planned with the people taking it, or big enough to plan, book and document on its own → [`podcat:Trips`](#trips), which the plans list by reference; the airlines, hotels and rail lines you book with, and your loyalty accounts there → [`podcat:TravelProviders`](#travel-providers); a passport → [`podcat:Passports`](#passports); the cards you pay with → [`podcat:PaymentCards`](#payment-cards).
+- **Not here:** a trip planned with the people taking it, or big enough to plan, book and document on its own → [`podcat:Trips`](#trips), which the plans list by reference; the airlines, hotels and rail lines you book with, and your loyalty accounts there → [`podcat:TravelServices`](#travel-services); a passport → [`podcat:Passports`](#passports); the cards you pay with → [`podcat:PaymentCards`](#payment-cards).
 - **Rules:** [Whose life](#whose-life): the pod sits in the pod space of the person whose travel it is. People who travel together each keep their own Travel Plans pod, and each lists the trip's one shared pod.
 - **Notes:** The plans link to a passport, a card or a trip rather than copying it, so sharing them with a partner shares the schedule and nothing more.
 
@@ -697,14 +697,14 @@ A person's running travel schedule — every trip they are planning or taking, i
 An individual trip being planned or taken.
 
 - **Holds:** Its own itinerary, dates and destination-specific details.
-- **Not here:** a person's running schedule across all their trips → [`podcat:TravelPlans`](#travel-plans); the airlines, hotels and rail lines you book with, and your loyalty accounts there → [`podcat:TravelProviders`](#travel-providers); general travel information → [`podcat:Travel`](#travel).
+- **Not here:** a person's running schedule across all their trips → [`podcat:TravelPlans`](#travel-plans); the airlines, hotels and rail lines you book with, and your loyalty accounts there → [`podcat:TravelServices`](#travel-services); general travel information → [`podcat:Travel`](#travel).
 - **Notes:** Each traveler's [`podcat:TravelPlans`](#travel-plans) pod lists the trip by reference; its legs, bookings and documents stay here.
 
-### Travel Providers
+### Travel Services
 
-`podcat:TravelProviders` · Person › Travel › Travel Providers
+`podcat:TravelServices` · Person › Travel › Travel Services
 
-Travel providers you book with — airlines, hotels, rail and bus lines, car rental companies, cruise lines and travel agencies.
+Travel companies you book with — airlines, hotels, rail and bus lines, car rental companies, cruise lines and travel agencies.
 
 - **Holds:** Including the loyalty program accounts and preferences held with each.
 - **Not here:** the logins you and your household share, gathered in one place → [`podcat:Passwords`](#passwords); a booking for one trip → that trip's own pod, [`podcat:Trips`](#trips), or the traveler's [`podcat:TravelPlans`](#travel-plans).
@@ -768,7 +768,7 @@ Your own story and inner life.
 A catch-all for companies that provide you services or products and that no more specific category covers.
 
 - **Holds:** One pod per company, including the online account or subscription you hold with it — an email or cloud storage account, a mobile phone plan, a software subscription.
-- **Not here:** firms a more specific category covers, such as [`podcat:Money`](#money), [`podcat:Health`](#health) or [`podcat:Food`](#food); landlords, utilities and contractors → [`podcat:HomeProviders`](#home-providers); travel firms → [`podcat:TravelProviders`](#travel-providers); shops that service a vehicle → [`podcat:VehicleProviders`](#vehicle-providers); streaming services → [`podcat:SportsEntertainment`](#sports--entertainment); grocery and meal-delivery services → [`podcat:Food`](#food); the logins you and your household share, gathered in one place → [`podcat:Passwords`](#passwords).
+- **Not here:** firms a more specific category covers, such as [`podcat:Money`](#money), [`podcat:Health`](#health) or [`podcat:Food`](#food); landlords, utilities and contractors → [`podcat:HomeServices`](#home-services); travel firms → [`podcat:TravelServices`](#travel-services); shops that service a vehicle → [`podcat:VehicleServices`](#vehicle-services); streaming services → [`podcat:SportsEntertainment`](#sports--entertainment); grocery and meal-delivery services → [`podcat:Food`](#food); the logins you and your household share, gathered in one place → [`podcat:Passwords`](#passwords).
 - **Notes:** The account held with a firm stays here; a copy of its login can sit in a [`podcat:Passwords`](#passwords) pod.
 
 ### ID Verification
