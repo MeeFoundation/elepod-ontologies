@@ -65,13 +65,11 @@ A person known through work is placed by the reach of the working relationship. 
     - **[Colleagues](#colleagues)** — people whose working relationship with you is your own, spanning more than one organizational setting.
     - **[Groups](#groups)** — a catch-all for clubs, charities, faith groups, support groups and other groups no more specific category covers.
 1. **[Health](#health)** — your health across every kind of care, fitness, nutrition and mental health included.
-    - **[Medical](#medical)** — medical care, as opposed to dental or vision care.
-        - **[Medical History](#medical-history)** — past diagnoses, conditions, surgeries and treatments.
-        - **[Medical Insurance](#medical-insurance)** — a medical insurance policy.
-        - **[Medical Providers](#medical-providers)** — medical providers and practices you see for care — a clinic, a hospital, an urgent care center.
-            - **[Primary Care Physicians](#primary-care-physicians)** — your primary care doctor, the physician you see first for checkups, referrals and everyday health concerns.
-            - **[Specialists](#specialists)** — a medical specialist you see for one kind of condition.
-        - **[Medical Appointments](#medical-appointments)** — a medical appointment, with the information the provider needs to arrange it.
+    - **[Health History](#health-history)** — past and ongoing conditions, surgeries, injuries and allergies, across every kind of care.
+    - **[Medical](#medical)** — your medical care overall, as opposed to dental or vision care.
+        - **[Primary Care Physicians](#primary-care-physicians)** — your primary care doctor, the physician you see first for checkups, referrals and everyday health concerns.
+        - **[Specialists](#specialists)** — a medical specialist you see for one kind of condition.
+        - **[Other Medical Providers](#other-medical-providers)** — a clinic, hospital, pharmacy or other medical provider that is not one of your physicians.
     - **[Dental](#dental)** — dental care.
     - **[Vision](#vision)** — vision and eye care.
     - **[Fitness](#fitness)** — general fitness and preventive physical health.
@@ -89,6 +87,7 @@ A person known through work is placed by the reach of the working relationship. 
     - **[Insurance](#insurance)** — an insurance policy that protects you and your family against financial loss, such as life, disability or umbrella insurance.
         - **[Auto Insurance](#auto-insurance)** — a vehicle insurance policy.
         - **[Home Insurance](#home-insurance)** — a homeowners, condo or renters insurance policy.
+        - **[Health Insurance](#health-insurance)** — a medical, dental or vision insurance policy.
     - **[Advisory](#advisory)** — a person or firm who advises you on your money.
     - **[Taxes](#taxes)** — your tax returns and records.
 1. **[Home & Belongings](#home--belongings)** — where you live and what you own — your homes, your vehicles, the firms that serve them, and your possessions.
@@ -183,7 +182,7 @@ A pet in your life, counted as part of your family.
 A person or service that cares for someone in your family.
 
 - **Holds:** One pod per caregiver or provider — a babysitter, nanny or au pair; a daycare center or after-school program; or a home aide or companion who helps an aging parent with daily living.
-- **Not here:** clinical care at home, such as home nursing → [`podcat:MedicalProviders`](#medical-providers); a child's school → [`podcat:Education`](#education); a pet's sitter or walker → [`podcat:PetSitters`](#sitters--walkers).
+- **Not here:** clinical care at home, such as home nursing → [`podcat:OtherMedicalProviders`](#other-medical-providers); a child's school → [`podcat:Education`](#education); a pet's sitter or walker → [`podcat:PetSitters`](#sitters--walkers).
 - **Rules:** [Whose life](#whose-life): the pod sits in the pod space of the person being cared for. [Family first](#family-first): a relative who looks after a child is tagged from Family's relative categories alone. [Ended → Former](#ended--former): a caregiver who no longer works for you.
 
 ### Emergency
@@ -214,7 +213,7 @@ The logins and access codes you and your household share, gathered in one place.
 Everything the people you leave behind will need when you die, gathered in one place.
 
 - **Holds:** One pod per person, complete enough to be used, or printed, on its own — whom to notify, and who is in charge; the will, any trust, insurance policies and other important documents, each as a copy, where the original is kept, or both; your accounts, with their logins and what to do with each; the codes for phones, safes and doors; your funeral wishes; the care of dependents and pets; and letters to those you love.
-- **Not here:** the funeral itself → [`podcat:Funerals`](#funerals); memoirs and written memories → [`podcat:LifeStory`](#life-story); what a household does in an emergency → [`podcat:Emergency`](#emergency); hospice and other care at the end of life → [`podcat:Medical`](#medical).
+- **Not here:** the funeral itself → [`podcat:Funerals`](#funerals); memoirs and written memories → [`podcat:LifeStory`](#life-story); what a household does in an emergency → [`podcat:Emergency`](#emergency); a hospice → [`podcat:OtherMedicalProviders`](#other-medical-providers).
 - **Rules:** [Whose life](#whose-life): the pod sits in the pod space of the person whose plans they are, so an aging parent's sits in the parent's space. It never carries [`podcat:Deceased`](#deceased), which belongs on the pod about the person.
 - **Notes:** Much of it also lives in other pods, and stays there — a will in [`podcat:Legal`](#legal), a policy in [`podcat:Insurance`](#insurance), an account in [`podcat:BankingPayments`](#banking--payments), a login in [`podcat:Passwords`](#passwords). A member copies it here as their own claim, and the app offers to update every copy when the user changes one. Every member of the pod can read all of it, logins included, and nobody else can, so it is shared before it is needed.
 
@@ -263,65 +262,52 @@ A catch-all for clubs, charities, faith groups, support groups and other groups 
 Your health across every kind of care, fitness, nutrition and mental health included.
 
 - **Holds:** A pod tagged Health itself holds your physical characteristics — height, eye color, hair color.
-- **Not here:** each kind of care → its narrower category.
+- **Not here:** each kind of care → its narrower category; a health insurance policy → [`podcat:HealthInsurance`](#health-insurance).
+
+### Health History
+
+`podcat:HealthHistory` · Person › Health › Health History
+
+Past and ongoing conditions, surgeries, injuries and allergies, across every kind of care.
+
+- **Holds:** One pod per person — what any provider treating you may ask about, whichever kind of care it came from. A pod tagged with it gains a medical history form.
+- **Not here:** the treatment a provider gives you, and your appointments with them → that provider's pod, such as [`podcat:PrimaryCarePhysicians`](#primary-care-physicians), [`podcat:Dental`](#dental) or [`podcat:PhysicalTherapy`](#physical-therapy); the summary those who look after you share → [`podcat:Medical`](#medical).
 
 ### Medical
 
 `podcat:Medical` · Person › Health › Medical
 
-Medical care, as opposed to dental or vision care.
+Your medical care overall, as opposed to dental or vision care.
 
-- **Holds:** Diagnoses, treatments, providers, insurance, the pharmacies that fill your prescriptions, and hospice and other care at the end of life.
-- **Not here:** the summary of it that responders need → [`podcat:Emergency`](#emergency); what those you leave behind will need when you die → [`podcat:LegacyPlans`](#legacy-plans).
-
-### Medical History
-
-`podcat:MedicalHistory` · Person › Health › Medical › Medical History
-
-Past diagnoses, conditions, surgeries and treatments.
-
-### Medical Insurance
-
-`podcat:MedicalInsurance` · Person › Health › Medical › Medical Insurance
-
-A medical insurance policy.
-
-- **Holds:** One pod per policy — its insurer, coverage and claims, including the mental health care the plan covers.
-
-### Medical Providers
-
-`podcat:MedicalProviders` · Person › Health › Medical › Medical Providers
-
-Medical providers and practices you see for care — a clinic, a hospital, an urgent care center.
-
-- **Holds:** One pod per provider.
-- **Not here:** individual physicians → [`podcat:PrimaryCarePhysicians`](#primary-care-physicians) and [`podcat:Specialists`](#specialists); an appointment with one → [`podcat:MedicalAppointments`](#medical-appointments); non-medical care at home, such as a home aide → [`podcat:Caregivers`](#caregivers).
+- **Holds:** One pod per person — your diagnoses and treatments, and the summary those who look after you share: your medications, allergies, history, primary care physician, insurance and preferred pharmacy, and your next appointment. A pod tagged with it gains a care summary and appointment form.
+- **Not here:** your full history → [`podcat:HealthHistory`](#health-history); an insurance policy → [`podcat:HealthInsurance`](#health-insurance); a provider, and your appointments with them → [`podcat:PrimaryCarePhysicians`](#primary-care-physicians), [`podcat:Specialists`](#specialists) or [`podcat:OtherMedicalProviders`](#other-medical-providers); the summary of it that responders need → [`podcat:Emergency`](#emergency); what those you leave behind will need when you die → [`podcat:LegacyPlans`](#legacy-plans).
 
 ### Primary Care Physicians
 
-`podcat:PrimaryCarePhysicians` · Person › Health › Medical › Medical Providers › Primary Care Physicians
+`podcat:PrimaryCarePhysicians` · Person › Health › Medical › Primary Care Physicians
 
 Your primary care doctor, the physician you see first for checkups, referrals and everyday health concerns.
 
-- **Holds:** Name, contact information, and the provider they are associated with.
+- **Holds:** One pod per physician, with name, contact information, the provider they are associated with, and your appointments with them.
 - **Not here:** a physician you see for one kind of condition → [`podcat:Specialists`](#specialists).
 
 ### Specialists
 
-`podcat:Specialists` · Person › Health › Medical › Medical Providers › Specialists
+`podcat:Specialists` · Person › Health › Medical › Specialists
 
 A medical specialist you see for one kind of condition.
 
-- **Holds:** One pod per specialist — a cardiologist, dermatologist, allergist, endocrinologist or other physician — with name, contact information, specialty, and the provider they are associated with.
+- **Holds:** One pod per specialist — a cardiologist, dermatologist, allergist, endocrinologist or other physician — with name, contact information, specialty, the provider they are associated with, and your appointments with them.
 - **Not here:** your primary care doctor → [`podcat:PrimaryCarePhysicians`](#primary-care-physicians).
 
-### Medical Appointments
+### Other Medical Providers
 
-`podcat:MedicalAppointments` · Person › Health › Medical › Medical Appointments
+`podcat:OtherMedicalProviders` · Person › Health › Medical › Other Medical Providers
 
-A medical appointment, with the information the provider needs to arrange it.
+A clinic, hospital, pharmacy or other medical provider that is not one of your physicians.
 
-- **Not here:** the provider → [`podcat:MedicalProviders`](#medical-providers).
+- **Holds:** One pod per provider — a clinic, a hospital, an urgent care center, a pharmacy that fills your prescriptions, a home nursing service, or a hospice — with its contact information and your appointments there.
+- **Not here:** individual physicians → [`podcat:PrimaryCarePhysicians`](#primary-care-physicians) and [`podcat:Specialists`](#specialists); non-medical care at home, such as a home aide → [`podcat:Caregivers`](#caregivers).
 
 ### Dental
 
@@ -329,7 +315,8 @@ A medical appointment, with the information the provider needs to arrange it.
 
 Dental care.
 
-- **Holds:** One pod per dentist or practice, or per dental insurance policy — the dentist's contact information, your dental history and treatments, your appointments, and the policy's coverage and claims.
+- **Holds:** One pod per dentist or practice — their contact information, your treatments, and your appointments.
+- **Not here:** your health history → [`podcat:HealthHistory`](#health-history); an insurance policy → [`podcat:HealthInsurance`](#health-insurance).
 
 ### Vision
 
@@ -337,7 +324,8 @@ Dental care.
 
 Vision and eye care.
 
-- **Holds:** One pod per eye doctor or practice, or per vision insurance policy — the doctor's contact information, your prescriptions and eye-care history, your appointments, and the policy's coverage and claims.
+- **Holds:** One pod per eye doctor or practice — their contact information, your prescriptions and treatments, and your appointments.
+- **Not here:** your health history → [`podcat:HealthHistory`](#health-history); an insurance policy → [`podcat:HealthInsurance`](#health-insurance).
 
 ### Fitness
 
@@ -363,7 +351,7 @@ Nutrition care from a nutritionist or dietitian.
 Care from a therapist, counselor, psychiatrist or treatment program.
 
 - **Holds:** One pod per therapist, counselor, psychiatrist, practice or treatment program — their contact information, your history and treatment, and your appointments.
-- **Not here:** mental health coverage that is part of a medical plan → [`podcat:MedicalInsurance`](#medical-insurance); peer-led support groups → [`podcat:Groups`](#groups).
+- **Not here:** mental health coverage that is part of a medical plan → [`podcat:HealthInsurance`](#health-insurance); peer-led support groups → [`podcat:Groups`](#groups).
 
 ### Physical Therapy
 
@@ -449,7 +437,7 @@ The debit and credit cards you and your household carry, gathered in one place.
 An insurance policy that protects you and your family against financial loss, such as life, disability or umbrella insurance.
 
 - **Holds:** One pod per policy — its insurer, coverage and claims.
-- **Not here:** a vehicle policy → [`podcat:AutoInsurance`](#auto-insurance); a homeowners or renters policy → [`podcat:HomeInsurance`](#home-insurance); health coverage → [`podcat:MedicalInsurance`](#medical-insurance), [`podcat:Dental`](#dental) and [`podcat:Vision`](#vision); a pet's coverage → [`podcat:PetInsurance`](#pet-insurance), in that pet's own space.
+- **Not here:** a vehicle policy → [`podcat:AutoInsurance`](#auto-insurance); a homeowners or renters policy → [`podcat:HomeInsurance`](#home-insurance); health coverage → [`podcat:HealthInsurance`](#health-insurance); a pet's coverage → [`podcat:PetInsurance`](#pet-insurance), in that pet's own space.
 - **Notes:** The policy stays here; a copy of it can sit in a [`podcat:LegacyPlans`](#legacy-plans) pod.
 
 ### Auto Insurance
@@ -471,6 +459,15 @@ A homeowners, condo or renters insurance policy.
 - **Holds:** One pod per policy — its coverage, claims and proof of insurance.
 - **Not here:** each home it insures → [`podcat:Homes`](#homes).
 - **Rules:** A policy bundling home and vehicle coverage also carries [`podcat:AutoInsurance`](#auto-insurance).
+
+### Health Insurance
+
+`podcat:HealthInsurance` · Person › Money › Insurance › Health Insurance
+
+A medical, dental or vision insurance policy.
+
+- **Holds:** One pod per policy — its insurer, coverage and claims, whichever kinds of care it covers, mental health care included.
+- **Not here:** the providers it pays for → their own pods beneath [`podcat:Health`](#health); a pet's coverage → [`podcat:PetInsurance`](#pet-insurance), in that pet's own space.
 
 ### Advisory
 

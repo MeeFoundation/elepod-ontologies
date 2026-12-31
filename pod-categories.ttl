@@ -8,7 +8,7 @@
 @base <http://mee.foundation/ontologies/pod-categories> .
 
 <http://mee.foundation/ontologies/pod-categories> rdf:type owl:Ontology ;
-    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.63.0> ;
+    owl:versionIRI <http://mee.foundation/ontologies/pod-categories/3.65.0> ;
     dc:date "2026-12-31"^^xsd:date ;
     rdfs:label "Pod Categories"@en ;
     rdfs:comment """Pod Categories for the Elepod App."""@en .
@@ -198,7 +198,7 @@ podcat:Caregivers rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "A person or service that cares for someone in your family."@en ;
     skos:scopeNote """Holds: One pod per caregiver or provider — a babysitter, nanny or au pair; a daycare center or after-school program; or a home aide or companion who helps an aging parent with daily living.
-Not here: clinical care at home, such as home nursing → podcat:MedicalProviders; a child's school → podcat:Education; a pet's sitter or walker → podcat:PetSitters.
+Not here: clinical care at home, such as home nursing → podcat:OtherMedicalProviders; a child's school → podcat:Education; a pet's sitter or walker → podcat:PetSitters.
 Rules: Whose life: the pod sits in the pod space of the person being cared for. Family first: a relative who looks after a child is tagged from Family's relative categories alone. Ended → Former: a caregiver who no longer works for you."""@en .
 
 podcat:Emergency rdf:type skos:Concept ;
@@ -226,7 +226,7 @@ podcat:LegacyPlans rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Everything the people you leave behind will need when you die, gathered in one place."@en ;
     skos:scopeNote """Holds: One pod per person, complete enough to be used, or printed, on its own — whom to notify, and who is in charge; the will, any trust, insurance policies and other important documents, each as a copy, where the original is kept, or both; your accounts, with their logins and what to do with each; the codes for phones, safes and doors; your funeral wishes; the care of dependents and pets; and letters to those you love.
-Not here: the funeral itself → podcat:Funerals; memoirs and written memories → podcat:LifeStory; what a household does in an emergency → podcat:Emergency; hospice and other care at the end of life → podcat:Medical.
+Not here: the funeral itself → podcat:Funerals; memoirs and written memories → podcat:LifeStory; what a household does in an emergency → podcat:Emergency; a hospice → podcat:OtherMedicalProviders.
 Rules: Whose life: the pod sits in the pod space of the person whose plans they are, so an aging parent's sits in the parent's space. It never carries podcat:Deceased, which belongs on the pod about the person.
 Notes: Much of it also lives in other pods, and stays there — a will in podcat:Legal, a policy in podcat:Insurance, an account in podcat:BankingPayments, a login in podcat:Passwords. A member copies it here as their own claim, and the app offers to update every copy when the user changes one. Every member of the pod can read all of it, logins included, and nobody else can, so it is shared before it is needed."""@en .
 
@@ -360,7 +360,7 @@ podcat:Insurance rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "An insurance policy that protects you and your family against financial loss, such as life, disability or umbrella insurance."@en ;
     skos:scopeNote """Holds: One pod per policy — its insurer, coverage and claims.
-Not here: a vehicle policy → podcat:AutoInsurance; a homeowners or renters policy → podcat:HomeInsurance; health coverage → podcat:MedicalInsurance, podcat:Dental and podcat:Vision; a pet's coverage → podcat:PetInsurance, in that pet's own space.
+Not here: a vehicle policy → podcat:AutoInsurance; a homeowners or renters policy → podcat:HomeInsurance; health coverage → podcat:HealthInsurance; a pet's coverage → podcat:PetInsurance, in that pet's own space.
 Notes: The policy stays here; a copy of it can sit in a podcat:LegacyPlans pod."""@en .
 
 podcat:AutoInsurance rdf:type skos:Concept ;
@@ -380,6 +380,14 @@ podcat:HomeInsurance rdf:type skos:Concept ;
     skos:scopeNote """Holds: One pod per policy — its coverage, claims and proof of insurance.
 Not here: each home it insures → podcat:Homes.
 Rules: A policy bundling home and vehicle coverage also carries podcat:AutoInsurance."""@en .
+
+podcat:HealthInsurance rdf:type skos:Concept ;
+    skos:prefLabel "Health Insurance"@en ;
+    skos:broader podcat:Insurance ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    skos:definition "A medical, dental or vision insurance policy."@en ;
+    skos:scopeNote """Holds: One pod per policy — its insurer, coverage and claims, whichever kinds of care it covers, mental health care included.
+Not here: the providers it pays for → their own pods beneath podcat:Health; a pet's coverage → podcat:PetInsurance, in that pet's own space."""@en .
 
 podcat:Advisory rdf:type skos:Concept ;
     skos:prefLabel "Advisory"@en ;
@@ -408,73 +416,63 @@ podcat:Health rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Your health across every kind of care, fitness, nutrition and mental health included."@en ;
     skos:scopeNote """Holds: A pod tagged Health itself holds your physical characteristics — height, eye color, hair color.
-Not here: each kind of care → its narrower category."""@en .
+Not here: each kind of care → its narrower category; a health insurance policy → podcat:HealthInsurance."""@en .
+
+podcat:HealthHistory rdf:type skos:Concept ;
+    skos:prefLabel "Health History"@en ;
+    skos:broader podcat:Health ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    skos:definition "Past and ongoing conditions, surgeries, injuries and allergies, across every kind of care."@en ;
+    skos:scopeNote """Holds: One pod per person — what any provider treating you may ask about, whichever kind of care it came from. A pod tagged with it gains a medical history form.
+Not here: the treatment a provider gives you, and your appointments with them → that provider's pod, such as podcat:PrimaryCarePhysicians, podcat:Dental or podcat:PhysicalTherapy; the summary those who look after you share → podcat:Medical."""@en .
 
 podcat:Medical rdf:type skos:Concept ;
     skos:prefLabel "Medical"@en ;
     skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
-    skos:definition "Medical care, as opposed to dental or vision care."@en ;
-    skos:scopeNote """Holds: Diagnoses, treatments, providers, insurance, the pharmacies that fill your prescriptions, and hospice and other care at the end of life.
-Not here: the summary of it that responders need → podcat:Emergency; what those you leave behind will need when you die → podcat:LegacyPlans."""@en .
-
-podcat:MedicalHistory rdf:type skos:Concept ;
-    skos:prefLabel "Medical History"@en ;
-    skos:broader podcat:Medical ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    skos:definition "Past diagnoses, conditions, surgeries and treatments."@en .
-
-podcat:MedicalInsurance rdf:type skos:Concept ;
-    skos:prefLabel "Medical Insurance"@en ;
-    skos:broader podcat:Medical ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    skos:definition "A medical insurance policy."@en ;
-    skos:scopeNote """Holds: One pod per policy — its insurer, coverage and claims, including the mental health care the plan covers."""@en .
-
-podcat:MedicalProviders rdf:type skos:Concept ;
-    skos:prefLabel "Medical Providers"@en ;
-    skos:broader podcat:Medical ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    skos:definition "Medical providers and practices you see for care — a clinic, a hospital, an urgent care center."@en ;
-    skos:scopeNote """Holds: One pod per provider.
-Not here: individual physicians → podcat:PrimaryCarePhysicians and podcat:Specialists; an appointment with one → podcat:MedicalAppointments; non-medical care at home, such as a home aide → podcat:Caregivers."""@en .
+    skos:definition "Your medical care overall, as opposed to dental or vision care."@en ;
+    skos:scopeNote """Holds: One pod per person — your diagnoses and treatments, and the summary those who look after you share: your medications, allergies, history, primary care physician, insurance and preferred pharmacy, and your next appointment. A pod tagged with it gains a care summary and appointment form.
+Not here: your full history → podcat:HealthHistory; an insurance policy → podcat:HealthInsurance; a provider, and your appointments with them → podcat:PrimaryCarePhysicians, podcat:Specialists or podcat:OtherMedicalProviders; the summary of it that responders need → podcat:Emergency; what those you leave behind will need when you die → podcat:LegacyPlans."""@en .
 
 podcat:PrimaryCarePhysicians rdf:type skos:Concept ;
     skos:prefLabel "Primary Care Physicians"@en ;
-    skos:broader podcat:MedicalProviders ;
+    skos:broader podcat:Medical ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Your primary care doctor, the physician you see first for checkups, referrals and everyday health concerns."@en ;
-    skos:scopeNote """Holds: Name, contact information, and the provider they are associated with.
+    skos:scopeNote """Holds: One pod per physician, with name, contact information, the provider they are associated with, and your appointments with them.
 Not here: a physician you see for one kind of condition → podcat:Specialists."""@en .
 
 podcat:Specialists rdf:type skos:Concept ;
     skos:prefLabel "Specialists"@en ;
-    skos:broader podcat:MedicalProviders ;
-    skos:inScheme podcat:PodCategoryScheme ;
-    skos:definition "A medical specialist you see for one kind of condition."@en ;
-    skos:scopeNote """Holds: One pod per specialist — a cardiologist, dermatologist, allergist, endocrinologist or other physician — with name, contact information, specialty, and the provider they are associated with.
-Not here: your primary care doctor → podcat:PrimaryCarePhysicians."""@en .
-
-podcat:MedicalAppointments rdf:type skos:Concept ;
-    skos:prefLabel "Medical Appointments"@en ;
     skos:broader podcat:Medical ;
     skos:inScheme podcat:PodCategoryScheme ;
-    skos:definition "A medical appointment, with the information the provider needs to arrange it."@en ;
-    skos:scopeNote """Not here: the provider → podcat:MedicalProviders."""@en .
+    skos:definition "A medical specialist you see for one kind of condition."@en ;
+    skos:scopeNote """Holds: One pod per specialist — a cardiologist, dermatologist, allergist, endocrinologist or other physician — with name, contact information, specialty, the provider they are associated with, and your appointments with them.
+Not here: your primary care doctor → podcat:PrimaryCarePhysicians."""@en .
+
+podcat:OtherMedicalProviders rdf:type skos:Concept ;
+    skos:prefLabel "Other Medical Providers"@en ;
+    skos:broader podcat:Medical ;
+    skos:inScheme podcat:PodCategoryScheme ;
+    skos:definition "A clinic, hospital, pharmacy or other medical provider that is not one of your physicians."@en ;
+    skos:scopeNote """Holds: One pod per provider — a clinic, a hospital, an urgent care center, a pharmacy that fills your prescriptions, a home nursing service, or a hospice — with its contact information and your appointments there.
+Not here: individual physicians → podcat:PrimaryCarePhysicians and podcat:Specialists; non-medical care at home, such as a home aide → podcat:Caregivers."""@en .
 
 podcat:Dental rdf:type skos:Concept ;
     skos:prefLabel "Dental"@en ;
     skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Dental care."@en ;
-    skos:scopeNote """Holds: One pod per dentist or practice, or per dental insurance policy — the dentist's contact information, your dental history and treatments, your appointments, and the policy's coverage and claims."""@en .
+    skos:scopeNote """Holds: One pod per dentist or practice — their contact information, your treatments, and your appointments.
+Not here: your health history → podcat:HealthHistory; an insurance policy → podcat:HealthInsurance."""@en .
 
 podcat:Vision rdf:type skos:Concept ;
     skos:prefLabel "Vision"@en ;
     skos:broader podcat:Health ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Vision and eye care."@en ;
-    skos:scopeNote """Holds: One pod per eye doctor or practice, or per vision insurance policy — the doctor's contact information, your prescriptions and eye-care history, your appointments, and the policy's coverage and claims."""@en .
+    skos:scopeNote """Holds: One pod per eye doctor or practice — their contact information, your prescriptions and treatments, and your appointments.
+Not here: your health history → podcat:HealthHistory; an insurance policy → podcat:HealthInsurance."""@en .
 
 podcat:Fitness rdf:type skos:Concept ;
     skos:prefLabel "Fitness"@en ;
@@ -497,7 +495,7 @@ podcat:MentalHealth rdf:type skos:Concept ;
     skos:inScheme podcat:PodCategoryScheme ;
     skos:definition "Care from a therapist, counselor, psychiatrist or treatment program."@en ;
     skos:scopeNote """Holds: One pod per therapist, counselor, psychiatrist, practice or treatment program — their contact information, your history and treatment, and your appointments.
-Not here: mental health coverage that is part of a medical plan → podcat:MedicalInsurance; peer-led support groups → podcat:Groups."""@en .
+Not here: mental health coverage that is part of a medical plan → podcat:HealthInsurance; peer-led support groups → podcat:Groups."""@en .
 
 podcat:PhysicalTherapy rdf:type skos:Concept ;
     skos:prefLabel "Physical Therapy"@en ;
