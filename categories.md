@@ -791,13 +791,12 @@ Companies that verify who you are, or one fact about you such as your age, and i
     - **[Journalists](#journalists)** — the journalists and media outlets that cover the organization.
     - **[Market Research](#market-research)** — the organization's research into its markets, customers and competitors.
 1. **[Products & Services](#products--services)** — a specific product or service the organization offers.
-    - **[Research](#research)** — research behind the organization's products or services.
-    - **[Development](#development)** — development of the organization's products or services.
+1. **[Research & Development](#research--development)** — research into, and development of, the organization's products and services.
 1. **[Partners](#partners)** — firms the organization works with as peers rather than buys from.
 1. **[Employees](#employees)** — the organization's employees.
     - **[Direct Reports](#direct-reports)** — employees who report directly to a specific manager or role within the organization.
     - **[Managers](#managers)** — the manager or managers a specific employee or role reports to within the organization.
-    - **[Candidates](#candidates)** — job applicants and recruits — résumés, interview notes and offers.
+1. **[Candidates](#candidates)** — job applicants and recruits — résumés, interview notes and offers.
 1. **[Consultants](#consultants)** — consultants the organization engages.
 1. **[Advisors](#advisors)** — individuals who advise the organization in a non-employee capacity.
 1. **[Directors](#directors)** — members of the organization's Board of Directors.
@@ -895,7 +894,7 @@ The journalists and media outlets that cover the organization.
 The organization's research into its markets, customers and competitors.
 
 - **Holds:** One pod per study or report — market sizing, customer surveys and interviews, focus groups, competitive analyses, and research reports the organization buys.
-- **Not here:** a research firm hired to carry out a study → [`podcat:Suppliers`](#suppliers); an industry analyst firm, and the reports it publishes that mention or rank the organization → [`podcat:Analysts`](#analysts); research behind the organization's own products or services → [`podcat:Research`](#research).
+- **Not here:** a research firm hired to carry out a study → [`podcat:Suppliers`](#suppliers); an industry analyst firm, and the reports it publishes that mention or rank the organization → [`podcat:Analysts`](#analysts); research behind the organization's own products or services → [`podcat:ResearchDevelopment`](#research--development).
 
 ### Products & Services
 
@@ -903,24 +902,16 @@ The organization's research into its markets, customers and competitors.
 
 A specific product or service the organization offers.
 
-- **Not here:** work in progress toward one → [`podcat:Research`](#research) or [`podcat:Development`](#development).
+- **Not here:** work in progress toward one → [`podcat:ResearchDevelopment`](#research--development).
 
-### Research
+### Research & Development
 
-`podcat:Research` · Organization › Products & Services › Research
+`podcat:ResearchDevelopment` · Organization › Research & Development
 
-Research behind the organization's products or services.
+Research into, and development of, the organization's products and services.
 
-- **Not here:** research into the organization's markets, customers and competitors → [`podcat:MarketResearch`](#market-research).
-- **Notes:** Most relevant to product companies, though a services firm may research its own service offerings.
-
-### Development
-
-`podcat:Development` · Organization › Products & Services › Development
-
-Development of the organization's products or services.
-
-- **Notes:** Most relevant to product companies, though a services firm may develop specific service offerings.
+- **Not here:** the product or service itself → [`podcat:ProductsServices`](#products--services); research into the organization's markets, customers and competitors → [`podcat:MarketResearch`](#market-research).
+- **Notes:** Most relevant to product companies, though a services firm may research and develop its own service offerings.
 
 ### Partners
 
@@ -960,7 +951,7 @@ The manager or managers a specific employee or role reports to within the organi
 
 ### Candidates
 
-`podcat:Candidates` · Organization › Employees › Candidates
+`podcat:Candidates` · Organization › Candidates
 
 Job applicants and recruits — résumés, interview notes and offers.
 
@@ -1003,7 +994,7 @@ The organization's knowledge bases — internal documentation, how-tos, policies
 The organization's time-bound efforts, in any function.
 
 - **Holds:** One pod per project — work with a defined goal or deliverable, a team, and a planned end date, in R&D, manufacturing, sales, marketing, operations or HR.
-- **Not here:** continuing initiatives with no planned end → [`podcat:Programs`](#programs); work toward a specific product or service → [`podcat:Research`](#research) and [`podcat:Development`](#development).
+- **Not here:** continuing initiatives with no planned end → [`podcat:Programs`](#programs); work toward a specific product or service → [`podcat:ResearchDevelopment`](#research--development).
 - **Rules:** [Firm pod](#firm-pod): in a pod space for a firm the organization works with, its projects for or with that firm are tagged here, since they are part of the firm's account.
 
 ### Programs

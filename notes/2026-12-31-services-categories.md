@@ -16,7 +16,7 @@ Each home and each vehicle has a pod of its own, so what did nesting the firms b
 - **Home Services and Vehicle Services move up** to sit directly beneath Home & Belongings, beside Homes, Vehicles and Things. A search for Home & Belongings still finds them all; a search for Homes finds homes.
 - **The rule**: beneath a topic, anything within the topic fits; beneath a countable kind, only kinds of that thing. Travel Services stays beneath Travel, which is a topic.
 - **Nesting never gathered everything about a home anyway**: its mortgage and its insurance sit beneath Money.
-- **Left open**: three Organization concepts the rule puts in question, in [open-items.md](open-items.md).
+- **Beyond these**: three Organization concepts the rule puts in question, settled in [2026-12-31-candidates.md](2026-12-31-candidates.md) and [2026-12-31-research-development.md](2026-12-31-research-development.md).
 
 ## Considered and not taken
 
