@@ -1,12 +1,12 @@
 # Introduction to Pods
 
-Elepod is a free, open-source application under development at The Mee Foundation. It holds a person's information in **pods**. This document explains in plain language what a pod is. The data model behind it is described in the [Elepod Ontologies README](https://github.com/MeeFoundation/elepod-ontologies/blob/main/README.md#pod-ontology).
+Elepod is a free, open-source app for **private collaboration** under development at The Mee Foundation. People and the organizations they deal with share personal information in private spaces that belong to their members. Everything shared passes directly between the members, each keeping their own copy, with no corporation in the middle to read or control it. Elepod calls these spaces **pods**. This document explains in plain language what a pod is. The data model behind it is described in the [Elepod Ontologies README](https://github.com/MeeFoundation/elepod-ontologies/blob/main/README.md#pod-ontology).
 
 Two words are used here in particular senses. Something **secret** is never shared with anyone else. Something **private** is shared, but only within a pod: each member who receives it may keep and use it as their own, and never passes it to anyone who did not receive it. The [README](https://github.com/MeeFoundation/elepod-ontologies/blob/main/README.md) gives both definitions in full.
 
 ## What a Pod Is
 
-A pod is a secure container of information that can stay with the user alone or be shared with other users and services (e.g. a pod backup service or an organization's service provider). It is the atomic unit of information that the app manages for the user, held entirely inside the app, and a user's pods form a flat set. A pod enables these members to share context, communicate, and collaborate toward a common goal.
+A pod is a private, secure space for information that can stay with the user alone or be shared with other users and services (e.g. a pod backup service or an organization's service provider). It is the atomic unit of information that the app manages for the user, held entirely inside the app, and a user's pods form a flat set. Some pods serve a relationship, like the one with a doctor or a bank. Others serve a shared context, like a family or an event being organized. A few are just for the user, holding what they will share with the rest. A shared pod enables its members to share context, communicate, and collaborate toward a common goal.
 
 <p align="center"><img src="images/pod-ontology/pod-dimensions.png" alt="Pod dimensions"></p>
 
@@ -15,7 +15,7 @@ A pod is a secure container of information that can stay with the user alone or 
 - Messaging is how they coordinate.
 - Membership is the small group of people involved, plus any services they invite — such as a backup service, or the service through which an organization takes part.
 
-Organizing is the structure that makes it work, with one small pod per goal.
+Organizing is the structure that makes it work, with one small pod per goal or relationship, each holding only what it needs.
 
 ## What a Pod Has
 
