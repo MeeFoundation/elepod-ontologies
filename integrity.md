@@ -2154,12 +2154,12 @@ The two passes use **different base merges**, both built once per run: `pod-cate
 
 **FS-3 — PNG filename convention**: Every diagram PNG in `example/graphs/images/` must use the same base filename as the graph's own `pod.member[]`/`pod.tool[].graph[].id` local-name (the string after the final `/`), with `.png` appended. For example, id local-name `graph-14` → `graph-14.png`. If the PNG does not yet exist, the graph's Diagram cell in `example.md` must be marked `*(todo)*` rather than left blank. This applies uniformly to every graph.
 
-**FS-4 — No broken image links in `README.md`/`example.md`/`pod-databook.md`**: Every PNG path referenced in `README.md`, `example.md`, or `pod-databook.md` (both `<img src="...">` tags and `[view](...)` table links) must resolve to an actual file on disk. Run:
+**FS-4 — No broken image links in `README.md`/`introduction-to-pods.md`/`example.md`/`pod-databook.md`**: Every PNG path referenced in `README.md`, `introduction-to-pods.md`, `example.md`, or `pod-databook.md` (both `<img src="...">` tags and `[view](...)` table links) must resolve to an actual file on disk. Run:
 
 ```bash
 python3 -c "
 import re, os
-content = open('README.md').read() + open('example.md').read() + open('pod-databook.md').read()
+content = open('README.md').read() + open('introduction-to-pods.md').read() + open('example.md').read() + open('pod-databook.md').read()
 pngs = [m.group(1) for m in re.finditer(r'src=[\"\\'](.*?\.png)[\"\\']', content)]
 pngs += [m.group(1) for m in re.finditer(r'\]\((example/[^\s\"\']+\.png)\)', content)]
 missing = [p for p in sorted(set(pngs)) if not os.path.exists(p)]

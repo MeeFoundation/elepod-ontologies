@@ -1,11 +1,11 @@
 ---
 description: Find and remove historical information — how things used to work, or could work — from the docs, leaving only how they work now
-argument-hint: "[file ...] (default: README.md example.md pod-databook.md)"
+argument-hint: "[file ...] (default: README.md introduction-to-pods.md example.md pod-databook.md)"
 ---
 
 Sweep the documentation for **historical information** and remove it. The project convention is that every document describes only how things work **now**. Git carries the history; the docs never do.
 
-**Files to review**: `$ARGUMENTS` if given, otherwise `README.md`, `example.md` and `pod-databook.md`. Read each file in full — a keyword grep finds only the explicit cases, and the implicit ones are the majority. For a long file, read it in chunks, but read all of it.
+**Files to review**: `$ARGUMENTS` if given, otherwise `README.md`, `introduction-to-pods.md`, `example.md` and `pod-databook.md`. Read each file in full — a keyword grep finds only the explicit cases, and the implicit ones are the majority. For a long file, read it in chunks, but read all of it.
 
 ## What counts as history
 

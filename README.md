@@ -60,7 +60,7 @@ Throughout this document we use these shorthands:
 - `acq:` for the `persona-ext/acquaintance.ttl` namespace (`http://mee.foundation/ontologies/acquaintance#`) — see [Acquaintance Ontology](#acquaintance-ontology)
 - `bhscat:` for the `pod-category-ext/boston-hub-society.ttl` namespace (`http://mee.foundation/ontologies/pod-category-ext/boston-hub-society#`) — see [Category Extensions](#category-extensions)
 
-See [**other-ontologies.md**](other-ontologies.md) for the `other/` domain ontologies — pets, vehicles, identity documents, accounts, residences, sources and the rest — [**example.md**](example.md) for an illustration of the use of these ontologies by a hypothetical user, Alice, along with diagram-generation and validation instructions for the example dataset, [**pod-databook.md**](pod-databook.md#development-scaffolding) for what in this repo is development scaffolding, and [**terms.md**](terms.md) for every class and property Elepod uses, generated from the ontologies. How the app behaves on top of this data, and the user's Assistant, are documented in the separate [elepod-app](https://github.com/MeeFoundation/elepod-app) repository.
+See [**introduction-to-pods.md**](introduction-to-pods.md) for a plain-language introduction to pods, [**other-ontologies.md**](other-ontologies.md) for the `other/` domain ontologies — pets, vehicles, identity documents, accounts, residences, sources and the rest — [**example.md**](example.md) for an illustration of the use of these ontologies by a hypothetical user, Alice, along with diagram-generation and validation instructions for the example dataset, [**pod-databook.md**](pod-databook.md#development-scaffolding) for what in this repo is development scaffolding, and [**terms.md**](terms.md) for every class and property Elepod uses, generated from the ontologies. How the app behaves on top of this data, and the user's Assistant, are documented in the separate [elepod-app](https://github.com/MeeFoundation/elepod-app) repository.
 
 ## Terminology
 
@@ -75,49 +75,7 @@ A SHACL shape governs both: a member form's graphs follow the `pod:memberShape` 
 
 ### Introduction to Pods
 
-A pod is a secure container of information that can stay with the user alone or be shared with other users and services (e.g. a pod backup service or an organization's service provider). It is the atomic unit of information that the app manages for the user, held entirely inside the app, and a user's pods form a flat set. A pod enables these members to share context, communicate, and collaborate toward a common goal.
-
-<p align="center"><img src="images/pod-ontology/pod-dimensions.png" alt="Pod dimensions"></p>
-
-- Common goal is the point, for example looking after a friend's pet.
-- Shared context is what members share so they can achieve that goal.
-- Messaging is how they coordinate.
-- Membership is the small group of people involved, plus any services they invite — such as a backup service, or the service through which an organization takes part.
-
-Organizing is the structure that makes it work, with one small pod per goal.
-
-A pod has:
-
-- **Note** — a jointly writable rich-text document that may link to other pods and to the pod's own structured content. The note is a **tool**, and the one tool every pod has (see [Tools](#tools) below).
-- **Meta note** — the member's own personal note about the pod, written in the same editor as the note but visible only to them. It never reaches another member.
-- **Members** — information about the members. Usually just contact information, although some pods will add richness.
-- **Attachments** (📎) — an optional set of files shared with every member, which no party claims (see [Files and Attachments](#files-and-attachments), and `pod:attachment` in [Pod Properties](#pod-properties)). Some common file types (images, video, PDFs, Markdown) will show previews whereas others (Excel spreadsheets, Word documents, etc.) might not.
-- **Files** (📎) — an optional set of files, each a claim by the claimant of the graph it sits in (see [Files and Attachments](#files-and-attachments), and `pod:CGraph` under [Graphs](#graphs)). The same preview rules apply.
-- **Tags** — optional labels for finding the pod again later: any number of category tags drawn from the app's taxonomy, and any number of free-text user tags. Tags are how pods are gathered, and every tag is the tagging member's own; see [Tags](#tags) below.
-
-A pod also has **tools**. A tool adds a capability to a pod, and every member of the pod has the same ones. The note is the one tool every pod has. The others are optional:
-
-- **Chat** — a single chat stream shared with all members. A pod has at most one.
-- **Form** — editable data structured according to one or more pre-defined **form shapes** (schemas of fields and values); see [Form Shapes](#form-shapes) for the full list. For example, a form about a pet might include species: dog, breed: Labradoodle and weight: 26 pounds, and one about a credit card would have fields like name, card number, expiration date and CVV code.
-- **Calendar** — dated entries, such as a weekly match. Its data format is not yet defined.
-- **Canvas** — a drawing surface. Its data format is not yet defined.
-- **Map** — a map on which members can share their live positions during set windows of time.
-
-A pod gains the tools that the templates of its category tags declare, and any member may add more at any time. See [Tools](#tools) below for the details.
-
-The app contains a pre-defined, non-user-editable taxonomy of **categories** with three branches. One is focused on helping organize the information in a person's personal life (Family & Household, Home & Belongings, Work, etc.), one on an organization's (Customers, Employees, etc.), and one on a pet's (Health, Care & Feeding, Records, etc.). Every category has a *template pod*, which may contain some starter content (or may be empty) and/or may have a schema for the structured fields and values that a pod of this category might contain.
-
-A pod has a **name**. Sometimes this name is just a copy of the name of one of its categories, but usually the user gives the pod a name of their own choosing. The user may also leave it unnamed, in which case the app assigns `Untitled-N`, the lowest number not already used among their own pods. A name need not be unique: a pod is always resolved by its stable id, never by its name.
-
-A pod may carry **category tags** — each a `skos:Concept` individual in one of the app's pre-defined schemes that categorizes the pod's main topic (e.g. "Immediate Family", "Pets", "Things"). It may carry several, all from the one branch its pod space uses, and a pod with none is of the Custom (user-defined) category. Each category comes with a pre-defined template pod that supplies its starter content, and may include one or more pre-defined form types.
-
-A pod sits in a **pod space**: the life it belongs to. Category tags say *what kind* of thing a pod is about, but not *whose*: a person's things and their mother's things are both Things. Pods about the user's own life — their relationships to other parties included — sit in their default space. To keep pods about someone else's life — a parent, a child, an employer, a pet — the user creates a space for that person, organization or pet, and the whole Person, Organization or Pet branch of the taxonomy is available inside it. See [Pod Spaces](#pod-spaces) and [Placing Pods in Spaces](#placing-pods-in-spaces) below.
-
-A pod has a **creator**, which is the identity of the user who created it. This creator is automatically considered to be a pod **owner**. Any owner can promote another person who is a member to owner, or demote another owner. A pod owner has an elevated set of permissions for managing pod contents.
-
-A pod can be **shared**. Any person who is a member of a pod can invite people, or services — a pod backup service, or the service of an organization compatible with The Mee Foundation's PDN protocols — to join the pod. If they accept the invitation, they gain access to the pod. Pods are dynamic, not static: any change made to a pod's shared contents by any member is visible to all members, except a backup service, which holds only an encrypted copy (see [Service Ontology](#service-ontology)). Pods are self-contained. How a user organizes their pods — the pod space each sits in, their tags, and the persistent views built from them — is personal to that user and not shared: when a pod is shared, the sender's category tags travel with the invitation only as suggestions the recipient may adopt or ignore, and nothing about the sender's pod space travels at all. Two users' organization will be similar to the extent that both draw on the app's built-in taxonomy of categories.
-
-Pods can be **linked**. Pods have globally unique identifiers (see [Pod Id](pod-databook.md#id)). This allows the note of a "source" pod to include a link to a "target" pod. The user can follow a link in a source pod if they also have access to the target pod. A note can also link to structured content inside its own pod — one of its tools, graphs, files, or attachments — and since that content travels with the note, every member can follow such a link.
+A pod is a secure container of information that can stay with the user alone or be shared with other users and services. It is the atomic unit of information that the app manages, and a user's pods form a flat set. Every pod has at least one member and a **note**, and may also have optional **tools** such as a chat or a form, attachments, files and tags. Each member keeps the pod in one of their own **pod spaces**, which says whose life it belongs to. For a plain-language introduction, see [introduction-to-pods.md](introduction-to-pods.md).
 
 ### Diving Deeper
 
