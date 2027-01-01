@@ -10,10 +10,10 @@ A pod is a private, secure space for information that can stay with the user alo
 
 <p align="center"><img src="images/pod-ontology/pod-dimensions.png" alt="Pod dimensions"></p>
 
-- Common goal is the point, for example looking after a friend's pet.
-- Shared context is what members share so they can achieve that goal.
-- Messaging is how they coordinate.
-- Membership is the small group of people involved, plus any services they invite — such as a backup service, or the service through which an organization takes part.
+- **Goal** is the point: what the members want to achieve together, for example looking after a friend's pet.
+- **Members** are the small group of people involved, plus any services they invite — such as a backup service, or the service through which an organization takes part.
+- **Shared context** is what members share so they can achieve that goal: a note they all edit, structured data in forms, files and attachments, their contact information and so on.
+- **Tools** are how they coordinate, for example a group chat or a calendar.
 
 Organizing is the structure that makes it work, with one small pod per goal or relationship, each holding only what it needs.
 
