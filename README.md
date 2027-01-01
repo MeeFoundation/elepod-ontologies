@@ -90,13 +90,20 @@ A pod has:
 
 - **Note** — a jointly writable rich-text document that may link to other pods and to the pod's own structured content. The note is a **tool**, and the one tool every pod has (see [Tools](#tools) below).
 - **Meta note** — the member's own personal note about the pod, written in the same editor as the note but visible only to them. It never reaches another member.
-- **Chat** — an optional chat stream shared with all members. Like a form, the chat is a **tool** a pod may or may not carry.
 - **Members** — information about the members. Usually just contact information, although some pods will add richness.
 - **Attachments** (📎) — an optional set of files shared with every member, which no party claims (see [Files and Attachments](#files-and-attachments), and `pod:attachment` in [Pod Properties](#pod-properties)). Some common file types (images, video, PDFs, Markdown) will show previews whereas others (Excel spreadsheets, Word documents, etc.) might not.
 - **Files** (📎) — an optional set of files, each a claim by the claimant of the graph it sits in (see [Files and Attachments](#files-and-attachments), and `pod:CGraph` under [Graphs](#graphs)). The same preview rules apply.
 - **Tags** — optional labels for finding the pod again later: any number of category tags drawn from the app's taxonomy, and any number of free-text user tags. Tags are how pods are gathered, and every tag is the tagging member's own; see [Tags](#tags) below.
 
-Pods may include **Form** elements. These contain editable data structured according to one of a set of pre-defined **form shapes** (schemas of fields and values) — see [Form Shapes](#form-shapes) below for the full list. For example, if the topic is taking care of a pet, the structured information might include species:dog, breed:Labradoodle, weight:26 pounds, and so on. If the topic is a credit card, it would have fields like name, card number, expiration date, and CVV code. A form is one kind of **tool**. The note is another, and the only one every pod has; the chat is a third, and optional like the form. Planned tools include a calendar, a drawing canvas and a map (see [Tools](#tools) below).
+A pod also has **tools**. A tool adds a capability to a pod, and every member of the pod has the same ones. The note is the one tool every pod has. The others are optional:
+
+- **Chat** — a single chat stream shared with all members. A pod has at most one.
+- **Form** — editable data structured according to one or more pre-defined **form shapes** (schemas of fields and values); see [Form Shapes](#form-shapes) for the full list. For example, a form about a pet might include species: dog, breed: Labradoodle and weight: 26 pounds, and one about a credit card would have fields like name, card number, expiration date and CVV code.
+- **Calendar** — dated entries, such as a weekly match. Its data format is not yet defined.
+- **Canvas** — a drawing surface. Its data format is not yet defined.
+- **Map** — a map on which members can share their live positions during set windows of time.
+
+A pod gains the tools that the templates of its category tags declare, and any member may add more at any time. See [Tools](#tools) below for the details.
 
 The app contains a pre-defined, non-user-editable taxonomy of **categories** with three branches. One is focused on helping organize the information in a person's personal life (Family & Household, Home & Belongings, Work, etc.), one on an organization's (Customers, Employees, etc.), and one on a pet's (Health, Care & Feeding, Records, etc.). Every category has a *template pod*, which may contain some starter content (or may be empty) and/or may have a schema for the structured fields and values that a pod of this category might contain.
 
