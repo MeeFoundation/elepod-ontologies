@@ -1,21 +1,21 @@
 # Introduction to Pods
 
-Elepod is a free, open-source app for **private collaboration** under development at The Mee Foundation. People and the organizations they deal with share personal information in private spaces that belong to their members. Everything shared passes directly between the members, each keeping their own copy, with no corporation in the middle to read or control it. Elepod calls these spaces **pods**. This document explains in plain language what a pod is. The data model behind it is described in the [Elepod Ontologies README](https://github.com/MeeFoundation/elepod-ontologies/blob/main/README.md#pod-ontology).
+Elepod is a free, open-source app under development at The Mee Foundation. It gives people private spaces, called **pods**, for their personal information. A pod can be kept for oneself or shared with other people and with the organizations they deal with. Everything shared passes directly between a pod's members, each keeping their own copy, with no corporation in the middle to read or control it. This document explains in plain language what a pod is. The data model behind it is described in the [Elepod Ontologies README](https://github.com/MeeFoundation/elepod-ontologies/blob/main/README.md#pod-ontology).
 
 Two words are used here in particular senses. Something **secret** is never shared with anyone else. Something **private** is shared, but only within a pod: each member who receives it may keep and use it as their own, and never passes it to anyone who did not receive it. The [README](https://github.com/MeeFoundation/elepod-ontologies/blob/main/README.md) gives both definitions in full.
 
 ## What a Pod Is
 
-A pod is a private, secure space for information that can stay with the user alone or be shared with other users and services (e.g. a pod backup service or an organization's service provider). It is the atomic unit of information that the app manages for the user, held entirely inside the app, and a user's pods form a flat set. Some pods serve a relationship, like the one with a doctor or a bank. Others serve a shared context, like a family or an event being organized. A few are just for the user, holding what they will share with the rest. A shared pod enables its members to share context, communicate, and collaborate toward a common goal.
+A pod is a private, secure space for information that can stay with the user alone or be shared with other users and services (e.g. a pod backup service or an organization's service provider). It is the atomic unit of information that the app manages for the user, held entirely inside the app, and a user's pods form a flat set. Some pods serve a relationship, like the one with a doctor or a bank. Others serve a shared context, like a family or an event being organized. A few are just for the user, holding what they will share with the rest. A shared pod lets its members share context and, when there is something to do together, communicate and collaborate toward a common goal.
 
 <p align="center"><img src="images/pod-ontology/pod-dimensions.png" alt="Pod dimensions"></p>
 
-- **Goal** is the point: what the members want to achieve together, for example looking after a friend's pet.
+- **Purpose** is what the pod is for: a shared goal, such as looking after a friend's pet, a relationship, such as the one with a bank, or keeping the user's own information.
 - **Members** are the small group of people involved, plus any services they invite — such as a backup service, or the service through which an organization takes part.
-- **Shared context** is what members share so they can achieve that goal: a note they all edit, structured data in forms, files and attachments, their contact information and so on.
+- **Shared context** is what members share to serve that purpose: a note they all edit, structured data in forms, files and attachments, their contact information and so on.
 - **Tools** are how they coordinate, for example a group chat or a calendar.
 
-Organizing is the structure that makes it work, with one small pod per goal or relationship, each holding only what it needs.
+Organizing is the structure that makes it work, with one small pod per purpose, each holding only what it needs.
 
 ## What a Pod Has
 
